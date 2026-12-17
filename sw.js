@@ -1,6 +1,6 @@
 // GRAND LINE LOG Service Worker
 // Strategy: Network First + Cache Fallback (online: fetch latest & update cache; offline: serve from cache)
-const CACHE_NAME = 'grand-line-log-v4';
+const CACHE_NAME = 'grand-line-log-v5';
 const PRECACHE_URLS = [
   './',
   './index.html',

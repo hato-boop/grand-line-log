@@ -135,8 +135,8 @@ nav.tab-bar button[aria-selected="true"]::before{
 .search input::placeholder{color:#A08D7C}
 .search svg{position:absolute;left:12px;top:50%;transform:translateY(-50%);width:17px;height:17px;stroke:var(--sub);fill:none;stroke-width:2;stroke-linecap:round}
 
-.chip-row{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 10px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
-.chip-row::-webkit-scrollbar{display:none}
+.chip-row{display:flex;flex-wrap:wrap;gap:8px;padding:2px 2px 10px}
+.chip .cnt{font-family:var(--mono);font-size:11px;opacity:.75;margin-left:5px}
 .chip{
   flex:0 0 auto;border:1px solid var(--line-dark);background:var(--card);color:var(--sub);
   border-radius:999px;padding:7px 14px;font-size:13px;font-weight:700;min-height:38px;white-space:nowrap;
@@ -265,7 +265,6 @@ button.lock-badge:active{background:var(--gold-soft);color:var(--ink)}
   padding:7px 12px;font-size:12.5px;font-weight:700;color:var(--sub);min-height:40px;white-space:nowrap;
 }
 .small-btn:active{background:var(--gold-soft);color:var(--ink)}
-.backup-row{display:flex;gap:8px;justify-content:flex-end;margin-bottom:12px}
 .memo-card{cursor:default}
 .memo-card .memo-head{display:flex;align-items:center;gap:10px}
 .memo-card .memo-ch{font-family:var(--mono);font-weight:700;color:var(--crimson);font-size:13px}
@@ -386,6 +385,47 @@ button.lock-badge:active{background:var(--gold-soft);color:var(--ink)}
 .reset-btn{background:none;border:none;color:var(--sub);font-size:12px;text-decoration:underline;text-underline-offset:3px;padding:8px 2px;min-height:36px}
 .editor-note{font-size:12px;color:var(--sub);margin:-6px 0 14px}
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* ---------- 一味・勢力別表示 ---------- */
+.view-tools{display:flex;gap:8px;margin-bottom:10px;align-items:stretch}
+.view-tools .segmented{flex:1;margin-bottom:0}
+.faction-group{margin-bottom:18px}
+.faction-head{
+  width:100%;display:flex;align-items:center;gap:10px;text-align:left;
+  background:linear-gradient(180deg,#F3EAD3,#EFE3C2);
+  border:1px solid var(--line-dark);border-bottom:3px double var(--line-dark);
+  border-radius:8px;padding:11px 14px;min-height:50px;
+}
+.faction-head .f-name{font-family:var(--serif);font-size:17px;font-weight:700;letter-spacing:.06em;flex:1;min-width:0}
+.faction-head .f-count{
+  font-family:var(--mono);font-size:12px;font-weight:700;color:#FFF7E8;
+  background:var(--crimson);border-radius:999px;padding:2px 10px;flex:0 0 auto;
+}
+.faction-head .f-chev{color:var(--gold);font-size:15px;flex:0 0 auto;transition:transform .18s}
+.faction-head[aria-expanded="false"] .f-chev{transform:rotate(-90deg)}
+.faction-body{padding-top:12px}
+@media (prefers-reduced-motion:reduce){.faction-head .f-chev{transition:none}}
+
+/* ---------- バックアップ／JSON読み込み ---------- */
+.backup-panel{
+  border:1px solid var(--line);background:var(--card);border-radius:8px;
+  padding:13px 14px;margin-bottom:14px;box-shadow:0 1px 4px rgba(44,34,30,.07);
+}
+.backup-panel .backup-title{font-family:var(--serif);font-weight:700;font-size:14.5px;letter-spacing:.08em}
+.backup-panel .backup-note{font-size:12px;color:var(--sub);margin:3px 0 11px}
+.backup-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.backup-grid .small-btn{white-space:normal;line-height:1.45;padding:9px 10px;min-height:46px}
+.backup-grid .wide{grid-column:1 / -1}
+.import-option{
+  width:100%;display:block;text-align:left;border:1.5px solid var(--line-dark);
+  background:var(--card);border-radius:12px;padding:14px 16px;margin-bottom:10px;
+}
+.import-option .io-title{display:block;font-family:var(--serif);font-size:16px;font-weight:700;color:var(--crimson)}
+.import-option .io-desc{display:block;font-size:12.5px;color:var(--sub);margin-top:4px;line-height:1.6}
+.import-option:active{background:#FBF0EC;border-color:var(--crimson)}
+.import-option[disabled]{opacity:.45;cursor:default}
+.import-option[disabled]:active{background:var(--card);border-color:var(--line-dark)}
+#pasteJson{font-family:var(--mono);font-size:12.5px;min-height:190px;line-height:1.55}
 </style>
 </head>
 <body>
@@ -499,6 +539,45 @@ button.lock-badge:active{background:var(--gold-soft);color:var(--ink)}
     <div class="sheet-actions">
       <button type="button" class="btn" id="confirmCancel">やめておく</button>
       <button type="button" class="btn primary" id="confirmOk">開く</button>
+    </div>
+  </div>
+</div>
+
+<!-- JSON読み込み方法の選択モーダル -->
+<div class="backdrop" id="importBackdrop" role="dialog" aria-modal="true" aria-labelledby="importModalTitle">
+  <div class="sheet">
+    <div class="grab"></div>
+    <h2 id="importModalTitle">読み込み方法の選択</h2>
+    <p class="sheet-sub" id="importSummary"></p>
+    <button type="button" class="import-option" id="importMergeBtn">
+      <span class="io-title">データを追記・更新する（マージ）</span>
+      <span class="io-desc">既存のマイメモや読了ライン設定はそのまま残します。人物・悪魔の実・伏線はIDで結合し、同じIDは履歴を統合、新しいIDは追加します。章別・勢力別のJSONパックを少しずつ足すときはこちら。</span>
+    </button>
+    <button type="button" class="import-option" id="importOverwriteBtn">
+      <span class="io-title">すべて上書き復元する</span>
+      <span class="io-desc">読み込んだ項目を、現在のデータと丸ごと置き換えます。バックアップから元に戻すときはこちら。</span>
+    </button>
+    <p class="editor-note" id="importNote"></p>
+    <div class="sheet-actions">
+      <button type="button" class="btn" id="importCancel">キャンセル</button>
+    </div>
+  </div>
+</div>
+
+<!-- JSONテキスト貼り付けモーダル -->
+<div class="backdrop" id="pasteBackdrop" role="dialog" aria-modal="true" aria-labelledby="pasteModalTitle">
+  <div class="sheet">
+    <div class="grab"></div>
+    <h2 id="pasteModalTitle">JSONテキストを貼り付けて読み込む</h2>
+    <p class="sheet-sub">JSONパックのテキストをそのまま貼り付けてください。読み込む前に、マージか上書き復元かを選べます。</p>
+    <div class="field">
+      <label for="pasteJson">JSONテキスト</label>
+      <textarea id="pasteJson" placeholder='{"characters": [ … ]}' spellcheck="false"></textarea>
+    </div>
+    <p class="form-error" id="pasteError"></p>
+    <div class="sheet-actions">
+      <button type="button" class="btn" id="pasteCancel">キャンセル</button>
+      <button type="button" class="btn primary" id="pasteRead">読み込む</button>
     </div>
   </div>
 </div>
@@ -822,7 +901,7 @@ function toast(msg){
 var state = {
   tab:"characters",
   detailStack:[],           /* {type,id,revealed:{chapter:true}} */
-  charQuery:"", charFilter:"all",
+  charQuery:"", charFilter:"all", charView:"list", charClosedFactions:{},
   fruitQuery:"", fruitFilter:"all",
   foreSegment:"all", foreTheme:"all",
   memoSort:"new", memoFilter:"all", memoQuery:""
@@ -863,59 +942,151 @@ function emptyHTML(msg){
 }
 
 /* ---------- ① 人物タブ ---------- */
-function affiliationBase(affiliation){
-  return String(affiliation || "").split("／")[0].split("（")[0].trim();
+/* 現在地時点の所属（affiliation）から一味・勢力名を取り出す。
+   「麦わらの一味（船長）」→「麦わらの一味」
+   「四皇／麦わらの一味（船長）」→「麦わらの一味」（肩書きより勢力を優先）
+   所属が未判明・空欄の人物は「所属不明」に分類する。
+   characterStatus は現在地より先の履歴を含まないため、未来の所属は漏れない。 */
+function affiliationGroup(affiliation){
+  var raw = String(affiliation || "").trim();
+  if(!raw || raw === "不明") return "所属不明";
+  var parts = raw.split(/[／/]/).map(function(p){
+    return p.replace(/（[^）]*）/g, "").replace(/\([^)]*\)/g, "").trim();
+  }).filter(function(p){ return p; });
+  if(!parts.length) return "所属不明";
+  var group = parts[parts.length - 1];
+  return group === "不明" ? "所属不明" : group;
+}
+function characterFaction(c){
+  return affiliationGroup(characterStatus(c).affiliation);
+}
+/* よく使う勢力を前に、それ以外は人数順。「所属不明」は常に最後 */
+var FACTION_ORDER = [
+  "麦わらの一味", "赤髪海賊団", "白ひげ海賊団", "黒ひげ海賊団",
+  "百獣海賊団", "ビッグ・マム海賊団", "ハートの海賊団", "キッド海賊団",
+  "王下七武海", "四皇", "海軍", "世界政府", "革命軍",
+  "バロックワークス", "ドンキホーテファミリー", "CP9", "CP0"
+];
+function factionRank(name){
+  if(name === "所属不明") return 10000;
+  var i = FACTION_ORDER.indexOf(name);
+  return i === -1 ? 1000 : i;
+}
+function compareFactions(a, b){
+  var ra = factionRank(a.name), rb = factionRank(b.name);
+  if(ra !== rb) return ra - rb;
+  if(a.members.length !== b.members.length) return b.members.length - a.members.length;
+  return a.name.localeCompare(b.name, "ja");
+}
+/* 現在地時点で登場しているすべての勢力を自動抽出する */
+function currentFactions(){
+  var map = {}, groups = [];
+  visibleCharacters().forEach(function(c){
+    var name = characterFaction(c);
+    if(!map[name]){ map[name] = { name:name, members:[] }; groups.push(map[name]); }
+    map[name].members.push(c);
+  });
+  groups.sort(compareFactions);
+  return groups;
 }
 function charactersHTML(){
   var visible = visibleCharacters();
-  var chips = [{ value:"all", label:"すべて" }];
+  var factions = currentFactions();
+
+  var chips = [{ value:"all", label:"すべて", count:visible.length }];
   arcs.forEach(function(arc){
-    if(visible.some(function(c){ return c.firstAppearanceArcId === arc.id; })){
-      chips.push({ value:"arc:" + arc.id, label:arc.name + "に登場" });
-    }
+    var n = visible.filter(function(c){ return c.firstAppearanceArcId === arc.id; }).length;
+    if(n) chips.push({ value:"arc:" + arc.id, label:arc.name + "に登場", count:n });
   });
-  var affils = [];
-  visible.forEach(function(c){
-    var base = affiliationBase(characterStatus(c).affiliation);
-    if(base && base !== "不明" && affils.indexOf(base) === -1) affils.push(base);
+  factions.forEach(function(g){
+    chips.push({ value:"aff:" + g.name, label:g.name, count:g.members.length });
   });
-  affils.forEach(function(a){ chips.push({ value:"aff:" + a, label:a }); });
+  if(!chips.some(function(chip){ return chip.value === state.charFilter; })) state.charFilter = "all";
+
+  var grouped = state.charView === "faction";
+  var filteredGroups = groupedCharacters(filteredCharacters());
+  var anyClosed = filteredGroups.some(function(g){ return state.charClosedFactions[g.name]; });
 
   var html = '<div class="view-head"><h1>登場人物</h1><span class="en">Wanted List</span>' +
     '<span class="count">' + visible.length + '名</span></div>' +
-    '<p class="view-sub">第' + currentChapter() + '話までに登場した人物だけを表示しています。</p><hr class="rule">' +
+    '<p class="view-sub">第' + currentChapter() + '話までに登場した人物だけを、第' + currentChapter() + '話時点の所属で表示しています。</p><hr class="rule">' +
+    '<div class="view-tools"><div class="segmented" role="group" aria-label="表示モード">' +
+      '<button type="button" data-action="char-view" data-value="list" aria-pressed="' + (!grouped) + '">一覧表示</button>' +
+      '<button type="button" data-action="char-view" data-value="faction" aria-pressed="' + grouped + '">一味・勢力別</button>' +
+    '</div>' +
+    (grouped && filteredGroups.length > 1
+      ? '<button type="button" class="small-btn" data-action="faction-toggle-all">' + (anyClosed ? "すべて開く" : "すべて閉じる") + '</button>'
+      : '') +
+    '</div>' +
     '<div class="list-tools">' + searchBoxHTML("charSearch", state.charQuery, "名前・所属で検索") +
     '<button type="button" class="btn-new" data-action="new-item" data-type="character">＋ 新規登録</button></div>' +
-    '<div class="chip-row" role="group" aria-label="人物フィルター">' +
+    '<div class="chip-row" role="group" aria-label="人物フィルター（章・一味・勢力）">' +
     chips.map(function(chip){
       return '<button type="button" class="chip" data-action="char-filter" data-value="' + esc(chip.value) +
-        '" aria-pressed="' + (state.charFilter === chip.value) + '">' + esc(chip.label) + '</button>';
+        '" aria-pressed="' + (state.charFilter === chip.value) + '">' + esc(chip.label) +
+        '<span class="cnt">' + chip.count + '</span></button>';
     }).join("") + '</div>' +
     '<div id="charList">' + characterListHTML() + '</div>';
   return html;
 }
-function characterListHTML(){
+function filteredCharacters(){
   var q = state.charQuery.trim();
-  var list = visibleCharacters().filter(function(c){
+  return visibleCharacters().filter(function(c){
     var s = characterStatus(c);
     if(state.charFilter.indexOf("arc:") === 0 && c.firstAppearanceArcId !== state.charFilter.slice(4)) return false;
-    if(state.charFilter.indexOf("aff:") === 0 && affiliationBase(s.affiliation) !== state.charFilter.slice(4)) return false;
-    if(q && (characterName(c) + " " + (s.affiliation || "")).indexOf(q) === -1) return false;
+    if(state.charFilter.indexOf("aff:") === 0 && characterFaction(c) !== state.charFilter.slice(4)) return false;
+    if(q && (characterName(c) + " " + (s.affiliation || "") + " " + characterFaction(c)).indexOf(q) === -1) return false;
     return true;
   });
+}
+function groupedCharacters(list){
+  var map = {}, groups = [];
+  list.forEach(function(c){
+    var name = characterFaction(c);
+    if(!map[name]){ map[name] = { name:name, members:[] }; groups.push(map[name]); }
+    map[name].members.push(c);
+  });
+  groups.forEach(function(g){
+    g.members.sort(function(a, b){
+      if(a.firstAppearanceChapter !== b.firstAppearanceChapter){
+        return a.firstAppearanceChapter - b.firstAppearanceChapter;
+      }
+      return characterName(a).localeCompare(characterName(b), "ja");
+    });
+  });
+  groups.sort(compareFactions);
+  return groups;
+}
+function characterCardHTML(c){
+  var s = characterStatus(c);
+  var hint = nextHintChapter(c.history, "chapter");
+  return '<button type="button" class="card wanted" data-action="open-detail" data-type="character" data-id="' + esc(c.id) + '">' +
+    '<div class="wanted-word">WANTED</div>' +
+    '<p class="name">' + esc(characterName(c)) + '</p>' +
+    '<div class="meta">初登場 <span class="ch">' + chLabel(c.firstAppearanceChapter) + '</span>（第' + c.firstAppearanceChapter + '話）</div>' +
+    '<div class="affil"><span class="k">所属</span>' + esc(s.affiliation || "不明") + '</div>' +
+    bountyHTML(s.bounty) +
+    (hint ? '<span class="lock-badge">🔒 第' + hint + '話で進展あり</span>' : '') +
+  '</button>';
+}
+function characterListHTML(){
+  var list = filteredCharacters();
   if(!list.length) return emptyHTML("条件に合う人物はいません。検索やフィルターを変えてみてください。");
-  return '<div class="card-list">' + list.map(function(c){
-    var s = characterStatus(c);
-    var hint = nextHintChapter(c.history, "chapter");
-    return '<button type="button" class="card wanted" data-action="open-detail" data-type="character" data-id="' + esc(c.id) + '">' +
-      '<div class="wanted-word">WANTED</div>' +
-      '<p class="name">' + esc(characterName(c)) + '</p>' +
-      '<div class="meta">初登場 <span class="ch">' + chLabel(c.firstAppearanceChapter) + '</span>（第' + c.firstAppearanceChapter + '話）</div>' +
-      '<div class="affil"><span class="k">所属</span>' + esc(s.affiliation || "不明") + '</div>' +
-      bountyHTML(s.bounty) +
-      (hint ? '<span class="lock-badge">🔒 第' + hint + '話で進展あり</span>' : '') +
-    '</button>';
-  }).join("") + '</div>';
+  if(state.charView !== "faction"){
+    return '<div class="card-list">' + list.map(characterCardHTML).join("") + '</div>';
+  }
+  return groupedCharacters(list).map(function(g){
+    var open = !state.charClosedFactions[g.name];
+    return '<section class="faction-group">' +
+      '<button type="button" class="faction-head" data-action="faction-toggle" data-value="' + esc(g.name) +
+        '" aria-expanded="' + open + '" aria-label="' + esc(g.name) + '（' + g.members.length + '名）を' + (open ? "閉じる" : "開く") + '">' +
+        '<span class="f-name">' + esc(g.name) + '</span>' +
+        '<span class="f-count">' + g.members.length + '名</span>' +
+        '<span class="f-chev" aria-hidden="true">▾</span>' +
+      '</button>' +
+      (open ? '<div class="faction-body"><div class="card-list">' + g.members.map(characterCardHTML).join("") + '</div></div>' : '') +
+    '</section>';
+  }).join("");
 }
 
 /* ---------- ② 悪魔の実タブ ---------- */
@@ -924,7 +1095,7 @@ function fruitsHTML(){
   var cats = ["all","超人系","動物系","自然系"];
   var html = '<div class="view-head"><h1>悪魔の実</h1><span class="en">Devil Fruits</span>' +
     '<span class="count">' + visible.length + '個</span></div>' +
-    '<p class="view-sub">名称・系統・覚醒は、第' + currentChapter() + '話時点で判明している情報だけを表示します。</p><hr class="rule">' +
+    '<p class="view-sub">名称・系統は、第' + currentChapter() + '話時点で判明している情報だけを表示します。</p><hr class="rule">' +
     '<div class="list-tools">' + searchBoxHTML("fruitSearch", state.fruitQuery, "実の名前・能力者で検索") +
     '<button type="button" class="btn-new" data-action="new-item" data-type="fruit">＋ 新規登録</button></div>' +
     '<div class="chip-row" role="group" aria-label="系統フィルター">' +
@@ -956,7 +1127,7 @@ function fruitListHTML(){
       '<div class="card-top"><div class="grow">' +
         '<p class="name">' + esc(fruitName(f)) + '</p>' +
         '<div class="meta">初出 <span class="ch">' + chLabel(f.firstAppearanceChapter) + '</span>（第' + f.firstAppearanceChapter + '話）</div>' +
-      '</div><span class="stamp ' + (s.isAwakened ? "done" : "open") + '">' + (s.isAwakened ? "覚醒" : "未覚醒") + '</span></div>' +
+      '</div>' + (s.isAwakened ? '<span class="stamp done">覚醒</span>' : '') + '</div>' +
       '<div class="tag-row"><span class="tag gold">' + esc(s.category || "系統不明") + '</span>' +
       '<span class="tag">能力者：' + esc(fruitUserName(f)) + '</span></div>' +
       (s.description ? '<p class="desc">' + esc(s.description) + '</p>' : '') +
@@ -1143,7 +1314,7 @@ function detailHTML(detail){
       '<h1>' + esc(fruitName(f2)) + '</h1>' +
       '<div class="meta">初出 <span class="ch">' + chLabel(f2.firstAppearanceChapter) + '</span>（第' + f2.firstAppearanceChapter + '話）</div>' +
       '<div class="tag-row"><span class="tag gold">' + esc(fs.category || "系統不明") + '</span>' +
-      '<span class="tag ' + (fs.isAwakened ? "crimson" : "") + '">' + (fs.isAwakened ? "覚醒" : "未覚醒") + '</span></div>' +
+      (fs.isAwakened ? '<span class="tag crimson">覚醒</span>' : '') + '</div>' +
       '<div class="status-box">' +
         '<div class="kv"><span class="k">能力者</span><span class="v">' + esc(fruitUserName(f2)) + '</span></div>' +
         (fs.description ? '<p class="status-summary">' + esc(fs.description) + '</p>' : '') +
@@ -1255,9 +1426,14 @@ function memosHTML(){
   var html = '<div class="view-head"><h1>マイメモ</h1><span class="en">Captain\'s Log</span>' +
     '<span class="count">' + userMemos.length + '件</span></div>' +
     '<p class="view-sub">人物・悪魔の実・伏線・マイメモはこの端末に保存されます。JSON書き出しで全データを一括バックアップできます。</p><hr class="rule">' +
-    '<div class="backup-row">' +
-      '<button type="button" class="small-btn" data-action="export">⬇ JSON書き出し</button>' +
-      '<button type="button" class="small-btn" data-action="import">⬆ JSON読み込み</button>' +
+    '<div class="backup-panel">' +
+      '<div class="backup-title">バックアップ・データ追加</div>' +
+      '<p class="backup-note">章別・勢力別のJSONパックは、読み込み時に「追記・更新（マージ）」を選ぶと、既存のメモや設定を消さずに少しずつ追加できます。</p>' +
+      '<div class="backup-grid">' +
+        '<button type="button" class="small-btn" data-action="export">⬇ JSON書き出し</button>' +
+        '<button type="button" class="small-btn" data-action="import">⬆ JSONファイルを読み込む</button>' +
+        '<button type="button" class="small-btn wide" data-action="import-text">⬆ JSONテキストを貼り付けて読み込む</button>' +
+      '</div>' +
     '</div>' +
     searchBoxHTML("memoSearch", state.memoQuery, "メモ本文を検索") +
     '<div class="memo-tools"><div class="segmented" role="group" aria-label="並び順">' +
@@ -1694,6 +1870,253 @@ function sanitizeMemos(raw){
   });
   return clean;
 }
+/* ---------- JSON読み込み（マージ／上書き復元） ----------
+   ファイル選択・テキスト貼り付けのどちらでも、まず内容を検証し、
+   「追記・更新（マージ）」か「すべて上書き復元」かを選んでから適用する。
+   マージでは既存のマイメモ・読了ライン設定を変更せず、
+   characters / devilFruits / foreshadowings / arcs をID基準で結合する。 */
+var pendingImport = null;
+
+/* 配列だけのJSONパック（人物だけ・実だけ・伏線だけ）も受け付ける */
+function wrapBareArrayPack(data){
+  if(!data.length || !data[0] || typeof data[0] !== "object") return null;
+  var first = data[0];
+  if("updates" in first || "firstMentionChapter" in first) return { foreshadowings: data };
+  if("currentUserId" in first) return { devilFruits: data };
+  if("defaultName" in first || "devilFruitId" in first || "firstAppearanceArcId" in first){
+    return { characters: data };
+  }
+  return null;
+}
+
+function parseImportData(data){
+  if(Array.isArray(data)){
+    data = wrapBareArrayPack(data);
+    if(!data) return { error:"読み込めるデータが見つかりませんでした" };
+  }
+  if(!data || typeof data !== "object"){
+    return { error:"読み込めませんでした。JSONの内容を確認してください" };
+  }
+  /* 旧形式（マイメモ＋設定のみ）も読み込めるよう、含まれる項目だけを取り出す */
+  var incoming = {};
+  var parts = [];
+  if("userMemos" in data || "memos" in data){
+    incoming.userMemos = sanitizeMemos(data.userMemos || data.memos);
+    if(!incoming.userMemos) return { error:"メモデータが読み取れませんでした" };
+    parts.push("マイメモ" + incoming.userMemos.length + "件");
+  }
+  if("characters" in data){
+    incoming.characters = sanitizeCharacters(data.characters);
+    if(!incoming.characters) return { error:"人物データが読み取れませんでした" };
+    parts.push("人物" + incoming.characters.length + "名");
+  }
+  if("devilFruits" in data){
+    incoming.devilFruits = sanitizeDevilFruits(data.devilFruits);
+    if(!incoming.devilFruits) return { error:"悪魔の実データが読み取れませんでした" };
+    parts.push("悪魔の実" + incoming.devilFruits.length + "個");
+  }
+  if("foreshadowings" in data){
+    incoming.foreshadowings = sanitizeForeshadowings(data.foreshadowings);
+    if(!incoming.foreshadowings) return { error:"伏線データが読み取れませんでした" };
+    parts.push("伏線" + incoming.foreshadowings.length + "件");
+  }
+  if("arcs" in data){
+    incoming.arcs = sanitizeArcs(data.arcs);
+    if(!incoming.arcs) return { error:"章データが読み取れませんでした" };
+    parts.push("章" + incoming.arcs.length + "章");
+  }
+  var settings = data.userSettings || data.settings || null;
+  var hasSettings = !!(settings && typeof settings.currentChapter === "number");
+  if(hasSettings) parts.push("読了ライン設定");
+  if(!parts.length) return { error:"読み込めるデータが見つかりませんでした" };
+  return {
+    incoming: incoming,
+    parts: parts,
+    settings: hasSettings ? settings : null,
+    mergeable: !!(incoming.characters || incoming.devilFruits || incoming.foreshadowings || incoming.arcs)
+  };
+}
+
+function handleImportData(data){
+  var parsed = parseImportData(data);
+  if(parsed.error){ toast(parsed.error); return false; }
+  pendingImport = parsed;
+  document.getElementById("importSummary").textContent =
+    "読み込む内容：" + parsed.parts.join("・") + "。どちらの方法で取り込みますか？";
+  var mergeBtn = document.getElementById("importMergeBtn");
+  mergeBtn.disabled = !parsed.mergeable;
+  var notes = [];
+  if(!parsed.mergeable){
+    notes.push("人物・悪魔の実・伏線・章のデータが含まれていないため、マージは選べません。");
+  }else if(parsed.incoming.userMemos || parsed.settings){
+    notes.push("マージを選ぶと、JSON内のマイメモ・読了ライン設定は取り込まれず、現在のものがそのまま残ります。");
+  }
+  document.getElementById("importNote").textContent = notes.join("");
+  openBackdrop("importBackdrop");
+  return true;
+}
+
+/* 履歴の統合：完全一致する履歴は重ねず、同じ話数の履歴は
+   読み込んだ側の項目で更新し（書かれていない項目は既存を残す）、
+   新しい話数の履歴は追加する。同じパックを再読み込みしても増えない。 */
+function mergeHistoryEntries(existingEntries, incomingEntries){
+  var result = cloneJSON(existingEntries || []);
+  (incomingEntries || []).forEach(function(inc){
+    var duplicate = result.some(function(e){ return JSON.stringify(e) === JSON.stringify(inc); });
+    if(duplicate) return;
+    var sameChapter = [];
+    result.forEach(function(e, i){ if(e.chapter === inc.chapter) sameChapter.push(i); });
+    var idx = -1;
+    sameChapter.forEach(function(i){
+      if(idx === -1 && inc.type && result[i].type === inc.type) idx = i;
+    });
+    if(idx === -1) sameChapter.forEach(function(i){
+      if(idx === -1 && inc.name && result[i].name === inc.name) idx = i;
+    });
+    if(idx === -1 && sameChapter.length === 1) idx = sameChapter[0];
+    if(idx === -1){
+      result.push(cloneJSON(inc));
+    }else{
+      var merged = {};
+      Object.keys(result[idx]).forEach(function(k){ merged[k] = result[idx][k]; });
+      Object.keys(inc).forEach(function(k){ merged[k] = inc[k]; });
+      result[idx] = merged;
+    }
+  });
+  result.sort(function(a, b){ return a.chapter - b.chapter; });
+  return result;
+}
+function unionList(existing, incoming){
+  var out = (existing || []).slice();
+  (incoming || []).forEach(function(x){ if(out.indexOf(x) === -1) out.push(x); });
+  return out;
+}
+/* 初登場話など、パックに書かれていないと初期値（1話）になる項目は、
+   既存の値を不用意に巻き戻さないよう、意味のある値のときだけ更新する */
+function mergeFirstChapter(existing, incoming){
+  if(incoming > 1) return incoming;
+  return existing > 1 ? existing : incoming;
+}
+function mergeCharacter(existing, inc){
+  var out = cloneJSON(existing);
+  if(inc.defaultName && inc.defaultName !== "名称未設定") out.defaultName = inc.defaultName;
+  out.firstAppearanceChapter = mergeFirstChapter(existing.firstAppearanceChapter, inc.firstAppearanceChapter);
+  if(inc.firstAppearanceArcId) out.firstAppearanceArcId = inc.firstAppearanceArcId;
+  if(inc.devilFruitId) out.devilFruitId = inc.devilFruitId;
+  out.history = mergeHistoryEntries(existing.history, inc.history);
+  return out;
+}
+function mergeDevilFruit(existing, inc){
+  var out = cloneJSON(existing);
+  out.firstAppearanceChapter = mergeFirstChapter(existing.firstAppearanceChapter, inc.firstAppearanceChapter);
+  if(inc.currentUserId) out.currentUserId = inc.currentUserId;
+  out.history = mergeHistoryEntries(existing.history, inc.history);
+  return out;
+}
+function mergeForeshadowing(existing, inc){
+  var out = cloneJSON(existing);
+  if(inc.title && inc.title !== "無題の伏線") out.title = inc.title;
+  out.theme = unionList(existing.theme, inc.theme);
+  out.firstMentionChapter = mergeFirstChapter(existing.firstMentionChapter, inc.firstMentionChapter);
+  out.relatedCharacterIds = unionList(existing.relatedCharacterIds, inc.relatedCharacterIds);
+  out.updates = mergeHistoryEntries(existing.updates, inc.updates);
+  return out;
+}
+function mergeCollection(existing, incoming, mergeItem){
+  var list = existing.slice();
+  var indexById = {};
+  list.forEach(function(item, i){ indexById[item.id] = i; });
+  var added = 0, updated = 0;
+  incoming.forEach(function(inc){
+    if(indexById[inc.id] === undefined){
+      indexById[inc.id] = list.length;
+      list.push(cloneJSON(inc));
+      added++;
+    }else{
+      list[indexById[inc.id]] = mergeItem(list[indexById[inc.id]], inc);
+      updated++;
+    }
+  });
+  return { list:list, added:added, updated:updated };
+}
+function mergeArcs(existing, incoming){
+  var list = existing.slice();
+  var indexById = {};
+  list.forEach(function(arc, i){ indexById[arc.id] = i; });
+  var added = 0, updated = 0;
+  incoming.forEach(function(inc){
+    if(indexById[inc.id] === undefined){
+      indexById[inc.id] = list.length;
+      list.push(cloneJSON(inc));
+      added++;
+    }else{
+      list[indexById[inc.id]] = cloneJSON(inc);
+      updated++;
+    }
+  });
+  list.sort(function(a, b){ return a.startChapter - b.startChapter; });
+  return { list:list, added:added, updated:updated };
+}
+
+function applyImport(mode){
+  if(!pendingImport) return;
+  var incoming = pendingImport.incoming;
+  var parts = pendingImport.parts;
+  var settings = pendingImport.settings;
+  pendingImport = null;
+  closeBackdrop("importBackdrop");
+
+  if(mode === "merge"){
+    var summary = [];
+    if(incoming.characters){
+      var rc = mergeCollection(characters, incoming.characters, mergeCharacter);
+      characters = rc.list; persistCharacters();
+      summary.push("人物 新規" + rc.added + "名・更新" + rc.updated + "名");
+    }
+    if(incoming.devilFruits){
+      var rf = mergeCollection(devilFruits, incoming.devilFruits, mergeDevilFruit);
+      devilFruits = rf.list; persistFruits();
+      summary.push("悪魔の実 新規" + rf.added + "個・更新" + rf.updated + "個");
+    }
+    if(incoming.foreshadowings){
+      var rfo = mergeCollection(foreshadowings, incoming.foreshadowings, mergeForeshadowing);
+      foreshadowings = rfo.list; persistForeshadowings();
+      summary.push("伏線 新規" + rfo.added + "件・更新" + rfo.updated + "件");
+    }
+    if(incoming.arcs){
+      var ra = mergeArcs(arcs, incoming.arcs);
+      arcs = ra.list; persistArcs();
+      summary.push("章 新規" + ra.added + "章・更新" + ra.updated + "章");
+    }
+    state.detailStack = [];
+    render(false);
+    toast("マージしました（" + summary.join("／") + "）");
+    return;
+  }
+
+  /* 上書き復元：読み込んだ項目を丸ごと置き換える（従来のバックアップ復元） */
+  if(incoming.userMemos){ userMemos = incoming.userMemos; persistMemos(); }
+  if(incoming.characters){ characters = incoming.characters; persistCharacters(); }
+  if(incoming.devilFruits){ devilFruits = incoming.devilFruits; persistFruits(); }
+  if(incoming.foreshadowings){ foreshadowings = incoming.foreshadowings; persistForeshadowings(); }
+  if(incoming.arcs){ arcs = incoming.arcs; persistArcs(); }
+  if(settings){
+    userSettings.currentChapter = clampChapter(settings.currentChapter);
+    if(typeof settings.showSpoilerHints === "boolean") userSettings.showSpoilerHints = settings.showSpoilerHints;
+    persistSettings();
+  }
+  state.detailStack = [];
+  render(false);
+  toast("上書き復元しました（" + parts.join("・") + "）");
+}
+
+document.getElementById("importMergeBtn").addEventListener("click", function(){ applyImport("merge"); });
+document.getElementById("importOverwriteBtn").addEventListener("click", function(){ applyImport("overwrite"); });
+document.getElementById("importCancel").addEventListener("click", function(){
+  pendingImport = null;
+  closeBackdrop("importBackdrop");
+});
+
 document.getElementById("importFile").addEventListener("change", function(e){
   var file = e.target.files && e.target.files[0];
   e.target.value = "";
@@ -1703,61 +2126,39 @@ document.getElementById("importFile").addEventListener("change", function(e){
     var data;
     try{ data = JSON.parse(String(reader.result)); }
     catch(err){ toast("読み込めませんでした。JSONファイルを確認してください"); return; }
-    if(!data || typeof data !== "object"){ toast("読み込めませんでした。JSONファイルを確認してください"); return; }
-
-    /* 旧形式（マイメモ＋設定のみ）も読み込めるよう、含まれる項目だけを上書きする */
-    var incoming = {};
-    var parts = [];
-    if("userMemos" in data || "memos" in data){
-      incoming.userMemos = sanitizeMemos(data.userMemos || data.memos);
-      if(!incoming.userMemos){ toast("メモデータが読み取れませんでした"); return; }
-      parts.push("マイメモ" + incoming.userMemos.length + "件");
-    }
-    if("characters" in data){
-      incoming.characters = sanitizeCharacters(data.characters);
-      if(!incoming.characters){ toast("人物データが読み取れませんでした"); return; }
-      parts.push("人物" + incoming.characters.length + "名");
-    }
-    if("devilFruits" in data){
-      incoming.devilFruits = sanitizeDevilFruits(data.devilFruits);
-      if(!incoming.devilFruits){ toast("悪魔の実データが読み取れませんでした"); return; }
-      parts.push("悪魔の実" + incoming.devilFruits.length + "個");
-    }
-    if("foreshadowings" in data){
-      incoming.foreshadowings = sanitizeForeshadowings(data.foreshadowings);
-      if(!incoming.foreshadowings){ toast("伏線データが読み取れませんでした"); return; }
-      parts.push("伏線" + incoming.foreshadowings.length + "件");
-    }
-    if("arcs" in data){
-      incoming.arcs = sanitizeArcs(data.arcs);
-      if(!incoming.arcs){ toast("章データが読み取れませんでした"); return; }
-      parts.push("章" + incoming.arcs.length + "章");
-    }
-    var settings = data.userSettings || data.settings || null;
-    if(settings && typeof settings.currentChapter === "number") parts.push("読了ライン設定");
-    if(!parts.length){ toast("読み込めるデータが見つかりませんでした"); return; }
-
-    askConfirm(
-      "バックアップ（" + parts.join("・") + "）を読み込むと、現在の同じ項目が上書きされます。よろしいですか？",
-      "読み込む", "⬆",
-      function(){
-        if(incoming.userMemos){ userMemos = incoming.userMemos; persistMemos(); }
-        if(incoming.characters){ characters = incoming.characters; persistCharacters(); }
-        if(incoming.devilFruits){ devilFruits = incoming.devilFruits; persistFruits(); }
-        if(incoming.foreshadowings){ foreshadowings = incoming.foreshadowings; persistForeshadowings(); }
-        if(incoming.arcs){ arcs = incoming.arcs; persistArcs(); }
-        if(settings && typeof settings.currentChapter === "number"){
-          userSettings.currentChapter = clampChapter(settings.currentChapter);
-          if(typeof settings.showSpoilerHints === "boolean") userSettings.showSpoilerHints = settings.showSpoilerHints;
-          persistSettings();
-        }
-        state.detailStack = [];
-        render(false);
-        toast("バックアップを読み込みました（" + parts.join("・") + "）");
-      }
-    );
+    handleImportData(data);
   };
+  reader.onerror = function(){ toast("ファイルを読めませんでした"); };
   reader.readAsText(file);
+});
+
+/* JSONテキスト貼り付け */
+function openPasteModal(){
+  var err = document.getElementById("pasteError");
+  err.textContent = "";
+  err.style.display = "none";
+  openBackdrop("pasteBackdrop");
+  setTimeout(function(){ document.getElementById("pasteJson").focus(); }, 60);
+}
+document.getElementById("pasteCancel").addEventListener("click", function(){
+  closeBackdrop("pasteBackdrop");
+});
+document.getElementById("pasteRead").addEventListener("click", function(){
+  var text = document.getElementById("pasteJson").value.trim();
+  var err = document.getElementById("pasteError");
+  function showError(msg){
+    err.textContent = msg;
+    err.style.display = "block";
+  }
+  if(!text){ showError("JSONテキストを貼り付けてください。"); return; }
+  var data;
+  try{ data = JSON.parse(text); }
+  catch(e){ showError("JSONとして読み取れませんでした。貼り付け内容を確認してください。"); return; }
+  var parsed = parseImportData(data);
+  if(parsed.error){ showError(parsed.error + "。"); return; }
+  closeBackdrop("pasteBackdrop");
+  document.getElementById("pasteJson").value = "";
+  handleImportData(data);
 });
 
 /* ---------- 登録・編集（人物・悪魔の実・伏線） ---------- */
@@ -2459,6 +2860,22 @@ mainEl.addEventListener("click", function(e){
       }
     );
   }
+  else if(action === "char-view"){ state.charView = el.dataset.value; render(false); }
+  else if(action === "faction-toggle"){
+    var fname = el.dataset.value;
+    if(state.charClosedFactions[fname]) delete state.charClosedFactions[fname];
+    else state.charClosedFactions[fname] = true;
+    render(false);
+  }
+  else if(action === "faction-toggle-all"){
+    var groups = groupedCharacters(filteredCharacters());
+    var anyClosedNow = groups.some(function(g){ return state.charClosedFactions[g.name]; });
+    groups.forEach(function(g){
+      if(anyClosedNow) delete state.charClosedFactions[g.name];
+      else state.charClosedFactions[g.name] = true;
+    });
+    render(false);
+  }
   else if(action === "char-filter"){ state.charFilter = el.dataset.value; render(false); }
   else if(action === "fruit-filter"){ state.fruitFilter = el.dataset.value; render(false); }
   else if(action === "fore-segment"){ state.foreSegment = el.dataset.value; render(false); }
@@ -2489,6 +2906,7 @@ mainEl.addEventListener("click", function(e){
   else if(action === "reset-data"){ resetToSampleData(); }
   else if(action === "export"){ exportJSON(); }
   else if(action === "import"){ document.getElementById("importFile").click(); }
+  else if(action === "import-text"){ openPasteModal(); }
 });
 /* 検索入力は一覧部分だけを差し替えてフォーカスを保つ */
 mainEl.addEventListener("input", function(e){
