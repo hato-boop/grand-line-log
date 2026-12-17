@@ -1,0 +1,1041 @@
+{
+  "app": "GRAND LINE LOG",
+  "version": 1,
+  "packName": "キャラクターパック2：空島編〜頂上戦争編",
+  "characters": [
+    {
+      "id": "wapol",
+      "firstAppearanceChapter": 131,
+      "firstAppearanceArcId": "arc_alabasta",
+      "defaultName": "ワポル",
+      "devilFruitId": "baku-baku",
+      "history": [
+        {
+          "chapter": 131,
+          "type": "初登場",
+          "summary": "ドラム王国の国王。バクバクの実の能力者。",
+          "affiliation": "ドラム王国",
+          "bounty": 0
+        }
+      ]
+    },
+    {
+      "id": "dalton",
+      "firstAppearanceChapter": 131,
+      "firstAppearanceArcId": "arc_alabasta",
+      "defaultName": "ドルトン",
+      "devilFruitId": "ushi-ushi-bison",
+      "history": [
+        {
+          "chapter": 131,
+          "type": "初登場",
+          "summary": "ドラム王国の護衛隊長。ウシウシの実の能力者。",
+          "affiliation": "ドラム王国",
+          "bounty": 0
+        }
+      ]
+    },
+    {
+      "id": "kureha",
+      "firstAppearanceChapter": 134,
+      "firstAppearanceArcId": "arc_alabasta",
+      "defaultName": "Dr.くれは",
+      "devilFruitId": null,
+      "history": [
+        {
+          "chapter": 134,
+          "type": "初登場",
+          "summary": "ドラム王国の医師。チョッパーの師匠。",
+          "affiliation": "ドラム王国",
+          "bounty": 0
+        }
+      ]
+    },
+    {
+      "id": "gan-fall",
+      "firstAppearanceChapter": 237,
+      "firstAppearanceArcId": "arc_skypiea",
+      "defaultName": "ガン・フォール",
+      "devilFruitId": null,
+      "history": [
+        {
+          "chapter": 237,
+          "type": "初登場",
+          "summary": "空島の元神。騎士として空の海を守る。",
+          "affiliation": "空島",
+          "bounty": 0
+        }
+      ]
+    },
+    {
+      "id": "conis",
+      "firstAppearanceChapter": 239,
+      "firstAppearanceArcId": "arc_skypiea",
+      "defaultName": "コニス",
+      "devilFruitId": null,
+      "history": [
+        {
+          "chapter": 239,
+          "type": "初登場",
+          "summary": "空島の住人。ハープを弾く少女。",
+          "affiliation": "空島",
+          "bounty": 0
+        }
+      ]
+    },
+    {
+      "id": "wiper",
+      "firstAppearanceChapter": 249,
+      "firstAppearanceArcId": "arc_skypiea",
+      "defaultName": "ワイパー",
+      "devilFruitId": null,
+      "history": [
+        {
+          "chapter": 249,
+          "type": "初登場",
+          "summary": "シャンディアの戦士。先祖の誇りを背負って戦う。",
+          "affiliation": "シャンディア",
+          "bounty": 0
+        }
+      ]
+    },
+    {
+      "id": "enel",
+      "firstAppearanceChapter": 254,
+      "firstAppearanceArcId": "arc_skypiea",
+      "defaultName": "エネル",
+      "devilFruitId": "goro-goro",
+      "history": [
+        {
+          "chapter": 254,
+          "type": "初登場",
+          "summary": "空島を支配する「神」。ゴロゴロの実の能力者。",
+          "affiliation": "神の軍団",
+          "bounty": 0
+        }
+      ]
+    },
+    {
+      "id": "whitebeard",
+      "firstAppearanceChapter": 234,
+      "firstAppearanceArcId": "arc_skypiea",
+      "defaultName": "エドワード・ニューゲート",
+      "devilFruitId": "gura-gura",
+      "history": [
+        {
+          "chapter": 234,
+          "type": "初登場",
+          "summary": "四皇の一人。世界最強の男と呼ばれる白ひげ海賊団の船長。",
+          "affiliation": "白ひげ海賊団",
+          "bounty": 0
+        },
+        {
+          "chapter": 957,
+          "type": "進展",
+          "summary": "懸賞金50億4600万ベリーと明かされた。",
+          "bounty": 5046000000
+        }
+      ]
+    },
+    {
+      "id": "marco",
+      "firstAppearanceChapter": 234,
+      "firstAppearanceArcId": "arc_skypiea",
+      "defaultName": "マルコ",
+      "devilFruitId": "tori-tori-phoenix",
+      "history": [
+        {
+          "chapter": 234,
+          "type": "初登場",
+          "summary": "白ひげ海賊団一番隊隊長。不死鳥の炎で傷を癒す。",
+          "affiliation": "白ひげ海賊団",
+          "bounty": 0
+        },
+        {
+          "chapter": 1053,
+          "type": "進展",
+          "summary": "懸賞金13億7400万ベリーと報じられた。",
+          "bounty": 1374000000
+        }
+      ]
+    },
+    {
+      "id": "jozu",
+      "firstAppearanceChapter": 234,
+      "firstAppearanceArcId": "arc_skypiea",
+      "defaultName": "ジョズ",
+      "devilFruitId": "kira-kira",
+      "history": [
+        {
+          "chapter": 234,
+          "type": "初登場",
+          "summary": "白ひげ海賊団三番隊隊長。体をダイヤモンドに変える。",
+          "affiliation": "白ひげ海賊団",
+          "bounty": 0
+        }
+      ]
+    },
+    {
+      "id": "vista",
+      "firstAppearanceChapter": 234,
+      "firstAppearanceArcId": "arc_skypiea",
+      "defaultName": "ビスタ",
+      "devilFruitId": null,
+      "history": [
+        {
+          "chapter": 234,
+          "type": "初登場",
+          "summary": "白ひげ海賊団五番隊隊長。「花剣」の異名を持つ剣士。",
+          "affiliation": "白ひげ海賊団",
+          "bounty": 0
+        }
+      ]
+    },
+    {
+      "id": "doflamingo",
+      "firstAppearanceChapter": 233,
+      "firstAppearanceArcId": "arc_skypiea",
+      "defaultName": "ドンキホーテ・ドフラミンゴ",
+      "devilFruitId": "ito-ito",
+      "history": [
+        {
+          "chapter": 233,
+          "type": "初登場",
+          "summary": "王下七武海。ドンキホーテ海賊団の船長で、元懸賞金3億4000万ベリー。",
+          "affiliation": "王下七武海",
+          "bounty": 340000000
+        }
+      ]
+    },
+    {
+      "id": "kuma",
+      "firstAppearanceChapter": 234,
+      "firstAppearanceArcId": "arc_skypiea",
+      "defaultName": "バーソロミュー・くま",
+      "devilFruitId": "nikyu-nikyu",
+      "history": [
+        {
+          "chapter": 234,
+          "type": "初登場",
+          "summary": "王下七武海。ニキュニキュの実で触れたものを弾き飛ばす。",
+          "affiliation": "王下七武海",
+          "bounty": 0
+        }
+      ]
+    },
+    {
+      "id": "sengoku",
+      "firstAppearanceChapter": 234,
+      "firstAppearanceArcId": "arc_skypiea",
+      "defaultName": "センゴク",
+      "devilFruitId": "hito-hito-daibutsu",
+      "history": [
+        {
+          "chapter": 234,
+          "type": "初登場",
+          "summary": "海軍本部元帥。「仏のセンゴク」と呼ばれる。",
+          "affiliation": "海軍",
+          "bounty": 0
+        }
+      ]
+    },
+    {
+      "id": "aokiji",
+      "firstAppearanceChapter": 303,
+      "firstAppearanceArcId": "arc_water7",
+      "defaultName": "クザン",
+      "devilFruitId": "hie-hie",
+      "history": [
+        {
+          "chapter": 303,
+          "type": "初登場",
+          "summary": "海軍本部大将「青雉」。ヒエヒエの実の能力者。",
+          "affiliation": "海軍",
+          "bounty": 0
+        },
+        {
+          "chapter": 723,
+          "type": "所属変更",
+          "summary": "海軍を離れ、黒ひげ海賊団と行動を共にしていると報じられた。",
+          "affiliation": "黒ひげ海賊団"
+        }
+      ]
+    },
+    {
+      "id": "akainu",
+      "firstAppearanceChapter": 397,
+      "firstAppearanceArcId": "arc_water7",
+      "defaultName": "サカズキ",
+      "devilFruitId": "magu-magu",
+      "history": [
+        {
+          "chapter": 397,
+          "type": "初登場",
+          "summary": "海軍本部中将としてオハラの事件に現れた。",
+          "affiliation": "海軍",
+          "bounty": 0
+        },
+        {
+          "chapter": 554,
+          "type": "進展",
+          "summary": "大将「赤犬」として頂上戦争に参戦した。マグマグの実の能力者。"
+        }
+      ]
+    },
+    {
+      "id": "garp",
+      "firstAppearanceChapter": 431,
+      "firstAppearanceArcId": "arc_water7",
+      "defaultName": "モンキー・D・ガープ",
+      "devilFruitId": null,
+      "history": [
+        {
+          "chapter": 431,
+          "type": "初登場",
+          "summary": "海軍本部中将。「海軍の英雄」と呼ばれるルフィの祖父。",
+          "affiliation": "海軍",
+          "bounty": 0
+        }
+      ]
+    },
+    {
+      "id": "moria",
+      "firstAppearanceChapter": 449,
+      "firstAppearanceArcId": "arc_thriller_bark",
+      "defaultName": "ゲッコー・モリア",
+      "devilFruitId": "kage-kage",
+      "history": [
+        {
+          "chapter": 449,
+          "type": "初登場",
+          "summary": "王下七武海。スリラーバークの主で、カゲカゲの実の能力者。元懸賞金3億2000万ベリー。",
+          "affiliation": "王下七武海",
+          "bounty": 320000000
+        }
+      ]
+    },
+    {
+      "id": "perona",
+      "firstAppearanceChapter": 449,
+      "firstAppearanceArcId": "arc_thriller_bark",
+      "defaultName": "ペローナ",
+      "devilFruitId": "horo-horo",
+      "history": [
+        {
+          "chapter": 449,
+          "type": "初登場",
+          "summary": "スリラーバークの「ゴーストプリンセス」。ホロホロの実の能力者。",
+          "affiliation": "スリラーバーク海賊団",
+          "bounty": 0
+        }
+      ]
+    },
+    {
+      "id": "shakky",
+      "firstAppearanceChapter": 498,
+      "firstAppearanceArcId": "arc_summit_war",
+      "defaultName": "シャッキー",
+      "devilFruitId": null,
+      "history": [
+        {
+          "chapter": 498,
+          "type": "初登場",
+          "summary": "シャボンディ諸島で「シャクヤクのぼったくりBAR」を営む情報通。",
+          "affiliation": "シャボンディ諸島",
+          "bounty": 0
+        }
+      ]
+    },
+    {
+      "id": "rayleigh",
+      "firstAppearanceChapter": 500,
+      "firstAppearanceArcId": "arc_summit_war",
+      "defaultName": "シルバーズ・レイリー",
+      "devilFruitId": null,
+      "history": [
+        {
+          "chapter": 500,
+          "type": "初登場",
+          "summary": "元ロジャー海賊団副船長「冥王」。シャボンディ諸島でコーティング職人をしている。",
+          "affiliation": "ロジャー海賊団",
+          "bounty": 0
+        }
+      ]
+    },
+    {
+      "id": "kizaru",
+      "firstAppearanceChapter": 504,
+      "firstAppearanceArcId": "arc_summit_war",
+      "defaultName": "ボルサリーノ",
+      "devilFruitId": "pika-pika",
+      "history": [
+        {
+          "chapter": 504,
+          "type": "初登場",
+          "summary": "海軍本部大将「黄猿」。ピカピカの実の能力者。",
+          "affiliation": "海軍",
+          "bounty": 0
+        }
+      ]
+    },
+    {
+      "id": "hancock",
+      "firstAppearanceChapter": 516,
+      "firstAppearanceArcId": "arc_summit_war",
+      "defaultName": "ボア・ハンコック",
+      "devilFruitId": "mero-mero",
+      "history": [
+        {
+          "chapter": 516,
+          "type": "初登場",
+          "summary": "王下七武海。九蛇海賊団の船長で、元懸賞金8000万ベリー。",
+          "affiliation": "王下七武海",
+          "bounty": 80000000
+        },
+        {
+          "chapter": 1059,
+          "type": "懸賞金",
+          "summary": "懸賞金16億5900万ベリーと報じられた。",
+          "bounty": 1659000000
+        }
+      ]
+    },
+    {
+      "id": "magellan",
+      "firstAppearanceChapter": 528,
+      "firstAppearanceArcId": "arc_summit_war",
+      "defaultName": "マゼラン",
+      "devilFruitId": "doku-doku",
+      "history": [
+        {
+          "chapter": 528,
+          "type": "初登場",
+          "summary": "インペルダウンの署長。ドクドクの実の能力者。",
+          "affiliation": "インペルダウン",
+          "bounty": 0
+        }
+      ]
+    },
+    {
+      "id": "hannyabal",
+      "firstAppearanceChapter": 528,
+      "firstAppearanceArcId": "arc_summit_war",
+      "defaultName": "ハンニャバル",
+      "devilFruitId": null,
+      "history": [
+        {
+          "chapter": 528,
+          "type": "初登場",
+          "summary": "インペルダウンの副署長。野心家だが職務には忠実。",
+          "affiliation": "インペルダウン",
+          "bounty": 0
+        }
+      ]
+    },
+    {
+      "id": "ivankov",
+      "firstAppearanceChapter": 537,
+      "firstAppearanceArcId": "arc_summit_war",
+      "defaultName": "エンポリオ・イワンコフ",
+      "devilFruitId": "horu-horu",
+      "history": [
+        {
+          "chapter": 537,
+          "type": "初登場",
+          "summary": "革命軍の幹部。「ニューカマー」の女王。ホルホルの実の能力者。",
+          "affiliation": "革命軍",
+          "bounty": 0
+        }
+      ]
+    },
+    {
+      "id": "inazuma",
+      "firstAppearanceChapter": 537,
+      "firstAppearanceArcId": "arc_summit_war",
+      "defaultName": "イナズマ",
+      "devilFruitId": "choki-choki",
+      "history": [
+        {
+          "chapter": 537,
+          "type": "初登場",
+          "summary": "革命軍の幹部。チョキチョキの実で何でも切り取る。",
+          "affiliation": "革命軍",
+          "bounty": 0
+        }
+      ]
+    },
+    {
+      "id": "sabo",
+      "firstAppearanceChapter": 583,
+      "firstAppearanceArcId": "arc_summit_war",
+      "defaultName": "サボ",
+      "devilFruitId": "mera-mera",
+      "history": [
+        {
+          "chapter": 583,
+          "type": "初登場",
+          "summary": "ルフィとエースの義兄弟。革命軍の参謀総長。",
+          "affiliation": "革命軍",
+          "bounty": 0
+        },
+        {
+          "chapter": 744,
+          "type": "進展",
+          "summary": "メラメラの実を受け継いだ。",
+          "bounty": 602000000
+        }
+      ]
+    },
+    {
+      "id": "law",
+      "firstAppearanceChapter": 498,
+      "firstAppearanceArcId": "arc_summit_war",
+      "defaultName": "トラファルガー・ロー",
+      "devilFruitId": "ope-ope",
+      "history": [
+        {
+          "chapter": 498,
+          "type": "初登場",
+          "summary": "ハートの海賊団の船長。懸賞金2億ベリーの「死の外科医」。",
+          "affiliation": "ハートの海賊団",
+          "bounty": 200000000
+        },
+        {
+          "chapter": 801,
+          "type": "懸賞金",
+          "summary": "懸賞金が5億ベリーになった。",
+          "bounty": 500000000
+        },
+        {
+          "chapter": 1053,
+          "type": "懸賞金",
+          "summary": "懸賞金が30億ベリーになった。",
+          "bounty": 3000000000
+        }
+      ]
+    },
+    {
+      "id": "kid",
+      "firstAppearanceChapter": 498,
+      "firstAppearanceArcId": "arc_summit_war",
+      "defaultName": "ユースタス・キッド",
+      "devilFruitId": "jiki-jiki",
+      "history": [
+        {
+          "chapter": 498,
+          "type": "初登場",
+          "summary": "キッド海賊団の船長。懸賞金3億1500万ベリー。磁力を操る。",
+          "affiliation": "キッド海賊団",
+          "bounty": 315000000
+        },
+        {
+          "chapter": 1053,
+          "type": "懸賞金",
+          "summary": "懸賞金が30億ベリーになった。",
+          "bounty": 3000000000
+        }
+      ]
+    },
+    {
+      "id": "killer",
+      "firstAppearanceChapter": 498,
+      "firstAppearanceArcId": "arc_summit_war",
+      "defaultName": "キラー",
+      "devilFruitId": null,
+      "history": [
+        {
+          "chapter": 498,
+          "type": "初登場",
+          "summary": "キッド海賊団の戦闘員。懸賞金1億6200万ベリー。",
+          "affiliation": "キッド海賊団",
+          "bounty": 162000000
+        },
+        {
+          "chapter": 1053,
+          "type": "懸賞金",
+          "summary": "懸賞金が2億ベリーになった。",
+          "bounty": 200000000
+        }
+      ]
+    },
+    {
+      "id": "hawkins",
+      "firstAppearanceChapter": 498,
+      "firstAppearanceArcId": "arc_summit_war",
+      "defaultName": "バジル・ホーキンス",
+      "devilFruitId": "wara-wara",
+      "history": [
+        {
+          "chapter": 498,
+          "type": "初登場",
+          "summary": "ホーキンス海賊団の船長。占いで生存率を語る。懸賞金2億4900万ベリー。",
+          "affiliation": "ホーキンス海賊団",
+          "bounty": 249000000
+        },
+        {
+          "chapter": 801,
+          "type": "懸賞金",
+          "summary": "懸賞金が3億2000万ベリーになった。",
+          "bounty": 320000000
+        }
+      ]
+    },
+    {
+      "id": "drake",
+      "firstAppearanceChapter": 498,
+      "firstAppearanceArcId": "arc_summit_war",
+      "defaultName": "X・ドレーク",
+      "devilFruitId": "ryu-ryu-allosaurus",
+      "history": [
+        {
+          "chapter": 498,
+          "type": "初登場",
+          "summary": "ドレーク海賊団の船長。元海軍将校。懸賞金2億2200万ベリー。",
+          "affiliation": "ドレーク海賊団",
+          "bounty": 222000000
+        },
+        {
+          "chapter": 956,
+          "type": "所属変更",
+          "summary": "海軍の特殊部隊「SWORD」の隊長であることが明かされた。",
+          "affiliation": "海軍"
+        }
+      ]
+    },
+    {
+      "id": "apoo",
+      "firstAppearanceChapter": 498,
+      "firstAppearanceArcId": "arc_summit_war",
+      "defaultName": "スクラッチメン・アプー",
+      "devilFruitId": "oto-oto",
+      "history": [
+        {
+          "chapter": 498,
+          "type": "初登場",
+          "summary": "オンエア海賊団の船長。体を楽器に変える。懸賞金1億9800万ベリー。",
+          "affiliation": "オンエア海賊団",
+          "bounty": 198000000
+        },
+        {
+          "chapter": 801,
+          "type": "懸賞金",
+          "summary": "懸賞金が3億5000万ベリーになった。",
+          "bounty": 350000000
+        }
+      ]
+    },
+    {
+      "id": "bege",
+      "firstAppearanceChapter": 498,
+      "firstAppearanceArcId": "arc_summit_war",
+      "defaultName": "カポネ・ベッジ",
+      "devilFruitId": "shiro-shiro",
+      "history": [
+        {
+          "chapter": 498,
+          "type": "初登場",
+          "summary": "ファイアタンク海賊団の船長。体内に要塞を持つ。懸賞金1億3800万ベリー。",
+          "affiliation": "ファイアタンク海賊団",
+          "bounty": 138000000
+        },
+        {
+          "chapter": 903,
+          "type": "懸賞金",
+          "summary": "懸賞金が3億5000万ベリーになった。",
+          "bounty": 350000000
+        }
+      ]
+    },
+    {
+      "id": "urouge",
+      "firstAppearanceChapter": 498,
+      "firstAppearanceArcId": "arc_summit_war",
+      "defaultName": "ウルージ",
+      "devilFruitId": null,
+      "history": [
+        {
+          "chapter": 498,
+          "type": "初登場",
+          "summary": "破戒僧海賊団の船長。懸賞金1億800万ベリー。",
+          "affiliation": "破戒僧海賊団",
+          "bounty": 108000000
+        }
+      ]
+    },
+    {
+      "id": "bonney",
+      "firstAppearanceChapter": 498,
+      "firstAppearanceArcId": "arc_summit_war",
+      "defaultName": "ジュエリー・ボニー",
+      "devilFruitId": null,
+      "history": [
+        {
+          "chapter": 498,
+          "type": "初登場",
+          "summary": "ボニー海賊団の船長。懸賞金1億4000万ベリー。",
+          "affiliation": "ボニー海賊団",
+          "bounty": 140000000
+        },
+        {
+          "chapter": 1058,
+          "type": "懸賞金",
+          "summary": "懸賞金が3億2000万ベリーになった。",
+          "bounty": 320000000
+        }
+      ]
+    }
+  ],
+  "devilFruits": [
+    {
+      "id": "baku-baku",
+      "firstAppearanceChapter": 131,
+      "currentUserId": "wapol",
+      "history": [
+        {
+          "chapter": 131,
+          "name": "バクバクの実",
+          "category": "超人系",
+          "isAwakened": false,
+          "description": "何でも食べて体内で加工・合体させることができる。"
+        }
+      ]
+    },
+    {
+      "id": "ushi-ushi-bison",
+      "firstAppearanceChapter": 131,
+      "currentUserId": "dalton",
+      "history": [
+        {
+          "chapter": 131,
+          "name": "ウシウシの実 モデル“バイソン”",
+          "category": "動物系",
+          "isAwakened": false,
+          "description": "バイソンに変身する。ドルトンの守りの要。"
+        }
+      ]
+    },
+    {
+      "id": "goro-goro",
+      "firstAppearanceChapter": 254,
+      "currentUserId": "enel",
+      "history": [
+        {
+          "chapter": 254,
+          "name": "ゴロゴロの実",
+          "category": "自然系",
+          "isAwakened": false,
+          "description": "体を雷に変え、雷を操る。無敵と称される自然系の一つ。"
+        }
+      ]
+    },
+    {
+      "id": "gura-gura",
+      "firstAppearanceChapter": 552,
+      "currentUserId": "whitebeard",
+      "history": [
+        {
+          "chapter": 552,
+          "name": "グラグラの実",
+          "category": "超人系",
+          "isAwakened": false,
+          "description": "振動を起こし、地震や津波を引き起こす。世界を滅ぼす力と恐れられる。"
+        }
+      ]
+    },
+    {
+      "id": "tori-tori-phoenix",
+      "firstAppearanceChapter": 553,
+      "currentUserId": "marco",
+      "history": [
+        {
+          "chapter": 553,
+          "name": "トリトリの実 幻獣種 モデル“フェニックス”",
+          "category": "動物系（幻獣種）",
+          "isAwakened": false,
+          "description": "不死鳥に変身し、再生の炎で傷を癒す。"
+        }
+      ]
+    },
+    {
+      "id": "kira-kira",
+      "firstAppearanceChapter": 553,
+      "currentUserId": "jozu",
+      "history": [
+        {
+          "chapter": 553,
+          "name": "キラキラの実",
+          "category": "超人系",
+          "isAwakened": false,
+          "description": "体をダイヤモンドに変える。世界一の硬度を誇る。"
+        }
+      ]
+    },
+    {
+      "id": "ito-ito",
+      "firstAppearanceChapter": 700,
+      "currentUserId": "doflamingo",
+      "history": [
+        {
+          "chapter": 700,
+          "name": "イトイトの実",
+          "category": "超人系",
+          "isAwakened": false,
+          "description": "体から糸を出し、人を操ったり空を移動したりできる。"
+        }
+      ]
+    },
+    {
+      "id": "nikyu-nikyu",
+      "firstAppearanceChapter": 484,
+      "currentUserId": "kuma",
+      "history": [
+        {
+          "chapter": 484,
+          "name": "ニキュニキュの実",
+          "category": "超人系",
+          "isAwakened": false,
+          "description": "肉球で触れたものを弾き飛ばす。痛みや疲労すら弾き出せる。"
+        }
+      ]
+    },
+    {
+      "id": "hito-hito-daibutsu",
+      "firstAppearanceChapter": 587,
+      "currentUserId": "sengoku",
+      "history": [
+        {
+          "chapter": 587,
+          "name": "ヒトヒトの実 幻獣種 モデル“大仏”",
+          "category": "動物系（幻獣種）",
+          "isAwakened": false,
+          "description": "大仏に変身し、衝撃波を放つ。センゴクの「仏」の由来。"
+        }
+      ]
+    },
+    {
+      "id": "hie-hie",
+      "firstAppearanceChapter": 303,
+      "currentUserId": "aokiji",
+      "history": [
+        {
+          "chapter": 303,
+          "name": "ヒエヒエの実",
+          "category": "自然系",
+          "isAwakened": false,
+          "description": "体を氷に変え、触れたものを凍らせる。海面すら凍らせる。"
+        }
+      ]
+    },
+    {
+      "id": "magu-magu",
+      "firstAppearanceChapter": 554,
+      "currentUserId": "akainu",
+      "history": [
+        {
+          "chapter": 554,
+          "name": "マグマグの実",
+          "category": "自然系",
+          "isAwakened": false,
+          "description": "体をマグマに変え、焼き尽くす。自然系の中でも最高峰の攻撃力。"
+        }
+      ]
+    },
+    {
+      "id": "kage-kage",
+      "firstAppearanceChapter": 449,
+      "currentUserId": "moria",
+      "history": [
+        {
+          "chapter": 449,
+          "name": "カゲカゲの実",
+          "category": "超人系",
+          "isAwakened": false,
+          "description": "影を切り取って操る。影を入れた死体をゾンビとして動かせる。"
+        }
+      ]
+    },
+    {
+      "id": "horo-horo",
+      "firstAppearanceChapter": 449,
+      "currentUserId": "perona",
+      "history": [
+        {
+          "chapter": 449,
+          "name": "ホロホロの実",
+          "category": "超人系",
+          "isAwakened": false,
+          "description": "ゴーストを生み出す。ネガティブホロウに触れると気力を失う。"
+        }
+      ]
+    },
+    {
+      "id": "pika-pika",
+      "firstAppearanceChapter": 504,
+      "currentUserId": "kizaru",
+      "history": [
+        {
+          "chapter": 504,
+          "name": "ピカピカの実",
+          "category": "自然系",
+          "isAwakened": false,
+          "description": "体を光に変え、光速で移動・攻撃する。"
+        }
+      ]
+    },
+    {
+      "id": "mero-mero",
+      "firstAppearanceChapter": 516,
+      "currentUserId": "hancock",
+      "history": [
+        {
+          "chapter": 516,
+          "name": "メロメロの実",
+          "category": "超人系",
+          "isAwakened": false,
+          "description": "魅了された者を石に変える。ハンコックの美貌と相まって絶大な効果を持つ。"
+        }
+      ]
+    },
+    {
+      "id": "doku-doku",
+      "firstAppearanceChapter": 528,
+      "currentUserId": "magellan",
+      "history": [
+        {
+          "chapter": 528,
+          "name": "ドクドクの実",
+          "category": "超人系",
+          "isAwakened": false,
+          "description": "体から毒を生み出す。インペルダウンの守りの要。"
+        }
+      ]
+    },
+    {
+      "id": "horu-horu",
+      "firstAppearanceChapter": 537,
+      "currentUserId": "ivankov",
+      "history": [
+        {
+          "chapter": 537,
+          "name": "ホルホルの実",
+          "category": "超人系",
+          "isAwakened": false,
+          "description": "ホルモンを操り、体温や性別すら変えることができる。"
+        }
+      ]
+    },
+    {
+      "id": "choki-choki",
+      "firstAppearanceChapter": 537,
+      "currentUserId": "inazuma",
+      "history": [
+        {
+          "chapter": 537,
+          "name": "チョキチョキの実",
+          "category": "超人系",
+          "isAwakened": false,
+          "description": "体をハサミに変え、あらゆるものを切り取って加工できる。"
+        }
+      ]
+    },
+    {
+      "id": "ope-ope",
+      "firstAppearanceChapter": 659,
+      "currentUserId": "law",
+      "history": [
+        {
+          "chapter": 659,
+          "name": "オペオペの実",
+          "category": "超人系",
+          "isAwakened": false,
+          "description": "円形の手術室「ROOM」を展開し、その中では何でも切り分け・入れ替えできる。"
+        }
+      ]
+    },
+    {
+      "id": "jiki-jiki",
+      "firstAppearanceChapter": 498,
+      "currentUserId": "kid",
+      "history": [
+        {
+          "chapter": 498,
+          "name": "ジキジキの実",
+          "category": "超人系",
+          "isAwakened": false,
+          "description": "磁力を操り、鉄を引き寄せて武器にする。"
+        }
+      ]
+    },
+    {
+      "id": "wara-wara",
+      "firstAppearanceChapter": 498,
+      "currentUserId": "hawkins",
+      "history": [
+        {
+          "chapter": 498,
+          "name": "ワラワラの実",
+          "category": "超人系",
+          "isAwakened": false,
+          "description": "藁人形にダメージを肩代わりさせ、藁の怪物にもなれる。"
+        }
+      ]
+    },
+    {
+      "id": "ryu-ryu-allosaurus",
+      "firstAppearanceChapter": 990,
+      "currentUserId": "drake",
+      "history": [
+        {
+          "chapter": 990,
+          "name": "リュウリュウの実 古代種 モデル“アロサウルス”",
+          "category": "動物系（古代種）",
+          "isAwakened": false,
+          "description": "肉食恐竜アロサウルスに変身する。"
+        }
+      ]
+    },
+    {
+      "id": "oto-oto",
+      "firstAppearanceChapter": 498,
+      "currentUserId": "apoo",
+      "history": [
+        {
+          "chapter": 498,
+          "name": "オトオトの実",
+          "category": "超人系",
+          "isAwakened": false,
+          "description": "体を楽器に変え、音を衝撃に変えて攻撃する。"
+        }
+      ]
+    },
+    {
+      "id": "shiro-shiro",
+      "firstAppearanceChapter": 498,
+      "currentUserId": "bege",
+      "history": [
+        {
+          "chapter": 498,
+          "name": "シロシロの実",
+          "category": "超人系",
+          "isAwakened": false,
+          "description": "体内が要塞になっており、仲間や武器を収容できる。"
+        }
+      ]
+    },
+    {
+      "id": "mera-mera",
+      "firstAppearanceChapter": 154,
+      "currentUserId": "sabo",
+      "history": [
+        {
+          "chapter": 744,
+          "name": "メラメラの実",
+          "category": "自然系",
+          "isAwakened": false,
+          "description": "エースの死後、サボが受け継いだ。炎を操る力は革命軍の戦力となった。"
+        }
+      ]
+    }
+  ],
+  "foreshadowings": []
+}

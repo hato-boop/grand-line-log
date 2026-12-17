@@ -426,6 +426,37 @@ button.lock-badge:active{background:var(--gold-soft);color:var(--ink)}
 .import-option[disabled]{opacity:.45;cursor:default}
 .import-option[disabled]:active{background:var(--card);border-color:var(--line-dark)}
 #pasteJson{font-family:var(--mono);font-size:12.5px;min-height:190px;line-height:1.55}
+
+/* ---------- GitHubパック読み込み ---------- */
+.pack-list{display:flex;flex-direction:column}
+.pack-row{
+  display:flex;align-items:center;gap:10px;padding:10px 0;
+  border-top:1px solid var(--line);
+}
+.pack-row:first-child{border-top:none;padding-top:2px}
+.pack-info{flex:1;min-width:0}
+.pack-name{font-family:var(--serif);font-weight:700;font-size:14.5px;line-height:1.45;word-break:break-word}
+.pack-file{font-family:var(--mono);font-size:11px;color:var(--sub);word-break:break-all}
+.pack-desc{font-size:12px;color:var(--sub);line-height:1.55}
+.pack-row .small-btn{flex:0 0 auto;color:var(--crimson);border-color:rgba(155,27,48,.45);background:#FBF3EC}
+.pack-row .small-btn:active{background:var(--crimson);color:#FFF7E8}
+.pack-row .small-btn[disabled],.pack-all-btn[disabled]{opacity:.45;cursor:default}
+.pack-result{font-size:12px;font-weight:700;line-height:1.55;margin-top:3px;color:#7A5A06;word-break:break-word}
+.pack-result.error{color:var(--crimson)}
+.pack-message{font-size:12.5px;color:var(--sub);margin:0 0 10px;line-height:1.6}
+.pack-message.error{color:var(--crimson);font-weight:700}
+.pack-all-btn{
+  width:100%;margin-top:11px;border:1px solid var(--crimson-dark);background:var(--crimson);
+  color:#FFF7E8;border-radius:10px;padding:11px;font-size:14px;font-weight:700;min-height:46px;
+}
+.pack-all-btn:active{background:var(--crimson-dark)}
+.pack-head{display:flex;align-items:center;gap:10px}
+.pack-head .backup-title{flex:1;min-width:0}
+.pack-refresh{
+  flex:0 0 auto;background:none;border:none;color:var(--sub);font-size:12px;font-weight:700;
+  text-decoration:underline;text-underline-offset:3px;padding:8px 2px;min-height:36px;
+}
+.pack-refresh[disabled]{opacity:.45;cursor:default}
 </style>
 </head>
 <body>
@@ -906,6 +937,15 @@ var state = {
   foreSegment:"all", foreTheme:"all",
   memoSort:"new", memoFilter:"all", memoQuery:""
 };
+/* GitHubパック（./packs/packs.json）の一覧と取り込み状態。
+   マイメモタブを開いたときに一度だけ取得し、以後は画面遷移しても保持する。 */
+var githubPacks = {
+  status:"idle",        /* idle | loading | loaded | error */
+  packs:[],             /* [{file, name, description}] */
+  busy:null,            /* 取り込み中の file、または "__all__" */
+  results:{},           /* file -> {text, ok} */
+  message:null          /* {text, ok} 全体への結果表示 */
+};
 var mainEl = document.getElementById("main");
 
 function renderHeader(){
@@ -930,6 +970,10 @@ function render(scrollTop){
     mainEl.innerHTML = memosHTML();
   }
   if(scrollTop) window.scrollTo(0,0);
+  /* マイメモを開いたら、GitHubパック一覧を一度だけ取得する */
+  if(state.tab === "memos" && !state.detailStack.length && githubPacks.status === "idle"){
+    loadGithubPacks();
+  }
 }
 function searchBoxHTML(id, value, placeholder){
   return '<div class="search">' +
@@ -1435,6 +1479,7 @@ function memosHTML(){
         '<button type="button" class="small-btn wide" data-action="import-text">⬆ JSONテキストを貼り付けて読み込む</button>' +
       '</div>' +
     '</div>' +
+    githubPacksHTML() +
     searchBoxHTML("memoSearch", state.memoQuery, "メモ本文を検索") +
     '<div class="memo-tools"><div class="segmented" role="group" aria-label="並び順">' +
       '<button type="button" data-action="memo-sort" data-value="new" aria-pressed="' + (state.memoSort === "new") + '">新しい話数順</button>' +
@@ -2058,6 +2103,38 @@ function mergeArcs(existing, incoming){
   return { list:list, added:added, updated:updated };
 }
 
+/* マージ取り込み本体。ファイル・テキスト・GitHubパックのどれからでも使う。
+   既存のマイメモ・読了ライン設定には触れず、追加・更新の件数を返す。 */
+function mergeIncoming(incoming){
+  var summary = [];
+  var added = 0, updated = 0;
+  if(incoming.characters){
+    var rc = mergeCollection(characters, incoming.characters, mergeCharacter);
+    characters = rc.list; persistCharacters();
+    added += rc.added; updated += rc.updated;
+    summary.push("人物 新規" + rc.added + "名・更新" + rc.updated + "名");
+  }
+  if(incoming.devilFruits){
+    var rf = mergeCollection(devilFruits, incoming.devilFruits, mergeDevilFruit);
+    devilFruits = rf.list; persistFruits();
+    added += rf.added; updated += rf.updated;
+    summary.push("悪魔の実 新規" + rf.added + "個・更新" + rf.updated + "個");
+  }
+  if(incoming.foreshadowings){
+    var rfo = mergeCollection(foreshadowings, incoming.foreshadowings, mergeForeshadowing);
+    foreshadowings = rfo.list; persistForeshadowings();
+    added += rfo.added; updated += rfo.updated;
+    summary.push("伏線 新規" + rfo.added + "件・更新" + rfo.updated + "件");
+  }
+  if(incoming.arcs){
+    var ra = mergeArcs(arcs, incoming.arcs);
+    arcs = ra.list; persistArcs();
+    added += ra.added; updated += ra.updated;
+    summary.push("章 新規" + ra.added + "章・更新" + ra.updated + "章");
+  }
+  return { summary:summary, added:added, updated:updated };
+}
+
 function applyImport(mode){
   if(!pendingImport) return;
   var incoming = pendingImport.incoming;
@@ -2067,30 +2144,10 @@ function applyImport(mode){
   closeBackdrop("importBackdrop");
 
   if(mode === "merge"){
-    var summary = [];
-    if(incoming.characters){
-      var rc = mergeCollection(characters, incoming.characters, mergeCharacter);
-      characters = rc.list; persistCharacters();
-      summary.push("人物 新規" + rc.added + "名・更新" + rc.updated + "名");
-    }
-    if(incoming.devilFruits){
-      var rf = mergeCollection(devilFruits, incoming.devilFruits, mergeDevilFruit);
-      devilFruits = rf.list; persistFruits();
-      summary.push("悪魔の実 新規" + rf.added + "個・更新" + rf.updated + "個");
-    }
-    if(incoming.foreshadowings){
-      var rfo = mergeCollection(foreshadowings, incoming.foreshadowings, mergeForeshadowing);
-      foreshadowings = rfo.list; persistForeshadowings();
-      summary.push("伏線 新規" + rfo.added + "件・更新" + rfo.updated + "件");
-    }
-    if(incoming.arcs){
-      var ra = mergeArcs(arcs, incoming.arcs);
-      arcs = ra.list; persistArcs();
-      summary.push("章 新規" + ra.added + "章・更新" + ra.updated + "章");
-    }
+    var merged = mergeIncoming(incoming);
     state.detailStack = [];
     render(false);
-    toast("マージしました（" + summary.join("／") + "）");
+    toast("マージしました（" + merged.summary.join("／") + "）");
     return;
   }
 
@@ -2160,6 +2217,173 @@ document.getElementById("pasteRead").addEventListener("click", function(){
   document.getElementById("pasteJson").value = "";
   handleImportData(data);
 });
+
+/* ---------- GitHubパック読み込み ----------
+   リポジトリの ./packs/ フォルダに置いたJSONパックをタップで取り込む。
+   ./packs/packs.json（ファイル名と表示名の一覧）をfetchしてパック一覧を表示し、
+   各パックは既存のマージ読み込み（追記・更新）で取り込む。
+   マイメモ・読了ライン設定はそのまま残る。 */
+function githubPacksHTML(){
+  var g = githubPacks;
+  var body = "";
+  if(g.status === "idle" || g.status === "loading"){
+    body = '<p class="pack-message" aria-live="polite">パック一覧を読み込んでいます…</p>';
+  }else if(g.status === "error"){
+    body = '<p class="pack-message error" aria-live="polite">パック一覧を取得できませんでした。オフラインのときや、packsフォルダがまだ無いときは読み込めません。</p>' +
+      '<button type="button" class="small-btn" data-action="github-refresh">もう一度試す</button>';
+  }else if(!g.packs.length){
+    body = '<p class="pack-message" aria-live="polite">読み込めるパックがまだありません。</p>';
+  }else{
+    body = '<div class="pack-list">' + g.packs.map(function(pack){
+      var result = g.results[pack.file];
+      var busyThis = g.busy === pack.file;
+      return '<div class="pack-row">' +
+        '<div class="pack-info">' +
+          '<div class="pack-name">' + esc(pack.name) + '</div>' +
+          (pack.description ? '<div class="pack-desc">' + esc(pack.description) + '</div>' : '') +
+          '<div class="pack-file">packs/' + esc(pack.file) + '</div>' +
+          (result ? '<div class="pack-result' + (result.ok ? '' : ' error') + '" aria-live="polite">' + esc(result.text) + '</div>' : '') +
+        '</div>' +
+        '<button type="button" class="small-btn" data-action="github-import" data-file="' + esc(pack.file) + '"' +
+          (g.busy ? ' disabled' : '') + '>' + (busyThis ? '読み込み中…' : '読み込む') + '</button>' +
+      '</div>';
+    }).join("") + '</div>' +
+    (g.message ? '<p class="pack-message' + (g.message.ok ? '' : ' error') + '" style="margin-top:10px" aria-live="polite">' + esc(g.message.text) + '</p>' : '') +
+    '<button type="button" class="pack-all-btn" data-action="github-import-all"' + (g.busy ? ' disabled' : '') + '>' +
+      (g.busy === "__all__" ? 'すべて読み込み中…' : 'すべて読み込む（' + g.packs.length + 'パック）') + '</button>';
+  }
+  return '<div class="backup-panel">' +
+    '<div class="pack-head"><div class="backup-title">GitHubパックを読み込む</div>' +
+      (g.status === "loaded"
+        ? '<button type="button" class="pack-refresh" data-action="github-refresh"' + (g.busy ? ' disabled' : '') + '>一覧を更新</button>'
+        : '') +
+    '</div>' +
+    '<p class="backup-note">リポジトリの packs フォルダにあるJSONパックを、追記・更新（マージ）で取り込みます。既存のマイメモや読了ライン設定はそのまま残ります。</p>' +
+    body +
+  '</div>';
+}
+
+function fetchJSON(url){
+  return fetch(url, { cache:"no-cache" }).then(function(res){
+    if(!res.ok) throw new Error("HTTP " + res.status);
+    return res.json();
+  });
+}
+/* packs.json の形式ゆれを吸収する：
+   [{file, name}, …] / {packs:[{file, name}, …]} / ["pack1.json", …] */
+function normalizePackManifest(data){
+  var list = Array.isArray(data) ? data
+           : (data && Array.isArray(data.packs)) ? data.packs : null;
+  if(!list) return null;
+  var seen = {};
+  var packs = [];
+  list.forEach(function(entry){
+    var file = "", name = "", description = "";
+    if(typeof entry === "string"){
+      file = entry;
+    }else if(entry && typeof entry === "object"){
+      file = entry.file || entry.filename || entry.path || entry.url || "";
+      name = entry.name || entry.title || entry.label || entry.displayName || "";
+      description = entry.description || entry.desc || "";
+    }
+    file = String(file).trim().replace(/^\.\//, "").replace(/^packs\//, "");
+    /* packsフォルダの外や外部URLは読みに行かない */
+    if(!file || file.charAt(0) === "/" || file.indexOf("://") !== -1) return;
+    if(file.split("/").indexOf("..") !== -1) return;
+    if(!/\.json$/i.test(file) || seen[file]) return;
+    seen[file] = true;
+    packs.push({
+      file: file,
+      name: String(name || file).trim() || file,
+      description: String(description).trim()
+    });
+  });
+  return packs;
+}
+function loadGithubPacks(){
+  if(githubPacks.status === "loading" || githubPacks.busy) return;
+  githubPacks.status = "loading";
+  fetchJSON("./packs/packs.json").then(function(data){
+    var packs = normalizePackManifest(data);
+    if(!packs) throw new Error("invalid manifest");
+    githubPacks.packs = packs;
+    githubPacks.status = "loaded";
+  }, function(){
+    githubPacks.status = "error";
+  }).then(function(){
+    if(state.tab === "memos" && !state.detailStack.length) render(false);
+  });
+}
+function packURL(file){
+  return "./packs/" + file.split("/").map(encodeURIComponent).join("/");
+}
+/* 1パックをfetchしてマージ取り込みし、追加・更新の件数を返す */
+function importGithubPack(pack){
+  return fetchJSON(packURL(pack.file)).then(function(data){
+    var parsed = parseImportData(data);
+    if(parsed.error) throw new Error(parsed.error);
+    if(!parsed.mergeable) throw new Error("追記・更新できるデータが含まれていませんでした");
+    return mergeIncoming(parsed.incoming);
+  });
+}
+function packResultText(merged){
+  return "取り込みました：追加" + merged.added + "件・更新" + merged.updated + "件（" + merged.summary.join("／") + "）";
+}
+function packErrorText(err){
+  var msg = err && err.message ? String(err.message) : "";
+  /* データ内容の問題はそのまま、通信の問題は短く伝える */
+  if(msg && msg.indexOf("HTTP") !== 0 && msg !== "Failed to fetch" && msg.indexOf("NetworkError") === -1){
+    return msg + "。";
+  }
+  return "読み込めませんでした。通信状態を確認して、もう一度お試しください。";
+}
+function importOneGithubPack(file){
+  var pack = githubPacks.packs.filter(function(p){ return p.file === file; })[0];
+  if(!pack || githubPacks.busy) return;
+  githubPacks.busy = pack.file;
+  githubPacks.message = null;
+  delete githubPacks.results[pack.file];
+  render(false);
+  importGithubPack(pack).then(function(merged){
+    githubPacks.results[pack.file] = { text:packResultText(merged), ok:true };
+    toast("「" + pack.name + "」を読み込みました（追加" + merged.added + "件・更新" + merged.updated + "件）");
+  }, function(err){
+    githubPacks.results[pack.file] = { text:packErrorText(err), ok:false };
+    toast("パックを読み込めませんでした");
+  }).then(function(){
+    githubPacks.busy = null;
+    if(state.tab === "memos" && !state.detailStack.length) render(false);
+  });
+}
+function importAllGithubPacks(){
+  if(githubPacks.busy || !githubPacks.packs.length) return;
+  githubPacks.busy = "__all__";
+  githubPacks.message = null;
+  render(false);
+  var added = 0, updated = 0, done = 0, failed = [];
+  var chain = Promise.resolve();
+  githubPacks.packs.forEach(function(pack){
+    chain = chain.then(function(){
+      return importGithubPack(pack).then(function(merged){
+        added += merged.added; updated += merged.updated; done++;
+        githubPacks.results[pack.file] = { text:packResultText(merged), ok:true };
+      }, function(err){
+        failed.push(pack.name);
+        githubPacks.results[pack.file] = { text:packErrorText(err), ok:false };
+      }).then(function(){
+        if(state.tab === "memos" && !state.detailStack.length) render(false);
+      });
+    });
+  });
+  chain.then(function(){
+    githubPacks.busy = null;
+    var text = done + "パックを取り込みました：追加" + added + "件・更新" + updated + "件";
+    if(failed.length) text += "。読み込めなかったパック：" + failed.join("、");
+    githubPacks.message = { text:text, ok:!failed.length };
+    toast(failed.length ? "一部のパックを読み込めませんでした" : "すべてのパックを読み込みました");
+    if(state.tab === "memos" && !state.detailStack.length) render(false);
+  });
+}
 
 /* ---------- 登録・編集（人物・悪魔の実・伏線） ---------- */
 var CHARACTER_TYPES = ["初登場", "プロフィール", "懸賞金", "所属変更", "進展", "その他"];
@@ -2907,6 +3131,12 @@ mainEl.addEventListener("click", function(e){
   else if(action === "export"){ exportJSON(); }
   else if(action === "import"){ document.getElementById("importFile").click(); }
   else if(action === "import-text"){ openPasteModal(); }
+  else if(action === "github-refresh"){
+    githubPacks.status = "idle";
+    render(false); /* render内で一覧を再取得する */
+  }
+  else if(action === "github-import"){ importOneGithubPack(el.dataset.file); }
+  else if(action === "github-import-all"){ importAllGithubPacks(); }
 });
 /* 検索入力は一覧部分だけを差し替えてフォーカスを保つ */
 mainEl.addEventListener("input", function(e){

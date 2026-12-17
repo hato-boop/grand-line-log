@@ -1,0 +1,1334 @@
+{
+  "app": "GRAND LINE LOG",
+  "version": 1,
+  "packName": "キャラクターパック5：エッグヘッド編〜エルバフ編＋補完",
+  "characters": [
+    {
+      "id": "makino",
+      "firstAppearanceChapter": 1,
+      "firstAppearanceArcId": "arc_east_blue",
+      "defaultName": "マキノ",
+      "devilFruitId": null,
+      "history": [
+        {
+          "chapter": 1,
+          "type": "初登場",
+          "summary": "フーシャ村の酒場の女店主。幼いルフィを見守った。",
+          "affiliation": "フーシャ村",
+          "bounty": 0
+        }
+      ]
+    },
+    {
+      "id": "woop-slap",
+      "firstAppearanceChapter": 1,
+      "firstAppearanceArcId": "arc_east_blue",
+      "defaultName": "ウープ・スラップ",
+      "devilFruitId": null,
+      "history": [
+        {
+          "chapter": 1,
+          "type": "初登場",
+          "summary": "フーシャ村の村長。",
+          "affiliation": "フーシャ村",
+          "bounty": 0
+        }
+      ]
+    },
+    {
+      "id": "beckman",
+      "firstAppearanceChapter": 1,
+      "firstAppearanceArcId": "arc_east_blue",
+      "defaultName": "ベン・ベックマン",
+      "devilFruitId": null,
+      "history": [
+        {
+          "chapter": 1,
+          "type": "初登場",
+          "summary": "赤髪海賊団の副船長。冷静な頭脳派。",
+          "affiliation": "赤髪海賊団",
+          "bounty": 0
+        }
+      ]
+    },
+    {
+      "id": "yasopp",
+      "firstAppearanceChapter": 1,
+      "firstAppearanceArcId": "arc_east_blue",
+      "defaultName": "ヤソップ",
+      "devilFruitId": null,
+      "history": [
+        {
+          "chapter": 1,
+          "type": "初登場",
+          "summary": "赤髪海賊団の狙撃手。ウソップの父。",
+          "affiliation": "赤髪海賊団",
+          "bounty": 0
+        }
+      ]
+    },
+    {
+      "id": "lucky-roux",
+      "firstAppearanceChapter": 1,
+      "firstAppearanceArcId": "arc_east_blue",
+      "defaultName": "ラッキー・ルウ",
+      "devilFruitId": null,
+      "history": [
+        {
+          "chapter": 1,
+          "type": "初登場",
+          "summary": "赤髪海賊団の戦闘員。いつも肉を食べている。",
+          "affiliation": "赤髪海賊団",
+          "bounty": 0
+        }
+      ]
+    },
+    {
+      "id": "rika",
+      "firstAppearanceChapter": 3,
+      "firstAppearanceArcId": "arc_east_blue",
+      "defaultName": "リカ",
+      "devilFruitId": null,
+      "history": [
+        {
+          "chapter": 3,
+          "type": "初登場",
+          "summary": "シェルズタウンの少女。ゾロにおにぎりを届けた。",
+          "affiliation": "シェルズタウン",
+          "bounty": 0
+        }
+      ]
+    },
+    {
+      "id": "morgan",
+      "firstAppearanceChapter": 3,
+      "firstAppearanceArcId": "arc_east_blue",
+      "defaultName": "モーガン",
+      "devilFruitId": null,
+      "history": [
+        {
+          "chapter": 3,
+          "type": "初登場",
+          "summary": "海軍大佐。シェルズタウンを支配していた。",
+          "affiliation": "海軍",
+          "bounty": 0
+        }
+      ]
+    },
+    {
+      "id": "gaimon",
+      "firstAppearanceChapter": 22,
+      "firstAppearanceArcId": "arc_east_blue",
+      "defaultName": "ガイモン",
+      "devilFruitId": null,
+      "history": [
+        {
+          "chapter": 22,
+          "type": "初登場",
+          "summary": "珍獣島で宝箱にはまったまま暮らす男。",
+          "affiliation": "珍獣島",
+          "bounty": 0
+        }
+      ]
+    },
+    {
+      "id": "kuro",
+      "firstAppearanceChapter": 23,
+      "firstAppearanceArcId": "arc_east_blue",
+      "defaultName": "クロ",
+      "devilFruitId": null,
+      "history": [
+        {
+          "chapter": 23,
+          "type": "初登場",
+          "summary": "クロネコ海賊団の船長。執事クラハドールとして潜入していた。懸賞金1600万ベリー。",
+          "affiliation": "クロネコ海賊団",
+          "bounty": 16000000
+        }
+      ]
+    },
+    {
+      "id": "kaya",
+      "firstAppearanceChapter": 23,
+      "firstAppearanceArcId": "arc_east_blue",
+      "defaultName": "カヤ",
+      "devilFruitId": null,
+      "history": [
+        {
+          "chapter": 23,
+          "type": "初登場",
+          "summary": "シロップ村の富豪の娘。医者を目指す。",
+          "affiliation": "シロップ村",
+          "bounty": 0
+        }
+      ]
+    },
+    {
+      "id": "merry",
+      "firstAppearanceChapter": 23,
+      "firstAppearanceArcId": "arc_east_blue",
+      "defaultName": "メリー",
+      "devilFruitId": null,
+      "history": [
+        {
+          "chapter": 23,
+          "type": "初登場",
+          "summary": "カヤ家の執事。ゴーイング・メリー号の設計者。",
+          "affiliation": "シロップ村",
+          "bounty": 0
+        }
+      ]
+    },
+    {
+      "id": "jango",
+      "firstAppearanceChapter": 25,
+      "firstAppearanceArcId": "arc_east_blue",
+      "defaultName": "ジャンゴ",
+      "devilFruitId": null,
+      "history": [
+        {
+          "chapter": 25,
+          "type": "初登場",
+          "summary": "クロネコ海賊団の副船長。催眠術を使う。",
+          "affiliation": "クロネコ海賊団",
+          "bounty": 0
+        },
+        {
+          "chapter": 96,
+          "type": "所属変更",
+          "summary": "海軍に入隊した。",
+          "affiliation": "海軍"
+        }
+      ]
+    },
+    {
+      "id": "yosaku",
+      "firstAppearanceChapter": 42,
+      "firstAppearanceArcId": "arc_east_blue",
+      "defaultName": "ヨサク",
+      "devilFruitId": null,
+      "history": [
+        {
+          "chapter": 42,
+          "type": "初登場",
+          "summary": "ゾロの相棒だった賞金稼ぎ。",
+          "affiliation": "賞金稼ぎ",
+          "bounty": 0
+        }
+      ]
+    },
+    {
+      "id": "johnny",
+      "firstAppearanceChapter": 42,
+      "firstAppearanceArcId": "arc_east_blue",
+      "defaultName": "ジョニー",
+      "devilFruitId": null,
+      "history": [
+        {
+          "chapter": 42,
+          "type": "初登場",
+          "summary": "ゾロの相棒だった賞金稼ぎ。",
+          "affiliation": "賞金稼ぎ",
+          "bounty": 0
+        }
+      ]
+    },
+    {
+      "id": "zeff",
+      "firstAppearanceChapter": 43,
+      "firstAppearanceArcId": "arc_east_blue",
+      "defaultName": "ゼフ",
+      "devilFruitId": null,
+      "history": [
+        {
+          "chapter": 43,
+          "type": "初登場",
+          "summary": "海上レストラン「バラティエ」のオーナー。元海賊の「赫足のゼフ」。",
+          "affiliation": "バラティエ",
+          "bounty": 0
+        }
+      ]
+    },
+    {
+      "id": "patty",
+      "firstAppearanceChapter": 43,
+      "firstAppearanceArcId": "arc_east_blue",
+      "defaultName": "パティ",
+      "devilFruitId": null,
+      "history": [
+        {
+          "chapter": 43,
+          "type": "初登場",
+          "summary": "バラティエのコック。",
+          "affiliation": "バラティエ",
+          "bounty": 0
+        }
+      ]
+    },
+    {
+      "id": "carne",
+      "firstAppearanceChapter": 43,
+      "firstAppearanceArcId": "arc_east_blue",
+      "defaultName": "カルネ",
+      "devilFruitId": null,
+      "history": [
+        {
+          "chapter": 43,
+          "type": "初登場",
+          "summary": "バラティエのコック。",
+          "affiliation": "バラティエ",
+          "bounty": 0
+        }
+      ]
+    },
+    {
+      "id": "fullbody",
+      "firstAppearanceChapter": 43,
+      "firstAppearanceArcId": "arc_east_blue",
+      "defaultName": "フルボディ",
+      "devilFruitId": null,
+      "history": [
+        {
+          "chapter": 43,
+          "type": "初登場",
+          "summary": "海軍本部大尉。「鉄拳のフルボディ」。",
+          "affiliation": "海軍",
+          "bounty": 0
+        }
+      ]
+    },
+    {
+      "id": "krieg",
+      "firstAppearanceChapter": 44,
+      "firstAppearanceArcId": "arc_east_blue",
+      "defaultName": "ドン・クリーク",
+      "devilFruitId": null,
+      "history": [
+        {
+          "chapter": 44,
+          "type": "初登場",
+          "summary": "クリーク海賊団の総督。懸賞金1700万ベリー。",
+          "affiliation": "クリーク海賊団",
+          "bounty": 17000000
+        }
+      ]
+    },
+    {
+      "id": "gin",
+      "firstAppearanceChapter": 44,
+      "firstAppearanceArcId": "arc_east_blue",
+      "defaultName": "ギン",
+      "devilFruitId": null,
+      "history": [
+        {
+          "chapter": 44,
+          "type": "初登場",
+          "summary": "クリーク海賊団の総隊長。懸賞金1200万ベリー。",
+          "affiliation": "クリーク海賊団",
+          "bounty": 12000000
+        }
+      ]
+    },
+    {
+      "id": "pearl",
+      "firstAppearanceChapter": 44,
+      "firstAppearanceArcId": "arc_east_blue",
+      "defaultName": "パール",
+      "devilFruitId": null,
+      "history": [
+        {
+          "chapter": 44,
+          "type": "初登場",
+          "summary": "クリーク海賊団の戦闘員。鉄壁のパール。",
+          "affiliation": "クリーク海賊団",
+          "bounty": 0
+        }
+      ]
+    },
+    {
+      "id": "nojiko",
+      "firstAppearanceChapter": 69,
+      "firstAppearanceArcId": "arc_east_blue",
+      "defaultName": "ノジコ",
+      "devilFruitId": null,
+      "history": [
+        {
+          "chapter": 69,
+          "type": "初登場",
+          "summary": "ナミの義姉。ココヤシ村でみかん畑を守る。",
+          "affiliation": "ココヤシ村",
+          "bounty": 0
+        }
+      ]
+    },
+    {
+      "id": "genzo",
+      "firstAppearanceChapter": 69,
+      "firstAppearanceArcId": "arc_east_blue",
+      "defaultName": "ゲンゾウ",
+      "devilFruitId": null,
+      "history": [
+        {
+          "chapter": 69,
+          "type": "初登場",
+          "summary": "ココヤシ村の駐在。ナミとノジコの育ての親同然。",
+          "affiliation": "ココヤシ村",
+          "bounty": 0
+        }
+      ]
+    },
+    {
+      "id": "bellmere",
+      "firstAppearanceChapter": 77,
+      "firstAppearanceArcId": "arc_east_blue",
+      "defaultName": "ベルメール",
+      "devilFruitId": null,
+      "history": [
+        {
+          "chapter": 77,
+          "type": "初登場",
+          "summary": "ナミとノジコの育ての母。元海軍の女性。",
+          "affiliation": "ココヤシ村",
+          "bounty": 0
+        }
+      ]
+    },
+    {
+      "id": "hina",
+      "firstAppearanceChapter": 96,
+      "firstAppearanceArcId": "arc_east_blue",
+      "defaultName": "ヒナ",
+      "devilFruitId": "ori-ori",
+      "history": [
+        {
+          "chapter": 96,
+          "type": "初登場",
+          "summary": "海軍本部大佐。オリオリの実の能力者。",
+          "affiliation": "海軍",
+          "bounty": 0
+        }
+      ]
+    },
+    {
+      "id": "igaram",
+      "firstAppearanceChapter": 103,
+      "firstAppearanceArcId": "arc_alabasta",
+      "defaultName": "イガラム",
+      "devilFruitId": null,
+      "history": [
+        {
+          "chapter": 103,
+          "type": "初登場",
+          "summary": "アラバスタ王国の護衛隊長。ビビの側近。",
+          "affiliation": "アラバスタ王国",
+          "bounty": 0
+        }
+      ]
+    },
+    {
+      "id": "karoo",
+      "firstAppearanceChapter": 103,
+      "firstAppearanceArcId": "arc_alabasta",
+      "defaultName": "カルー",
+      "devilFruitId": null,
+      "history": [
+        {
+          "chapter": 103,
+          "type": "初登場",
+          "summary": "ビビの相棒のカルガモ。超カルガモ部隊の隊長。",
+          "affiliation": "アラバスタ王国",
+          "bounty": 0
+        }
+      ]
+    },
+    {
+      "id": "dorry",
+      "firstAppearanceChapter": 116,
+      "firstAppearanceArcId": "arc_alabasta",
+      "defaultName": "ドリー",
+      "devilFruitId": null,
+      "history": [
+        {
+          "chapter": 116,
+          "type": "初登場",
+          "summary": "巨兵海賊団の船長。リトルガーデンで100年戦い続ける巨人。懸賞金1億ベリー。",
+          "affiliation": "巨兵海賊団",
+          "bounty": 100000000
+        },
+        {
+          "chapter": 1125,
+          "type": "懸賞金",
+          "summary": "懸賞金が18億ベリーになった。",
+          "bounty": 1800000000
+        }
+      ]
+    },
+    {
+      "id": "brogy",
+      "firstAppearanceChapter": 116,
+      "firstAppearanceArcId": "arc_alabasta",
+      "defaultName": "ブロギー",
+      "devilFruitId": null,
+      "history": [
+        {
+          "chapter": 116,
+          "type": "初登場",
+          "summary": "巨兵海賊団の船長。ドリーと100年戦い続ける巨人。懸賞金1億ベリー。",
+          "affiliation": "巨兵海賊団",
+          "bounty": 100000000
+        },
+        {
+          "chapter": 1125,
+          "type": "懸賞金",
+          "summary": "懸賞金が18億ベリーになった。",
+          "bounty": 1800000000
+        }
+      ]
+    },
+    {
+      "id": "toto",
+      "firstAppearanceChapter": 158,
+      "firstAppearanceArcId": "arc_alabasta",
+      "defaultName": "トト",
+      "devilFruitId": null,
+      "history": [
+        {
+          "chapter": 158,
+          "type": "初登場",
+          "summary": "ユバの老人。オアシスを掘り続ける。",
+          "affiliation": "アラバスタ王国",
+          "bounty": 0
+        }
+      ]
+    },
+    {
+      "id": "koza",
+      "firstAppearanceChapter": 158,
+      "firstAppearanceArcId": "arc_alabasta",
+      "defaultName": "コーザ",
+      "devilFruitId": null,
+      "history": [
+        {
+          "chapter": 158,
+          "type": "初登場",
+          "summary": "反乱軍のリーダー。ビビの幼なじみ。",
+          "affiliation": "アラバスタ王国",
+          "bounty": 0
+        }
+      ]
+    },
+    {
+      "id": "chaka",
+      "firstAppearanceChapter": 158,
+      "firstAppearanceArcId": "arc_alabasta",
+      "defaultName": "チャカ",
+      "devilFruitId": "inu-inu-jackal",
+      "history": [
+        {
+          "chapter": 158,
+          "type": "初登場",
+          "summary": "アラバスタ王国の護衛副官。イヌイヌの実 モデル“ジャッカル”の能力者。",
+          "affiliation": "アラバスタ王国",
+          "bounty": 0
+        }
+      ]
+    },
+    {
+      "id": "pell",
+      "firstAppearanceChapter": 158,
+      "firstAppearanceArcId": "arc_alabasta",
+      "defaultName": "ペル",
+      "devilFruitId": "tori-tori-falcon",
+      "history": [
+        {
+          "chapter": 158,
+          "type": "初登場",
+          "summary": "アラバスタ王国の護衛副官。トリトリの実 モデル“隼”の能力者。",
+          "affiliation": "アラバスタ王国",
+          "bounty": 0
+        }
+      ]
+    },
+    {
+      "id": "rockstar",
+      "firstAppearanceChapter": 234,
+      "firstAppearanceArcId": "arc_skypiea",
+      "defaultName": "ロックスター",
+      "devilFruitId": null,
+      "history": [
+        {
+          "chapter": 234,
+          "type": "初登場",
+          "summary": "赤髪海賊団の新人。懸賞金9400万ベリー。",
+          "affiliation": "赤髪海賊団",
+          "bounty": 94000000
+        }
+      ]
+    },
+    {
+      "id": "t-bone",
+      "firstAppearanceChapter": 365,
+      "firstAppearanceArcId": "arc_water7",
+      "defaultName": "Tボーン",
+      "devilFruitId": null,
+      "history": [
+        {
+          "chapter": 365,
+          "type": "初登場",
+          "summary": "海軍本部大佐。斬撃で船を両断する。",
+          "affiliation": "海軍",
+          "bounty": 0
+        }
+      ]
+    },
+    {
+      "id": "sentomaru",
+      "firstAppearanceChapter": 504,
+      "firstAppearanceArcId": "arc_summit_war",
+      "defaultName": "戦桃丸",
+      "devilFruitId": null,
+      "history": [
+        {
+          "chapter": 504,
+          "type": "初登場",
+          "summary": "海軍本部科学班の隊長。パシフィスタを率いる。",
+          "affiliation": "海軍",
+          "bounty": 0
+        }
+      ]
+    },
+    {
+      "id": "momonga",
+      "firstAppearanceChapter": 516,
+      "firstAppearanceArcId": "arc_summit_war",
+      "defaultName": "モモンガ",
+      "devilFruitId": null,
+      "history": [
+        {
+          "chapter": 516,
+          "type": "初登場",
+          "summary": "海軍本部中将。ハンコックの迎えに現れた。",
+          "affiliation": "海軍",
+          "bounty": 0
+        }
+      ]
+    },
+    {
+      "id": "onigumo",
+      "firstAppearanceChapter": 553,
+      "firstAppearanceArcId": "arc_summit_war",
+      "defaultName": "オニグモ",
+      "devilFruitId": null,
+      "history": [
+        {
+          "chapter": 553,
+          "type": "初登場",
+          "summary": "海軍本部中将。頂上戦争に参戦した。",
+          "affiliation": "海軍",
+          "bounty": 0
+        }
+      ]
+    },
+    {
+      "id": "doberman",
+      "firstAppearanceChapter": 553,
+      "firstAppearanceArcId": "arc_summit_war",
+      "defaultName": "ドーベルマン",
+      "devilFruitId": null,
+      "history": [
+        {
+          "chapter": 553,
+          "type": "初登場",
+          "summary": "海軍本部中将。頂上戦争に参戦した。",
+          "affiliation": "海軍",
+          "bounty": 0
+        }
+      ]
+    },
+    {
+      "id": "yamakaji",
+      "firstAppearanceChapter": 553,
+      "firstAppearanceArcId": "arc_summit_war",
+      "defaultName": "ヤマカジ",
+      "devilFruitId": null,
+      "history": [
+        {
+          "chapter": 553,
+          "type": "初登場",
+          "summary": "海軍本部中将。頂上戦争に参戦した。",
+          "affiliation": "海軍",
+          "bounty": 0
+        }
+      ]
+    },
+    {
+      "id": "strawberry",
+      "firstAppearanceChapter": 553,
+      "firstAppearanceArcId": "arc_summit_war",
+      "defaultName": "ストロベリー",
+      "devilFruitId": null,
+      "history": [
+        {
+          "chapter": 553,
+          "type": "初登場",
+          "summary": "海軍本部中将。頂上戦争に参戦した。",
+          "affiliation": "海軍",
+          "bounty": 0
+        }
+      ]
+    },
+    {
+      "id": "izo",
+      "firstAppearanceChapter": 553,
+      "firstAppearanceArcId": "arc_summit_war",
+      "defaultName": "イゾウ",
+      "devilFruitId": null,
+      "history": [
+        {
+          "chapter": 553,
+          "type": "初登場",
+          "summary": "白ひげ海賊団十六番隊隊長。ワノ国の出身。",
+          "affiliation": "白ひげ海賊団",
+          "bounty": 0
+        },
+        {
+          "chapter": 974,
+          "type": "進展",
+          "summary": "ワノ国に駆けつけ、赤鞘と共に戦った。",
+          "affiliation": "ワノ国"
+        }
+      ]
+    },
+    {
+      "id": "stussy",
+      "firstAppearanceChapter": 834,
+      "firstAppearanceArcId": "arc_whole_cake",
+      "defaultName": "ステューシー",
+      "devilFruitId": null,
+      "history": [
+        {
+          "chapter": 834,
+          "type": "初登場",
+          "summary": "裏社会の帝王の一人。歓楽街の女王。",
+          "affiliation": "裏社会",
+          "bounty": 0
+        },
+        {
+          "chapter": 1072,
+          "type": "所属変更",
+          "summary": "CP0の一員であることが明かされた。",
+          "affiliation": "CP0"
+        }
+      ]
+    },
+    {
+      "id": "gerd",
+      "firstAppearanceChapter": 858,
+      "firstAppearanceArcId": "arc_whole_cake",
+      "defaultName": "ゲルズ",
+      "devilFruitId": null,
+      "history": [
+        {
+          "chapter": 858,
+          "type": "初登場",
+          "summary": "新巨兵海賊団の船医。エルバフの巨人族。",
+          "affiliation": "新巨兵海賊団",
+          "bounty": 0
+        }
+      ]
+    },
+    {
+      "id": "stansen",
+      "firstAppearanceChapter": 858,
+      "firstAppearanceArcId": "arc_whole_cake",
+      "defaultName": "スタンセン",
+      "devilFruitId": null,
+      "history": [
+        {
+          "chapter": 858,
+          "type": "初登場",
+          "summary": "新巨兵海賊団の船大工。エルバフの巨人族。",
+          "affiliation": "新巨兵海賊団",
+          "bounty": 0
+        }
+      ]
+    },
+    {
+      "id": "jarul",
+      "firstAppearanceChapter": 866,
+      "firstAppearanceArcId": "arc_whole_cake",
+      "defaultName": "ヤルル",
+      "devilFruitId": null,
+      "history": [
+        {
+          "chapter": 866,
+          "type": "初登場",
+          "summary": "エルバフの長老。巨人族の英雄。",
+          "affiliation": "エルバフ",
+          "bounty": 0
+        }
+      ]
+    },
+    {
+      "id": "kong",
+      "firstAppearanceChapter": 907,
+      "firstAppearanceArcId": "arc_levely",
+      "defaultName": "コング",
+      "devilFruitId": null,
+      "history": [
+        {
+          "chapter": 907,
+          "type": "初登場",
+          "summary": "世界政府全軍総帥。元海軍元帥。",
+          "affiliation": "世界政府",
+          "bounty": 0
+        }
+      ]
+    },
+    {
+      "id": "rocks",
+      "firstAppearanceChapter": 957,
+      "firstAppearanceArcId": "arc_wano",
+      "defaultName": "ロックス・D・ジーベック",
+      "devilFruitId": null,
+      "history": [
+        {
+          "chapter": 957,
+          "type": "初登場",
+          "summary": "かつて世界を震撼させた伝説の海賊。ロックス海賊団の船長。",
+          "affiliation": "ロックス海賊団",
+          "bounty": 0
+        }
+      ]
+    },
+    {
+      "id": "vegapunk",
+      "firstAppearanceChapter": 1061,
+      "firstAppearanceArcId": "arc_egghead",
+      "defaultName": "Dr.ベガパンク",
+      "devilFruitId": null,
+      "history": [
+        {
+          "chapter": 1061,
+          "type": "初登場",
+          "summary": "世界政府の科学者。天才科学者としてエッグヘッドを拠点とする。",
+          "affiliation": "世界政府",
+          "bounty": 0
+        }
+      ]
+    },
+    {
+      "id": "lilith",
+      "firstAppearanceChapter": 1061,
+      "firstAppearanceArcId": "arc_egghead",
+      "defaultName": "リリス",
+      "devilFruitId": null,
+      "history": [
+        {
+          "chapter": 1061,
+          "type": "初登場",
+          "summary": "ベガパンクのサテライト「悪」。",
+          "affiliation": "世界政府",
+          "bounty": 0
+        }
+      ]
+    },
+    {
+      "id": "shaka",
+      "firstAppearanceChapter": 1062,
+      "firstAppearanceArcId": "arc_egghead",
+      "defaultName": "シャカ",
+      "devilFruitId": null,
+      "history": [
+        {
+          "chapter": 1062,
+          "type": "初登場",
+          "summary": "ベガパンクのサテライト「正」。",
+          "affiliation": "世界政府",
+          "bounty": 0
+        }
+      ]
+    },
+    {
+      "id": "edison",
+      "firstAppearanceChapter": 1062,
+      "firstAppearanceArcId": "arc_egghead",
+      "defaultName": "エジソン",
+      "devilFruitId": null,
+      "history": [
+        {
+          "chapter": 1062,
+          "type": "初登場",
+          "summary": "ベガパンクのサテライト「想」。",
+          "affiliation": "世界政府",
+          "bounty": 0
+        }
+      ]
+    },
+    {
+      "id": "pythagoras",
+      "firstAppearanceChapter": 1062,
+      "firstAppearanceArcId": "arc_egghead",
+      "defaultName": "ピタゴラス",
+      "devilFruitId": null,
+      "history": [
+        {
+          "chapter": 1062,
+          "type": "初登場",
+          "summary": "ベガパンクのサテライト「知」。",
+          "affiliation": "世界政府",
+          "bounty": 0
+        }
+      ]
+    },
+    {
+      "id": "atlas",
+      "firstAppearanceChapter": 1062,
+      "firstAppearanceArcId": "arc_egghead",
+      "defaultName": "アトラス",
+      "devilFruitId": null,
+      "history": [
+        {
+          "chapter": 1062,
+          "type": "初登場",
+          "summary": "ベガパンクのサテライト「暴」。",
+          "affiliation": "世界政府",
+          "bounty": 0
+        }
+      ]
+    },
+    {
+      "id": "york",
+      "firstAppearanceChapter": 1062,
+      "firstAppearanceArcId": "arc_egghead",
+      "defaultName": "ヨーク",
+      "devilFruitId": null,
+      "history": [
+        {
+          "chapter": 1062,
+          "type": "初登場",
+          "summary": "ベガパンクのサテライト「欲」。",
+          "affiliation": "世界政府",
+          "bounty": 0
+        }
+      ]
+    },
+    {
+      "id": "s-snake",
+      "firstAppearanceChapter": 1059,
+      "firstAppearanceArcId": "arc_egghead",
+      "defaultName": "S-スネーク",
+      "devilFruitId": null,
+      "history": [
+        {
+          "chapter": 1059,
+          "type": "初登場",
+          "summary": "セラフィムの一体。ハンコックの血統因子を持つ。",
+          "affiliation": "世界政府",
+          "bounty": 0
+        }
+      ]
+    },
+    {
+      "id": "s-hawk",
+      "firstAppearanceChapter": 1059,
+      "firstAppearanceArcId": "arc_egghead",
+      "defaultName": "S-ホーク",
+      "devilFruitId": null,
+      "history": [
+        {
+          "chapter": 1059,
+          "type": "初登場",
+          "summary": "セラフィムの一体。ミホークの血統因子を持つ。",
+          "affiliation": "世界政府",
+          "bounty": 0
+        }
+      ]
+    },
+    {
+      "id": "s-bear",
+      "firstAppearanceChapter": 1062,
+      "firstAppearanceArcId": "arc_egghead",
+      "defaultName": "S-ベア",
+      "devilFruitId": null,
+      "history": [
+        {
+          "chapter": 1062,
+          "type": "初登場",
+          "summary": "セラフィムの一体。くまの血統因子を持つ。",
+          "affiliation": "世界政府",
+          "bounty": 0
+        }
+      ]
+    },
+    {
+      "id": "s-shark",
+      "firstAppearanceChapter": 1065,
+      "firstAppearanceArcId": "arc_egghead",
+      "defaultName": "S-シャーク",
+      "devilFruitId": null,
+      "history": [
+        {
+          "chapter": 1065,
+          "type": "初登場",
+          "summary": "セラフィムの一体。ジンベエの血統因子を持つ。",
+          "affiliation": "世界政府",
+          "bounty": 0
+        }
+      ]
+    },
+    {
+      "id": "doll",
+      "firstAppearanceChapter": 1058,
+      "firstAppearanceArcId": "arc_egghead",
+      "defaultName": "ドール",
+      "devilFruitId": null,
+      "history": [
+        {
+          "chapter": 1058,
+          "type": "初登場",
+          "summary": "海軍本部中将。G-14支部の司令官。",
+          "affiliation": "海軍",
+          "bounty": 0
+        }
+      ]
+    },
+    {
+      "id": "grus",
+      "firstAppearanceChapter": 1058,
+      "firstAppearanceArcId": "arc_egghead",
+      "defaultName": "プリンス・グルス",
+      "devilFruitId": "gunyo-gunyo",
+      "history": [
+        {
+          "chapter": 1058,
+          "type": "初登場",
+          "summary": "海軍本部少将。グニョグニョの実の能力者。",
+          "affiliation": "海軍",
+          "bounty": 0
+        }
+      ]
+    },
+    {
+      "id": "kujaku",
+      "firstAppearanceChapter": 1058,
+      "firstAppearanceArcId": "arc_egghead",
+      "defaultName": "クジャク",
+      "devilFruitId": "muchi-muchi",
+      "history": [
+        {
+          "chapter": 1058,
+          "type": "初登場",
+          "summary": "海軍本部少将。ムチムチの実の能力者。",
+          "affiliation": "海軍",
+          "bounty": 0
+        }
+      ]
+    },
+    {
+      "id": "hibari",
+      "firstAppearanceChapter": 1058,
+      "firstAppearanceArcId": "arc_egghead",
+      "defaultName": "ヒバリ",
+      "devilFruitId": null,
+      "history": [
+        {
+          "chapter": 1058,
+          "type": "初登場",
+          "summary": "海軍本部少佐。狙撃手。",
+          "affiliation": "海軍",
+          "bounty": 0
+        }
+      ]
+    },
+    {
+      "id": "loki",
+      "firstAppearanceChapter": 1130,
+      "firstAppearanceArcId": "arc_elbaf",
+      "defaultName": "ロキ",
+      "devilFruitId": null,
+      "history": [
+        {
+          "chapter": 1130,
+          "type": "初登場",
+          "summary": "エルバフの王子。冥界に囚われている。",
+          "affiliation": "エルバフ",
+          "bounty": 0
+        }
+      ]
+    },
+    {
+      "id": "road",
+      "firstAppearanceChapter": 1132,
+      "firstAppearanceArcId": "arc_elbaf",
+      "defaultName": "ロード",
+      "devilFruitId": null,
+      "history": [
+        {
+          "chapter": 1132,
+          "type": "初登場",
+          "summary": "新巨兵海賊団の航海士。エルバフの巨人族。",
+          "affiliation": "新巨兵海賊団",
+          "bounty": 0
+        }
+      ]
+    },
+    {
+      "id": "goldberg",
+      "firstAppearanceChapter": 1132,
+      "firstAppearanceArcId": "arc_elbaf",
+      "defaultName": "ゴールドバーグ",
+      "devilFruitId": null,
+      "history": [
+        {
+          "chapter": 1132,
+          "type": "初登場",
+          "summary": "新巨兵海賊団のコック。エルバフの巨人族。",
+          "affiliation": "新巨兵海賊団",
+          "bounty": 0
+        }
+      ]
+    },
+    {
+      "id": "colon",
+      "firstAppearanceChapter": 1134,
+      "firstAppearanceArcId": "arc_elbaf",
+      "defaultName": "コロン",
+      "devilFruitId": null,
+      "history": [
+        {
+          "chapter": 1134,
+          "type": "初登場",
+          "summary": "新巨兵海賊団の見習い。エルバフの少年。",
+          "affiliation": "新巨兵海賊団",
+          "bounty": 0
+        }
+      ]
+    },
+    {
+      "id": "ripley",
+      "firstAppearanceChapter": 1134,
+      "firstAppearanceArcId": "arc_elbaf",
+      "defaultName": "リプリー",
+      "devilFruitId": null,
+      "history": [
+        {
+          "chapter": 1134,
+          "type": "初登場",
+          "summary": "エルバフの生物教師。コロンの母。",
+          "affiliation": "エルバフ",
+          "bounty": 0
+        }
+      ]
+    },
+    {
+      "id": "shamrock",
+      "firstAppearanceChapter": 1134,
+      "firstAppearanceArcId": "arc_elbaf",
+      "defaultName": "フィガーランド・シャムロック",
+      "devilFruitId": null,
+      "history": [
+        {
+          "chapter": 1134,
+          "type": "初登場",
+          "summary": "神の騎士団の団長。シャンクスと瓜二つの顔を持つ。",
+          "affiliation": "神の騎士団",
+          "bounty": 0
+        }
+      ]
+    },
+    {
+      "id": "gunko",
+      "firstAppearanceChapter": 1134,
+      "firstAppearanceArcId": "arc_elbaf",
+      "defaultName": "軍子",
+      "devilFruitId": "aro-aro",
+      "history": [
+        {
+          "chapter": 1134,
+          "type": "初登場",
+          "summary": "神の騎士団の一員。アロアロの実の能力者。",
+          "affiliation": "神の騎士団",
+          "bounty": 0
+        }
+      ]
+    },
+    {
+      "id": "harald",
+      "firstAppearanceChapter": 1136,
+      "firstAppearanceArcId": "arc_elbaf",
+      "defaultName": "ハラルド",
+      "devilFruitId": null,
+      "history": [
+        {
+          "chapter": 1136,
+          "type": "初登場",
+          "summary": "エルバフの先代国王。ロキの父。",
+          "affiliation": "エルバフ",
+          "bounty": 0
+        }
+      ]
+    },
+    {
+      "id": "sommers",
+      "firstAppearanceChapter": 1146,
+      "firstAppearanceArcId": "arc_elbaf",
+      "defaultName": "シェパード・ソマーズ聖",
+      "devilFruitId": "ibo-ibo",
+      "history": [
+        {
+          "chapter": 1146,
+          "type": "初登場",
+          "summary": "神の騎士団の一員。イボイボの実の能力者。",
+          "affiliation": "神の騎士団",
+          "bounty": 0
+        }
+      ]
+    },
+    {
+      "id": "killingham",
+      "firstAppearanceChapter": 1146,
+      "firstAppearanceArcId": "arc_elbaf",
+      "defaultName": "リモシフ・キリンガム聖",
+      "devilFruitId": "ryu-ryu-kirin",
+      "history": [
+        {
+          "chapter": 1146,
+          "type": "初登場",
+          "summary": "神の騎士団の一員。リュウリュウの実 幻獣種 モデル“麒麟”の能力者。",
+          "affiliation": "神の騎士団",
+          "bounty": 0
+        }
+      ]
+    },
+    {
+      "id": "gaban",
+      "firstAppearanceChapter": 964,
+      "firstAppearanceArcId": "arc_wano",
+      "defaultName": "スコッパー・ギャバン",
+      "devilFruitId": null,
+      "history": [
+        {
+          "chapter": 1136,
+          "type": "進展",
+          "summary": "エルバフに住んでいることが明かされた。"
+        }
+      ]
+    }
+  ],
+  "devilFruits": [
+    {
+      "id": "ori-ori",
+      "firstAppearanceChapter": 96,
+      "currentUserId": "hina",
+      "history": [
+        {
+          "chapter": 96,
+          "name": "オリオリの実",
+          "category": "超人系",
+          "isAwakened": false,
+          "description": "体を檻のように変え、相手を拘束する。"
+        }
+      ]
+    },
+    {
+      "id": "inu-inu-jackal",
+      "firstAppearanceChapter": 158,
+      "currentUserId": "chaka",
+      "history": [
+        {
+          "chapter": 158,
+          "name": "イヌイヌの実 モデル“ジャッカル”",
+          "category": "動物系",
+          "isAwakened": false,
+          "description": "ジャッカルに変身する。"
+        }
+      ]
+    },
+    {
+      "id": "tori-tori-falcon",
+      "firstAppearanceChapter": 158,
+      "currentUserId": "pell",
+      "history": [
+        {
+          "chapter": 158,
+          "name": "トリトリの実 モデル“隼”",
+          "category": "動物系",
+          "isAwakened": false,
+          "description": "隼に変身する。飛行能力を持つ。"
+        }
+      ]
+    },
+    {
+      "id": "gunyo-gunyo",
+      "firstAppearanceChapter": 1058,
+      "currentUserId": "grus",
+      "history": [
+        {
+          "chapter": 1058,
+          "name": "グニョグニョの実",
+          "category": "超人系",
+          "isAwakened": false,
+          "description": "粘土を生み出し、ゴーレムを作る。"
+        }
+      ]
+    },
+    {
+      "id": "muchi-muchi",
+      "firstAppearanceChapter": 1058,
+      "currentUserId": "kujaku",
+      "history": [
+        {
+          "chapter": 1058,
+          "name": "ムチムチの実",
+          "category": "超人系",
+          "isAwakened": false,
+          "description": "鞭で打ったものを自在に操る。"
+        }
+      ]
+    },
+    {
+      "id": "aro-aro",
+      "firstAppearanceChapter": 1134,
+      "currentUserId": "gunko",
+      "history": [
+        {
+          "chapter": 1134,
+          "name": "アロアロの実",
+          "category": "超人系",
+          "isAwakened": false,
+          "description": "矢印を生み出し、軌道や方向を操る。"
+        }
+      ]
+    },
+    {
+      "id": "ibo-ibo",
+      "firstAppearanceChapter": 1146,
+      "currentUserId": "sommers",
+      "history": [
+        {
+          "chapter": 1146,
+          "name": "イボイボの実",
+          "category": "超人系",
+          "isAwakened": false,
+          "description": "茨を生み出して操る。"
+        }
+      ]
+    },
+    {
+      "id": "ryu-ryu-kirin",
+      "firstAppearanceChapter": 1146,
+      "currentUserId": "killingham",
+      "history": [
+        {
+          "chapter": 1146,
+          "name": "リュウリュウの実 幻獣種 モデル“麒麟”",
+          "category": "動物系（幻獣種）",
+          "isAwakened": false,
+          "description": "麒麟に変身する。夢を実体化させる力を持つとされる。"
+        }
+      ]
+    }
+  ],
+  "foreshadowings": []
+}

@@ -1,0 +1,827 @@
+{
+  "app": "GRAND LINE LOG",
+  "version": 1,
+  "packName": "キャラクターパック1：東の海編・アラバスタ編＋麦わらの一味",
+  "characters": [
+    {
+      "id": "luffy",
+      "firstAppearanceChapter": 1,
+      "firstAppearanceArcId": "arc_east_blue",
+      "defaultName": "モンキー・D・ルフィ",
+      "devilFruitId": "gomu-gomu",
+      "history": [
+        {
+          "chapter": 435,
+          "type": "懸賞金",
+          "summary": "エニエス・ロビーでの騒動後、懸賞金が3億ベリーになった。",
+          "bounty": 300000000
+        },
+        {
+          "chapter": 601,
+          "type": "懸賞金",
+          "summary": "頂上戦争を経て、懸賞金が4億ベリーになった。",
+          "bounty": 400000000
+        },
+        {
+          "chapter": 801,
+          "type": "懸賞金",
+          "summary": "ドレスローザでの戦いの後、懸賞金が5億ベリーになった。",
+          "bounty": 500000000
+        },
+        {
+          "chapter": 903,
+          "type": "懸賞金",
+          "summary": "ホールケーキアイランドでの騒動後、懸賞金が15億ベリーになった。",
+          "bounty": 1500000000
+        }
+      ]
+    },
+    {
+      "id": "zoro",
+      "firstAppearanceChapter": 3,
+      "firstAppearanceArcId": "arc_east_blue",
+      "defaultName": "ロロノア・ゾロ",
+      "devilFruitId": null,
+      "history": [
+        {
+          "chapter": 435,
+          "type": "懸賞金",
+          "summary": "懸賞金が1億2000万ベリーになった。",
+          "bounty": 120000000
+        },
+        {
+          "chapter": 801,
+          "type": "懸賞金",
+          "summary": "懸賞金が3億2000万ベリーになった。",
+          "bounty": 320000000
+        },
+        {
+          "chapter": 1053,
+          "type": "懸賞金",
+          "summary": "ワノ国での決戦後、懸賞金が11億1100万ベリーになった。",
+          "bounty": 1111000000
+        }
+      ]
+    },
+    {
+      "id": "robin",
+      "firstAppearanceChapter": 114,
+      "firstAppearanceArcId": "arc_alabasta",
+      "defaultName": "ニコ・ロビン",
+      "devilFruitId": "hana-hana",
+      "history": [
+        {
+          "chapter": 114,
+          "type": "初登場",
+          "summary": "バロックワークスの副社長「ミス・オールサンデー」。懸賞金7900万ベリー。",
+          "name": "ミス・オールサンデー",
+          "affiliation": "バロックワークス",
+          "bounty": 79000000
+        },
+        {
+          "chapter": 218,
+          "type": "所属変更",
+          "summary": "アラバスタの一件の後、麦わらの一味に加わった。",
+          "name": "ニコ・ロビン",
+          "affiliation": "麦わらの一味"
+        },
+        {
+          "chapter": 435,
+          "type": "懸賞金",
+          "summary": "懸賞金が8000万ベリーになった。",
+          "bounty": 80000000
+        },
+        {
+          "chapter": 801,
+          "type": "懸賞金",
+          "summary": "懸賞金が1億3000万ベリーになった。",
+          "bounty": 130000000
+        },
+        {
+          "chapter": 1053,
+          "type": "懸賞金",
+          "summary": "懸賞金が9億3000万ベリーになった。",
+          "bounty": 930000000
+        }
+      ]
+    },
+    {
+      "id": "nami",
+      "firstAppearanceChapter": 8,
+      "firstAppearanceArcId": "arc_east_blue",
+      "defaultName": "ナミ",
+      "devilFruitId": null,
+      "history": [
+        {
+          "chapter": 8,
+          "type": "初登場",
+          "summary": "海賊専門の泥棒を名乗る航海士。地図と天候の読みに長ける。",
+          "affiliation": "アーロン一味",
+          "bounty": 0
+        },
+        {
+          "chapter": 94,
+          "type": "所属変更",
+          "summary": "アーロン一味から解放され、麦わらの一味の航海士となった。",
+          "affiliation": "麦わらの一味"
+        },
+        {
+          "chapter": 435,
+          "type": "懸賞金",
+          "summary": "初めて懸賞金1600万ベリーが付いた。",
+          "bounty": 16000000
+        },
+        {
+          "chapter": 801,
+          "type": "懸賞金",
+          "summary": "懸賞金が6600万ベリーになった。",
+          "bounty": 66000000
+        },
+        {
+          "chapter": 1053,
+          "type": "懸賞金",
+          "summary": "懸賞金が3億6600万ベリーになった。",
+          "bounty": 366000000
+        }
+      ]
+    },
+    {
+      "id": "usopp",
+      "firstAppearanceChapter": 23,
+      "firstAppearanceArcId": "arc_east_blue",
+      "defaultName": "ウソップ",
+      "devilFruitId": null,
+      "history": [
+        {
+          "chapter": 23,
+          "type": "初登場",
+          "summary": "シロップ村の嘘つき少年。狙撃の腕前は確か。",
+          "affiliation": "麦わらの一味",
+          "bounty": 0
+        },
+        {
+          "chapter": 435,
+          "type": "懸賞金",
+          "summary": "「そげキング」として懸賞金3000万ベリーが付いた。",
+          "bounty": 30000000
+        },
+        {
+          "chapter": 801,
+          "type": "懸賞金",
+          "summary": "「ゴッド・ウソップ」として懸賞金2億ベリーになった。",
+          "bounty": 200000000
+        },
+        {
+          "chapter": 1053,
+          "type": "懸賞金",
+          "summary": "懸賞金が5億ベリーになった。",
+          "bounty": 500000000
+        }
+      ]
+    },
+    {
+      "id": "sanji",
+      "firstAppearanceChapter": 43,
+      "firstAppearanceArcId": "arc_east_blue",
+      "defaultName": "サンジ",
+      "devilFruitId": null,
+      "history": [
+        {
+          "chapter": 43,
+          "type": "初登場",
+          "summary": "海上レストラン「バラティエ」の副料理長。蹴り技で戦う。",
+          "affiliation": "バラティエ",
+          "bounty": 0
+        },
+        {
+          "chapter": 68,
+          "type": "所属変更",
+          "summary": "バラティエを離れ、麦わらの一味のコックとなった。",
+          "affiliation": "麦わらの一味"
+        },
+        {
+          "chapter": 435,
+          "type": "懸賞金",
+          "summary": "初めて懸賞金7700万ベリーが付いた。",
+          "bounty": 77000000
+        },
+        {
+          "chapter": 801,
+          "type": "懸賞金",
+          "summary": "懸賞金が1億7700万ベリーになった。",
+          "bounty": 177000000
+        },
+        {
+          "chapter": 903,
+          "type": "懸賞金",
+          "summary": "懸賞金が3億3000万ベリーになった。",
+          "bounty": 330000000
+        },
+        {
+          "chapter": 1053,
+          "type": "懸賞金",
+          "summary": "懸賞金が10億3200万ベリーになった。",
+          "bounty": 1032000000
+        }
+      ]
+    },
+    {
+      "id": "chopper",
+      "firstAppearanceChapter": 134,
+      "firstAppearanceArcId": "arc_alabasta",
+      "defaultName": "トニートニー・チョッパー",
+      "devilFruitId": "hito-hito",
+      "history": [
+        {
+          "chapter": 134,
+          "type": "初登場",
+          "summary": "ヒトヒトの実を食べたトナカイ。ドラム王国の医師見習い。",
+          "affiliation": "麦わらの一味",
+          "bounty": 0
+        },
+        {
+          "chapter": 435,
+          "type": "懸賞金",
+          "summary": "ペット扱いで懸賞金50ベリーが付いた。",
+          "bounty": 50
+        },
+        {
+          "chapter": 801,
+          "type": "懸賞金",
+          "summary": "懸賞金が100ベリーになった。",
+          "bounty": 100
+        },
+        {
+          "chapter": 1053,
+          "type": "懸賞金",
+          "summary": "懸賞金が1000ベリーになった。",
+          "bounty": 1000
+        }
+      ]
+    },
+    {
+      "id": "franky",
+      "firstAppearanceChapter": 329,
+      "firstAppearanceArcId": "arc_water7",
+      "defaultName": "フランキー",
+      "devilFruitId": null,
+      "history": [
+        {
+          "chapter": 329,
+          "type": "初登場",
+          "summary": "ウォーターセブンの解体屋「フランキー一家」の頭。サイボーグの船大工。",
+          "affiliation": "フランキー一家",
+          "bounty": 0
+        },
+        {
+          "chapter": 435,
+          "type": "所属変更",
+          "summary": "麦わらの一味の船大工となった。懸賞金4400万ベリー。",
+          "affiliation": "麦わらの一味",
+          "bounty": 44000000
+        },
+        {
+          "chapter": 801,
+          "type": "懸賞金",
+          "summary": "懸賞金が9400万ベリーになった。",
+          "bounty": 94000000
+        },
+        {
+          "chapter": 1053,
+          "type": "懸賞金",
+          "summary": "懸賞金が3億9400万ベリーになった。",
+          "bounty": 394000000
+        }
+      ]
+    },
+    {
+      "id": "brook",
+      "firstAppearanceChapter": 442,
+      "firstAppearanceArcId": "arc_thriller_bark",
+      "defaultName": "ブルック",
+      "devilFruitId": "yomi-yomi",
+      "history": [
+        {
+          "chapter": 442,
+          "type": "初登場",
+          "summary": "霧の海を漂う骸骨の音楽家。ヨミヨミの実で蘇った。",
+          "affiliation": "ルンバー海賊団",
+          "bounty": 0
+        },
+        {
+          "chapter": 489,
+          "type": "所属変更",
+          "summary": "麦わらの一味の音楽家となった。懸賞金3300万ベリー。",
+          "affiliation": "麦わらの一味",
+          "bounty": 33000000
+        },
+        {
+          "chapter": 801,
+          "type": "懸賞金",
+          "summary": "懸賞金が8300万ベリーになった。",
+          "bounty": 83000000
+        },
+        {
+          "chapter": 1053,
+          "type": "懸賞金",
+          "summary": "懸賞金が3億8300万ベリーになった。",
+          "bounty": 383000000
+        }
+      ]
+    },
+    {
+      "id": "jinbe",
+      "firstAppearanceChapter": 528,
+      "firstAppearanceArcId": "arc_summit_war",
+      "defaultName": "ジンベエ",
+      "devilFruitId": null,
+      "history": [
+        {
+          "chapter": 528,
+          "type": "初登場",
+          "summary": "王下七武海のジンベエ。魚人空手の使い手。",
+          "affiliation": "王下七武海",
+          "bounty": 0
+        },
+        {
+          "chapter": 601,
+          "type": "進展",
+          "summary": "七武海を辞し、懸賞金4億3800万ベリーと報じられた。",
+          "affiliation": "太陽の海賊団",
+          "bounty": 438000000
+        },
+        {
+          "chapter": 976,
+          "type": "所属変更",
+          "summary": "麦わらの一味の操舵手となった。",
+          "affiliation": "麦わらの一味"
+        },
+        {
+          "chapter": 1053,
+          "type": "懸賞金",
+          "summary": "懸賞金が11億ベリーになった。",
+          "bounty": 1100000000
+        }
+      ]
+    },
+    {
+      "id": "shanks",
+      "firstAppearanceChapter": 1,
+      "firstAppearanceArcId": "arc_east_blue",
+      "defaultName": "シャンクス",
+      "devilFruitId": null,
+      "history": [
+        {
+          "chapter": 1,
+          "type": "初登場",
+          "summary": "フーシャ村に滞在していた赤髪海賊団の船長。ルフィに麦わら帽子を預けた。",
+          "affiliation": "赤髪海賊団",
+          "bounty": 0
+        },
+        {
+          "chapter": 957,
+          "type": "進展",
+          "summary": "四皇の一人として、懸賞金40億4890万ベリーと明かされた。",
+          "bounty": 4048900000
+        }
+      ]
+    },
+    {
+      "id": "buggy",
+      "firstAppearanceChapter": 9,
+      "firstAppearanceArcId": "arc_east_blue",
+      "defaultName": "バギー",
+      "devilFruitId": "bara-bara",
+      "history": [
+        {
+          "chapter": 9,
+          "type": "初登場",
+          "summary": "バラバラの実の能力者。バギー海賊団の船長。",
+          "affiliation": "バギー海賊団",
+          "bounty": 15000000
+        },
+        {
+          "chapter": 700,
+          "type": "所属変更",
+          "summary": "王下七武海の一人として名が挙がった。",
+          "affiliation": "王下七武海"
+        },
+        {
+          "chapter": 1053,
+          "type": "進展",
+          "summary": "クロスギルドの代表として四皇に数えられ、懸賞金31億8900万ベリーとなった。",
+          "affiliation": "クロスギルド",
+          "bounty": 3189000000
+        }
+      ]
+    },
+    {
+      "id": "alvida",
+      "firstAppearanceChapter": 2,
+      "firstAppearanceArcId": "arc_east_blue",
+      "defaultName": "アルビダ",
+      "devilFruitId": "sube-sube",
+      "history": [
+        {
+          "chapter": 2,
+          "type": "初登場",
+          "summary": "アルビダ海賊団の女船長。懸賞金500万ベリー。",
+          "affiliation": "アルビダ海賊団",
+          "bounty": 5000000
+        },
+        {
+          "chapter": 98,
+          "type": "所属変更",
+          "summary": "スベスベの実で姿が変わり、バギーと行動を共にするようになった。",
+          "affiliation": "バギー海賊団"
+        }
+      ]
+    },
+    {
+      "id": "koby",
+      "firstAppearanceChapter": 2,
+      "firstAppearanceArcId": "arc_east_blue",
+      "defaultName": "コビー",
+      "devilFruitId": null,
+      "history": [
+        {
+          "chapter": 2,
+          "type": "初登場",
+          "summary": "アルビダ海賊団の雑用係。海軍大将を目指す少年。",
+          "affiliation": "アルビダ海賊団",
+          "bounty": 0
+        },
+        {
+          "chapter": 96,
+          "type": "所属変更",
+          "summary": "海軍に入隊した。",
+          "affiliation": "海軍"
+        }
+      ]
+    },
+    {
+      "id": "helmeppo",
+      "firstAppearanceChapter": 3,
+      "firstAppearanceArcId": "arc_east_blue",
+      "defaultName": "ヘルメッポ",
+      "devilFruitId": null,
+      "history": [
+        {
+          "chapter": 3,
+          "type": "初登場",
+          "summary": "シェルズタウンのモーガン大佐の息子。",
+          "affiliation": "海軍",
+          "bounty": 0
+        },
+        {
+          "chapter": 96,
+          "type": "進展",
+          "summary": "海軍の雑用としてコビーと共に鍛え直されることになった。"
+        }
+      ]
+    },
+    {
+      "id": "mihawk",
+      "firstAppearanceChapter": 50,
+      "firstAppearanceArcId": "arc_east_blue",
+      "defaultName": "ジュラキュール・ミホーク",
+      "devilFruitId": null,
+      "history": [
+        {
+          "chapter": 50,
+          "type": "初登場",
+          "summary": "世界一の大剣豪。王下七武海の一人。",
+          "affiliation": "王下七武海",
+          "bounty": 0
+        },
+        {
+          "chapter": 1053,
+          "type": "進展",
+          "summary": "クロスギルドに加わり、懸賞金35億9000万ベリーと報じられた。",
+          "affiliation": "クロスギルド",
+          "bounty": 3590000000
+        }
+      ]
+    },
+    {
+      "id": "smoker",
+      "firstAppearanceChapter": 97,
+      "firstAppearanceArcId": "arc_east_blue",
+      "defaultName": "スモーカー",
+      "devilFruitId": "moku-moku",
+      "history": [
+        {
+          "chapter": 97,
+          "type": "初登場",
+          "summary": "ローグタウンの海軍大佐。モクモクの実の能力者。",
+          "affiliation": "海軍",
+          "bounty": 0
+        }
+      ]
+    },
+    {
+      "id": "tashigi",
+      "firstAppearanceChapter": 96,
+      "firstAppearanceArcId": "arc_east_blue",
+      "defaultName": "たしぎ",
+      "devilFruitId": null,
+      "history": [
+        {
+          "chapter": 96,
+          "type": "初登場",
+          "summary": "ローグタウンの海軍曹長。刀剣に詳しい剣士。",
+          "affiliation": "海軍",
+          "bounty": 0
+        }
+      ]
+    },
+    {
+      "id": "dragon",
+      "firstAppearanceChapter": 100,
+      "firstAppearanceArcId": "arc_east_blue",
+      "defaultName": "モンキー・D・ドラゴン",
+      "devilFruitId": null,
+      "history": [
+        {
+          "chapter": 100,
+          "type": "初登場",
+          "summary": "ローグタウンに現れた謎の男。革命軍の総司令官とされる。",
+          "affiliation": "革命軍",
+          "bounty": 0
+        }
+      ]
+    },
+    {
+      "id": "vivi",
+      "firstAppearanceChapter": 103,
+      "firstAppearanceArcId": "arc_alabasta",
+      "defaultName": "ネフェルタリ・ビビ",
+      "devilFruitId": null,
+      "history": [
+        {
+          "chapter": 103,
+          "type": "初登場",
+          "summary": "バロックワークスの「ミス・ウェンズデー」として現れた。",
+          "name": "ミス・ウェンズデー",
+          "affiliation": "バロックワークス",
+          "bounty": 0
+        },
+        {
+          "chapter": 217,
+          "type": "所属変更",
+          "summary": "アラバスタ王国の王女として国に残る道を選んだ。",
+          "name": "ネフェルタリ・ビビ",
+          "affiliation": "アラバスタ王国"
+        }
+      ]
+    },
+    {
+      "id": "crocodile",
+      "firstAppearanceChapter": 126,
+      "firstAppearanceArcId": "arc_alabasta",
+      "defaultName": "サー・クロコダイル",
+      "devilFruitId": "suna-suna",
+      "history": [
+        {
+          "chapter": 126,
+          "type": "初登場",
+          "summary": "王下七武海。秘密結社バロックワークスの社長。元懸賞金8100万ベリー。",
+          "affiliation": "王下七武海",
+          "bounty": 81000000
+        },
+        {
+          "chapter": 1053,
+          "type": "進展",
+          "summary": "クロスギルドを立ち上げ、懸賞金19億6500万ベリーと報じられた。",
+          "affiliation": "クロスギルド",
+          "bounty": 1965000000
+        }
+      ]
+    },
+    {
+      "id": "daz-bones",
+      "firstAppearanceChapter": 160,
+      "firstAppearanceArcId": "arc_alabasta",
+      "defaultName": "ダズ・ボーネス",
+      "devilFruitId": "supa-supa",
+      "history": [
+        {
+          "chapter": 160,
+          "type": "初登場",
+          "summary": "バロックワークスの「Mr.1」。スパスパの実の能力者。",
+          "affiliation": "バロックワークス",
+          "bounty": 0
+        }
+      ]
+    },
+    {
+      "id": "bon-clay",
+      "firstAppearanceChapter": 129,
+      "firstAppearanceArcId": "arc_alabasta",
+      "defaultName": "ベンサム",
+      "devilFruitId": "mane-mane",
+      "history": [
+        {
+          "chapter": 129,
+          "type": "初登場",
+          "summary": "バロックワークスの「Mr.2・ボン・クレー」。マネマネの実の能力者。",
+          "affiliation": "バロックワークス",
+          "bounty": 0
+        }
+      ]
+    },
+    {
+      "id": "ace",
+      "firstAppearanceChapter": 154,
+      "firstAppearanceArcId": "arc_alabasta",
+      "defaultName": "ポートガス・D・エース",
+      "devilFruitId": "mera-mera",
+      "history": [
+        {
+          "chapter": 154,
+          "type": "初登場",
+          "summary": "白ひげ海賊団二番隊隊長。メラメラの実の能力者で、ルフィの義兄。",
+          "affiliation": "白ひげ海賊団",
+          "bounty": 0
+        },
+        {
+          "chapter": 551,
+          "type": "進展",
+          "summary": "懸賞金5億5000万ベリーと明かされた。",
+          "bounty": 550000000
+        }
+      ]
+    },
+    {
+      "id": "teach",
+      "firstAppearanceChapter": 223,
+      "firstAppearanceArcId": "arc_skypiea",
+      "defaultName": "マーシャル・D・ティーチ",
+      "devilFruitId": "yami-yami",
+      "history": [
+        {
+          "chapter": 223,
+          "type": "初登場",
+          "summary": "ジャヤの町で出会った男。「人の夢は終わらねェ」という言葉を残した。",
+          "name": "モックタウンの男",
+          "affiliation": "黒ひげ海賊団",
+          "bounty": 0
+        },
+        {
+          "chapter": 474,
+          "type": "所属変更",
+          "summary": "王下七武海の一人として名が挙がった。",
+          "name": "マーシャル・D・ティーチ",
+          "affiliation": "王下七武海"
+        },
+        {
+          "chapter": 820,
+          "type": "進展",
+          "summary": "四皇の一人として報じられた。",
+          "affiliation": "四皇／黒ひげ海賊団"
+        },
+        {
+          "chapter": 925,
+          "type": "懸賞金",
+          "summary": "懸賞金22億4760万ベリーと明かされた。",
+          "bounty": 2247600000
+        },
+        {
+          "chapter": 1053,
+          "type": "懸賞金",
+          "summary": "懸賞金が39億9600万ベリーになった。",
+          "bounty": 3996000000
+        }
+      ]
+    }
+  ],
+  "devilFruits": [
+    {
+      "id": "hito-hito",
+      "firstAppearanceChapter": 134,
+      "currentUserId": "chopper",
+      "history": [
+        {
+          "chapter": 134,
+          "name": "ヒトヒトの実",
+          "category": "動物系",
+          "isAwakened": false,
+          "description": "動物が人の知能と言葉を得る。トナカイのチョッパーが食べた。"
+        }
+      ]
+    },
+    {
+      "id": "yomi-yomi",
+      "firstAppearanceChapter": 442,
+      "currentUserId": "brook",
+      "history": [
+        {
+          "chapter": 442,
+          "name": "ヨミヨミの実",
+          "category": "超人系",
+          "isAwakened": false,
+          "description": "死後、魂が黄泉から戻って一度だけ蘇る。ブルックが骸骨として生き続ける理由。"
+        }
+      ]
+    },
+    {
+      "id": "suna-suna",
+      "firstAppearanceChapter": 126,
+      "currentUserId": "crocodile",
+      "history": [
+        {
+          "chapter": 126,
+          "name": "スナスナの実",
+          "category": "自然系",
+          "isAwakened": false,
+          "description": "体を砂に変え、水分を奪う。砂漠では無類の強さを誇る。"
+        }
+      ]
+    },
+    {
+      "id": "mera-mera",
+      "firstAppearanceChapter": 154,
+      "currentUserId": "ace",
+      "history": [
+        {
+          "chapter": 154,
+          "name": "メラメラの実",
+          "category": "自然系",
+          "isAwakened": false,
+          "description": "体を炎に変え、炎を操る。エースの異名「火拳」の由来。"
+        }
+      ]
+    },
+    {
+      "id": "moku-moku",
+      "firstAppearanceChapter": 97,
+      "currentUserId": "smoker",
+      "history": [
+        {
+          "chapter": 97,
+          "name": "モクモクの実",
+          "category": "自然系",
+          "isAwakened": false,
+          "description": "体を煙に変え、煙を操る。スモーカーの追跡と拘束の要。"
+        }
+      ]
+    },
+    {
+      "id": "bara-bara",
+      "firstAppearanceChapter": 9,
+      "currentUserId": "buggy",
+      "history": [
+        {
+          "chapter": 9,
+          "name": "バラバラの実",
+          "category": "超人系",
+          "isAwakened": false,
+          "description": "体をバラバラに分離して操る。斬撃が効かない。"
+        }
+      ]
+    },
+    {
+      "id": "sube-sube",
+      "firstAppearanceChapter": 98,
+      "currentUserId": "alvida",
+      "history": [
+        {
+          "chapter": 98,
+          "name": "スベスベの実",
+          "category": "超人系",
+          "isAwakened": false,
+          "description": "肌がつるつるになり、あらゆるものが滑って当たらない。"
+        }
+      ]
+    },
+    {
+      "id": "supa-supa",
+      "firstAppearanceChapter": 195,
+      "currentUserId": "daz-bones",
+      "history": [
+        {
+          "chapter": 195,
+          "name": "スパスパの実",
+          "category": "超人系",
+          "isAwakened": false,
+          "description": "体中を刃物に変える。全身が鋼鉄の刃となる。"
+        }
+      ]
+    },
+    {
+      "id": "mane-mane",
+      "firstAppearanceChapter": 129,
+      "currentUserId": "bon-clay",
+      "history": [
+        {
+          "chapter": 129,
+          "name": "マネマネの実",
+          "category": "超人系",
+          "isAwakened": false,
+          "description": "触れた相手の顔と体をそっくり真似ることができる。"
+        }
+      ]
+    }
+  ],
+  "foreshadowings": []
+}
