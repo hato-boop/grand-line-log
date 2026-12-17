@@ -1,0 +1,2518 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#F6F2E9">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="GRAND LINE LOG">
+<link rel="icon" href="./icon-192.png">
+<link rel="apple-touch-icon" href="./icon-192.png">
+<link rel="manifest" href="./manifest.json">
+<title>GRAND LINE LOG（グランドライン・ログ）</title>
+<style>
+:root{
+  --bg:#F6F2E9; --card:#FBF8F1; --ink:#2C221E; --sub:#6B5B53;
+  --crimson:#9B1B30; --crimson-dark:#7A1426; --gold:#B8860B; --gold-soft:#EFE3C2;
+  --line:#D8CEBE; --line-dark:#B9A98F; --outside:#E9E0CC;
+  --serif:"Hiragino Mincho ProN","Hiragino Mincho Pro","Yu Mincho","YuMincho","Noto Serif JP",serif;
+  --sans:"Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic","Noto Sans JP",sans-serif;
+  --mono:ui-monospace,"SF Mono",Menlo,Consolas,"Roboto Mono",monospace;
+  --header-h:64px; --footer-h:62px;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:var(--outside);color:var(--ink);font-family:var(--sans);
+  font-size:15px;line-height:1.65;
+}
+button{font-family:inherit;cursor:pointer;color:inherit}
+input,textarea,select{font-family:inherit;color:inherit}
+button,input,select{min-height:36px}
+:focus-visible{outline:2px solid var(--crimson);outline-offset:2px}
+
+/* ---------- column ---------- */
+.column{
+  max-width:480px;margin:0 auto;min-height:100dvh;position:relative;
+  background:
+    radial-gradient(ellipse 120% 60% at 50% -10%,rgba(184,134,11,.07),transparent 60%),
+    repeating-linear-gradient(0deg,transparent 0 27px,rgba(107,91,83,.028) 27px 28px),
+    var(--bg);
+  border-left:1px solid var(--line);border-right:1px solid var(--line);
+  box-shadow:0 0 32px rgba(44,34,30,.14);
+}
+main{
+  padding:calc(var(--header-h) + env(safe-area-inset-top,0px) + 18px) 16px
+          calc(var(--footer-h) + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)) + 96px);
+}
+
+/* ---------- fixed header ---------- */
+header.reading-bar{
+  position:fixed;top:0;left:50%;transform:translateX(-50%);
+  width:min(480px,100%);z-index:40;
+  padding:calc(env(safe-area-inset-top,0px) + 8px) 14px 8px;
+  background:rgba(246,242,233,.96);backdrop-filter:blur(6px);
+  border-bottom:3px double var(--line-dark);
+  display:flex;align-items:center;gap:10px;min-height:var(--header-h);
+}
+.position{flex:1 1 auto;min-width:0}
+.position .label{font-size:10px;letter-spacing:.22em;color:var(--gold);font-weight:700}
+.position .value{font-family:var(--serif);font-weight:700;font-size:15.5px;line-height:1.35;white-space:nowrap}
+@media (max-width:480px){
+  header.reading-bar{gap:7px;padding-left:12px;padding-right:12px}
+  .position .value{font-size:13.5px;letter-spacing:-.02em}
+  .btn-change{padding:6px 11px}
+  .hint-toggle .cap{font-size:9px}
+}
+.position .value .ch{font-family:var(--mono);font-weight:700;color:var(--crimson);letter-spacing:-.02em}
+.btn-change{
+  flex:0 0 auto;background:var(--card);border:1px solid var(--crimson);color:var(--crimson);
+  border-radius:999px;padding:6px 14px;font-size:13px;font-weight:700;min-height:38px;
+}
+.btn-change:active{background:var(--crimson);color:#fff}
+.hint-toggle{flex:0 0 auto;display:flex;flex-direction:column;align-items:center;gap:1px}
+.hint-toggle .cap{font-size:9.5px;color:var(--sub);letter-spacing:.04em;line-height:1.2;text-align:center}
+.switch{position:relative;width:46px;height:36px;display:inline-block;background:none;border:none;padding:0}
+.switch .track{
+  position:absolute;left:2px;top:6px;width:42px;height:24px;border-radius:999px;
+  background:#CFC2AA;border:1px solid var(--line-dark);transition:background .2s;display:block;
+}
+.switch .track::after{
+  content:"";position:absolute;top:2px;left:2px;width:18px;height:18px;border-radius:50%;
+  background:var(--card);border:1px solid var(--line-dark);transition:transform .2s;
+}
+.switch[aria-checked="true"] .track{background:var(--crimson);border-color:var(--crimson-dark)}
+.switch[aria-checked="true"] .track::after{transform:translateX(18px)}
+
+/* ---------- fixed footer tabs ---------- */
+nav.tab-bar{
+  position:fixed;bottom:0;left:50%;transform:translateX(-50%);
+  width:min(480px,100%);z-index:40;display:flex;
+  background:rgba(251,248,241,.97);backdrop-filter:blur(6px);
+  border-top:3px double var(--line-dark);
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+}
+nav.tab-bar button{
+  flex:1;background:none;border:none;padding:7px 2px 6px;min-height:var(--footer-h);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
+  font-size:11.5px;font-weight:700;color:var(--sub);letter-spacing:.06em;position:relative;
+}
+nav.tab-bar button svg{width:21px;height:21px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+nav.tab-bar button[aria-selected="true"]{color:var(--crimson)}
+nav.tab-bar button[aria-selected="true"]::before{
+  content:"";position:absolute;top:-3px;left:22%;right:22%;height:3px;background:var(--crimson);border-radius:0 0 3px 3px;
+}
+
+/* ---------- FAB ---------- */
+.fab{
+  position:fixed;z-index:41;
+  right:max(18px,calc(50% - 240px + 18px));
+  bottom:calc(var(--footer-h) + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)) + 18px);
+  width:58px;height:58px;border-radius:50%;border:2px solid var(--gold-soft);
+  background:var(--crimson);color:#FFF7E8;font-size:30px;line-height:1;font-weight:300;
+  box-shadow:0 6px 18px rgba(122,20,38,.38),inset 0 0 0 3px rgba(255,247,232,.25);
+  display:flex;align-items:center;justify-content:center;padding:0 0 3px;
+}
+.fab:active{background:var(--crimson-dark);transform:scale(.96)}
+
+/* ---------- headings / controls ---------- */
+.view-head{display:flex;align-items:baseline;gap:10px;margin:2px 2px 4px}
+.view-head h1{font-family:var(--serif);font-size:24px;margin:0;letter-spacing:.08em}
+.view-head .en{font-family:var(--mono);font-size:10px;letter-spacing:.28em;color:var(--gold);text-transform:uppercase}
+.view-head .count{margin-left:auto;font-family:var(--mono);font-size:12px;color:var(--sub)}
+.view-sub{margin:0 2px 14px;color:var(--sub);font-size:12.5px}
+.rule{border:none;border-top:1px solid var(--line-dark);margin:0 0 14px;position:relative}
+.rule::after{content:"✦";position:absolute;top:-11px;left:50%;transform:translateX(-50%);background:var(--bg);padding:0 8px;color:var(--gold);font-size:12px}
+
+.search{position:relative;margin-bottom:10px}
+.search input{
+  width:100%;padding:10px 14px 10px 38px;border:1px solid var(--line-dark);border-radius:10px;
+  background:var(--card);font-size:15px;min-height:44px;
+}
+.search input::placeholder{color:#A08D7C}
+.search svg{position:absolute;left:12px;top:50%;transform:translateY(-50%);width:17px;height:17px;stroke:var(--sub);fill:none;stroke-width:2;stroke-linecap:round}
+
+.chip-row{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 10px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.chip-row::-webkit-scrollbar{display:none}
+.chip{
+  flex:0 0 auto;border:1px solid var(--line-dark);background:var(--card);color:var(--sub);
+  border-radius:999px;padding:7px 14px;font-size:13px;font-weight:700;min-height:38px;white-space:nowrap;
+}
+.chip[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#F6F2E9}
+.chip.link{color:var(--crimson);border-color:rgba(155,27,48,.45);background:#FBF3EC}
+.chip.link:active{background:var(--crimson);color:#fff}
+.chip .kind{font-size:10px;letter-spacing:.12em;opacity:.75;margin-right:5px;font-weight:700}
+
+.segmented{display:flex;border:1px solid var(--line-dark);border-radius:10px;overflow:hidden;margin-bottom:10px;background:var(--card)}
+.segmented button{flex:1;background:none;border:none;padding:9px 4px;font-size:13.5px;font-weight:700;color:var(--sub);min-height:42px}
+.segmented button + button{border-left:1px solid var(--line)}
+.segmented button[aria-pressed="true"]{background:var(--crimson);color:#FFF7E8}
+
+/* ---------- cards ---------- */
+.card-list{display:flex;flex-direction:column;gap:14px}
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:6px;
+  padding:16px;text-align:left;width:100%;display:block;
+  box-shadow:0 1px 4px rgba(44,34,30,.07);
+}
+button.card:active{background:#F4EDDC}
+.wanted{border:2px solid var(--ink);outline:1px solid var(--ink);outline-offset:3px;border-radius:2px;margin:3px}
+.wanted .wanted-word{
+  font-family:var(--serif);letter-spacing:.55em;text-indent:.55em;text-align:center;
+  font-size:13px;font-weight:700;color:var(--ink);border-bottom:1px solid var(--line);
+  padding-bottom:7px;margin-bottom:10px;
+}
+.card .name{font-family:var(--serif);font-size:20px;font-weight:700;line-height:1.4;margin:0}
+.card .meta{font-family:var(--mono);font-size:11.5px;color:var(--sub);margin-top:3px;letter-spacing:.02em}
+.card .meta .ch{color:var(--crimson);font-weight:700}
+.card .affil{margin-top:9px;font-size:13.5px;color:var(--ink)}
+.card .affil .k,.kv .k{font-size:10.5px;letter-spacing:.16em;color:var(--gold);font-weight:700;margin-right:7px}
+.bounty{font-family:var(--mono);font-size:16px;font-weight:700;color:var(--crimson);margin-top:5px}
+.bounty .unit{font-size:11px;color:var(--sub);font-weight:400;margin-left:4px}
+.bounty.none{color:var(--sub);font-size:13px;font-weight:400}
+.card .desc{margin-top:9px;font-size:13.5px;color:#4A3B34;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.tag-row{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.tag{font-size:11px;font-weight:700;color:var(--sub);border:1px solid var(--line);border-radius:4px;padding:2px 8px;background:var(--bg)}
+.tag.gold{color:#8A6508;border-color:#D9BE7A;background:#FAF2DC}
+.tag.crimson{color:var(--crimson);border-color:rgba(155,27,48,.4);background:#FBF0EC}
+
+.lock-badge{
+  display:inline-flex;align-items:center;gap:6px;margin-top:12px;
+  border:1.5px dashed var(--line-dark);border-radius:8px;padding:7px 12px;
+  font-size:12.5px;font-weight:700;color:var(--sub);background:rgba(216,206,190,.28);
+  min-height:38px;
+}
+button.lock-badge:active{background:var(--gold-soft);color:var(--ink)}
+
+.stamp{
+  display:inline-block;font-family:var(--serif);font-weight:700;font-size:13px;letter-spacing:.18em;
+  border:2px solid currentColor;border-radius:4px;padding:2px 10px 2px 13px;transform:rotate(-3deg);
+  box-shadow:inset 0 0 0 1px var(--card),inset 0 0 0 2.5px currentColor;opacity:.92;
+}
+.stamp.open{color:var(--crimson)}
+.stamp.done{color:#7A5A06}
+.card-top{display:flex;align-items:flex-start;gap:10px}
+.card-top .grow{flex:1;min-width:0}
+.card-top .stamp{flex:0 0 auto;margin-top:4px}
+
+.empty{
+  text-align:center;color:var(--sub);padding:44px 20px;border:1.5px dashed var(--line-dark);
+  border-radius:8px;background:rgba(251,248,241,.6);font-size:13.5px;
+}
+.empty .compass{font-size:30px;color:var(--gold);display:block;margin-bottom:8px}
+
+/* ---------- detail ---------- */
+.back-btn{
+  display:inline-flex;align-items:center;gap:5px;background:none;border:none;
+  color:var(--crimson);font-weight:700;font-size:14px;padding:8px 6px 8px 0;min-height:40px;margin-bottom:6px;
+}
+.detail-hero{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:20px 18px;box-shadow:0 1px 4px rgba(44,34,30,.07)}
+.detail-hero.wanted-hero{border:2px solid var(--ink);outline:1px solid var(--ink);outline-offset:3px;border-radius:2px;margin:3px}
+.detail-hero h1{font-family:var(--serif);font-size:26px;line-height:1.4;margin:0}
+.detail-hero .meta{font-family:var(--mono);font-size:12px;color:var(--sub);margin-top:5px}
+.detail-hero .meta .ch{color:var(--crimson);font-weight:700}
+.status-box{margin-top:16px;border-top:1px solid var(--line);padding-top:13px;display:flex;flex-direction:column;gap:7px}
+.kv{font-size:14px}
+.kv .v{font-weight:700}
+.kv .v.mono{font-family:var(--mono);color:var(--crimson)}
+.status-summary{margin:4px 0 0;font-size:14px;color:#4A3B34}
+
+.section{margin-top:26px}
+.section h2{
+  font-family:var(--serif);font-size:16.5px;letter-spacing:.14em;margin:0 0 12px;
+  display:flex;align-items:center;gap:10px;
+}
+.section h2::after{content:"";flex:1;border-top:1px solid var(--line-dark)}
+.section h2 .en{font-family:var(--mono);font-size:9.5px;letter-spacing:.26em;color:var(--gold);text-transform:uppercase}
+
+.timeline{position:relative;margin-left:8px;padding-left:22px;border-left:2px solid var(--line-dark)}
+.tl-item{position:relative;padding:0 0 20px}
+.tl-item:last-child{padding-bottom:2px}
+.tl-item::before{
+  content:"";position:absolute;left:-29px;top:5px;width:11px;height:11px;border-radius:50%;
+  background:var(--bg);border:2.5px solid var(--gold);
+}
+.tl-item .tl-ch{font-family:var(--mono);font-size:12px;font-weight:700;color:var(--crimson)}
+.tl-item .tl-type{font-size:11px;font-weight:700;letter-spacing:.14em;color:var(--gold);margin-left:8px}
+.tl-item .tl-body{margin-top:3px;font-size:14px;color:#3E322C}
+.tl-item .tl-sub{font-size:12.5px;color:var(--sub);margin-top:2px}
+.tl-item .tl-sub .mono{font-family:var(--mono);color:var(--crimson);font-weight:700}
+.tl-item.revealed::before{border-color:var(--crimson);background:var(--crimson)}
+.revealed-note{font-size:11px;font-weight:700;color:var(--crimson);border:1px solid rgba(155,27,48,.45);border-radius:4px;padding:1px 7px;margin-left:8px;vertical-align:2px}
+
+.locked-entry{
+  width:100%;text-align:left;background:rgba(216,206,190,.22);border:1.5px dashed var(--line-dark);
+  border-radius:8px;padding:12px 14px;position:relative;overflow:hidden;display:block;
+}
+.locked-entry .blurred{filter:blur(5px);user-select:none;color:var(--sub);font-size:13.5px;line-height:1.7}
+.locked-entry .lock-line{
+  position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:7px;
+  font-weight:700;font-size:13.5px;color:var(--ink);background:rgba(246,242,233,.45);
+}
+.tl-item.locked::before{border-color:var(--line-dark);background:var(--line)}
+
+.link-chips{display:flex;flex-wrap:wrap;gap:8px}
+.no-links{color:var(--sub);font-size:13px;margin:0}
+
+/* ---------- memos ---------- */
+.memo-tools{display:flex;gap:8px;margin-bottom:10px}
+.memo-tools .segmented{flex:1;margin-bottom:0}
+.small-btn{
+  border:1px solid var(--line-dark);background:var(--card);border-radius:8px;
+  padding:7px 12px;font-size:12.5px;font-weight:700;color:var(--sub);min-height:40px;white-space:nowrap;
+}
+.small-btn:active{background:var(--gold-soft);color:var(--ink)}
+.backup-row{display:flex;gap:8px;justify-content:flex-end;margin-bottom:12px}
+.memo-card{cursor:default}
+.memo-card .memo-head{display:flex;align-items:center;gap:10px}
+.memo-card .memo-ch{font-family:var(--mono);font-weight:700;color:var(--crimson);font-size:13px}
+.memo-card .memo-date{font-family:var(--mono);font-size:11.5px;color:var(--sub)}
+.memo-card .memo-actions{margin-left:auto;display:flex;gap:4px}
+.icon-btn{
+  background:none;border:1px solid var(--line);border-radius:8px;width:38px;height:38px;
+  display:inline-flex;align-items:center;justify-content:center;color:var(--sub);padding:0;
+}
+.icon-btn svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.icon-btn.danger{color:var(--crimson)}
+.memo-card .memo-body{margin-top:9px;font-size:14.5px;white-space:pre-wrap;word-break:break-word}
+.memo-rel{display:flex;flex-wrap:wrap;gap:6px;margin-top:11px}
+.memo-rel .chip{min-height:34px;padding:4px 11px;font-size:12px}
+.memo-rel .chip.locked-chip{color:var(--sub);border-style:dashed;background:rgba(216,206,190,.25);cursor:default}
+
+/* ---------- modals ---------- */
+.backdrop{
+  position:fixed;inset:0;z-index:60;background:rgba(44,34,30,.52);
+  display:none;align-items:flex-end;justify-content:center;
+}
+.backdrop.open{display:flex}
+.sheet{
+  width:min(480px,100%);max-height:92dvh;overflow-y:auto;background:var(--bg);
+  border-top:3px double var(--line-dark);border-radius:16px 16px 0 0;
+  padding:20px 20px calc(20px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  animation:rise .22s ease-out;
+}
+@keyframes rise{from{transform:translateY(26px);opacity:.4}to{transform:none;opacity:1}}
+@media (prefers-reduced-motion:reduce){.sheet{animation:none}html{scroll-behavior:auto}}
+.sheet h2{font-family:var(--serif);font-size:19px;margin:0 0 4px;letter-spacing:.06em}
+.sheet .sheet-sub{color:var(--sub);font-size:12.5px;margin:0 0 16px}
+.sheet .grab{width:44px;height:4px;border-radius:2px;background:var(--line-dark);margin:0 auto 14px}
+.field{margin-bottom:16px}
+.field > label{display:block;font-size:11px;font-weight:700;letter-spacing:.16em;color:var(--gold);margin-bottom:7px}
+.field input[type="number"],.field input[type="text"],.field textarea{
+  width:100%;border:1px solid var(--line-dark);border-radius:10px;background:var(--card);
+  padding:10px 13px;font-size:15px;
+}
+.field textarea{min-height:104px;resize:vertical;line-height:1.65}
+.preset-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.preset{
+  border:1px solid var(--line-dark);background:var(--card);border-radius:10px;padding:10px 12px;
+  text-align:left;min-height:52px;
+}
+.preset .p-name{font-family:var(--serif);font-weight:700;font-size:14.5px;display:block}
+.preset .p-range{font-family:var(--mono);font-size:11px;color:var(--sub)}
+.preset[aria-pressed="true"]{border-color:var(--crimson);background:#FBF0EC;box-shadow:inset 0 0 0 1px var(--crimson)}
+.slider-row{display:flex;align-items:center;gap:12px}
+.slider-row input[type="range"]{flex:1;accent-color:var(--crimson);height:36px}
+.slider-row input[type="number"]{width:92px;text-align:center;font-family:var(--mono);font-weight:700}
+.draft-line{
+  text-align:center;font-family:var(--serif);font-weight:700;font-size:16px;
+  background:var(--card);border:1px solid var(--line);border-radius:10px;padding:11px;margin-bottom:8px;
+}
+.draft-line .ch{font-family:var(--mono);color:var(--crimson)}
+.draft-warn{font-size:12px;color:var(--crimson);text-align:center;margin:0 0 12px;min-height:18px;font-weight:700}
+.sheet-actions{display:flex;gap:10px;margin-top:6px}
+.btn{
+  flex:1;border-radius:10px;padding:12px;font-size:15px;font-weight:700;min-height:50px;
+  border:1px solid var(--line-dark);background:var(--card);color:var(--sub);
+}
+.btn.primary{background:var(--crimson);border-color:var(--crimson-dark);color:#FFF7E8;flex:1.4}
+.btn.primary:active{background:var(--crimson-dark)}
+.btn.danger{background:var(--crimson);border-color:var(--crimson-dark);color:#FFF7E8}
+.form-error{color:var(--crimson);font-size:12.5px;font-weight:700;margin:-6px 0 12px;display:none}
+.rel-group{margin-bottom:12px}
+.rel-group .rel-cap{font-size:11.5px;font-weight:700;color:var(--sub);margin-bottom:6px}
+.rel-chips{display:flex;flex-wrap:wrap;gap:7px}
+.rel-chips .chip{min-height:36px;padding:5px 12px;font-size:12.5px}
+.rel-chips .chip[aria-pressed="true"]{background:var(--crimson);border-color:var(--crimson);color:#FFF7E8}
+.rel-none{font-size:12.5px;color:var(--sub)}
+
+.confirm-sheet{text-align:center}
+.confirm-sheet .lock-big{font-size:34px;display:block;margin-bottom:8px}
+.confirm-sheet p{font-size:15px;margin:0 0 20px;line-height:1.75}
+.confirm-sheet p .ch{font-family:var(--mono);font-weight:700;color:var(--crimson)}
+
+.toast{
+  position:fixed;left:50%;transform:translateX(-50%) translateY(16px);z-index:80;
+  bottom:calc(var(--footer-h) + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)) + 86px);
+  background:var(--ink);color:#F6F2E9;border-radius:999px;padding:10px 20px;
+  font-size:13.5px;font-weight:700;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;
+  max-width:min(440px,92vw);text-align:center;box-shadow:0 8px 22px rgba(44,34,30,.35);
+}
+.toast.show{opacity:1;transform:translateX(-50%)}
+
+#confirmBackdrop{z-index:70}
+.list-tools{display:flex;gap:8px;margin-bottom:10px;align-items:stretch}
+.list-tools .search{flex:1;margin-bottom:0}
+.list-tools .segmented{flex:1;margin-bottom:0}
+.btn-new{flex:0 0 auto;border:1px solid var(--crimson);background:var(--card);color:var(--crimson);border-radius:10px;padding:8px 13px;font-size:13px;font-weight:700;min-height:44px;white-space:nowrap}
+.btn-new:active{background:var(--crimson);color:#FFF7E8}
+.detail-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:6px}
+.detail-top .back-btn{margin-bottom:0}
+.btn-edit{border:1px solid var(--line-dark);background:var(--card);color:var(--sub);border-radius:999px;padding:6px 16px;font-size:13px;font-weight:700;min-height:38px}
+.btn-edit:active{background:var(--gold-soft);color:var(--ink)}
+.btn-add-history{width:100%;margin-top:14px;border:1.5px dashed var(--line-dark);background:rgba(251,248,241,.65);color:var(--crimson);border-radius:10px;padding:11px;font-size:14px;font-weight:700;min-height:46px}
+.btn-add-history:active{background:var(--gold-soft)}
+.field select{width:100%;border:1px solid var(--line-dark);border-radius:10px;background:var(--card);padding:10px 13px;font-size:15px;min-height:46px}
+.field textarea.small{min-height:64px}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.hist-head{display:flex;align-items:center;gap:10px;margin:4px 0 10px}
+.hist-head .cap{font-size:11px;font-weight:700;letter-spacing:.16em;color:var(--gold);white-space:nowrap}
+.hist-head::after{content:"";flex:1;border-top:1px solid var(--line)}
+.hist-row{border:1px solid var(--line);background:var(--card);border-radius:10px;padding:12px 12px 4px;margin-bottom:10px}
+.hist-row .field{margin-bottom:12px}
+.hist-row-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.hist-row-head .no{font-family:var(--mono);font-size:11px;color:var(--sub);letter-spacing:.1em}
+.btn-remove-row{background:none;border:none;color:var(--crimson);font-size:12.5px;font-weight:700;padding:6px 2px;min-height:36px}
+.btn-add-row{width:100%;border:1.5px dashed var(--line-dark);background:rgba(251,248,241,.65);color:var(--ink);border-radius:10px;padding:10px;font-size:13.5px;font-weight:700;min-height:44px;margin-bottom:16px}
+.btn-add-row:active{background:var(--gold-soft)}
+.future-toggle{width:100%;border:1.5px dashed var(--line-dark);background:rgba(216,206,190,.25);color:var(--sub);border-radius:10px;padding:11px;font-size:13.5px;font-weight:700;min-height:46px;margin-bottom:10px}
+.check-row{display:flex;align-items:center;gap:9px;font-size:14px;font-weight:700;min-height:46px;padding-top:18px}
+.check-row input{width:21px;height:21px;accent-color:var(--crimson);margin:0;flex:0 0 auto}
+.sheet-actions .btn.delete{flex:0 0 auto;color:var(--crimson);border-color:rgba(155,27,48,.5);background:#FBF0EC;font-size:13.5px;padding:12px}
+.reset-row{text-align:right;margin-top:20px}
+.reset-btn{background:none;border:none;color:var(--sub);font-size:12px;text-decoration:underline;text-underline-offset:3px;padding:8px 2px;min-height:36px}
+.editor-note{font-size:12px;color:var(--sub);margin:-6px 0 14px}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+</style>
+</head>
+<body>
+<div class="column">
+  <header class="reading-bar">
+    <div class="position">
+      <div class="label">読了ライン</div>
+      <div class="value" id="positionValue">現在地：—</div>
+    </div>
+    <button type="button" class="btn-change" id="btnChangeChapter">変更</button>
+    <div class="hint-toggle">
+      <span class="cap">🔒 匂わせ表示</span>
+      <button type="button" class="switch" id="hintSwitch" role="switch" aria-checked="true" aria-label="匂わせ表示のオン・オフ">
+        <span class="track"></span>
+      </button>
+    </div>
+  </header>
+
+  <main id="main"></main>
+
+  <button type="button" class="fab" id="fabMemo" aria-label="クイックメモを作成">＋</button>
+
+  <nav class="tab-bar" role="tablist" aria-label="メイン">
+    <button type="button" role="tab" data-tab="characters" aria-selected="true">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.6"/><path d="M4.5 20c1.4-3.6 4.2-5.2 7.5-5.2s6.1 1.6 7.5 5.2"/></svg>
+      人物
+    </button>
+    <button type="button" role="tab" data-tab="fruits" aria-selected="false">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="14" r="6.5"/><path d="M12 7.5c0-2.4 1.6-4 4-4.5-.3 2.5-1.8 4.2-4 4.5Z"/><path d="M8.6 12.2c1.1 1 2.2 1.5 3.4 1.5s2.3-.5 3.4-1.5"/></svg>
+      悪魔の実
+    </button>
+    <button type="button" role="tab" data-tab="foreshadowings" aria-selected="false">
+      <svg viewBox="0 0 24 24"><path d="M6 3.5h12v17l-6-4.2-6 4.2Z"/><path d="M9.5 8h5M9.5 11.5h5"/></svg>
+      伏線・考察
+    </button>
+    <button type="button" role="tab" data-tab="memos" aria-selected="false">
+      <svg viewBox="0 0 24 24"><path d="M5 4.5A1.5 1.5 0 0 1 6.5 3H19v15H6.7A1.7 1.7 0 0 0 5 19.7Z"/><path d="M5 18V4.5M8.5 7.5h7M8.5 11h5"/></svg>
+      マイメモ
+    </button>
+  </nav>
+</div>
+
+<!-- 読了ライン設定モーダル -->
+<div class="backdrop" id="chapterBackdrop" role="dialog" aria-modal="true" aria-labelledby="chapterModalTitle">
+  <div class="sheet">
+    <div class="grab"></div>
+    <h2 id="chapterModalTitle">読了ラインの設定</h2>
+    <p class="sheet-sub">「適用」を押すまで現在地は切り替わりません。先へ進める場合は、その先の情報が表示されるようになります。</p>
+    <div class="field">
+      <label>章プリセット（その章の最後まで読んだことにする）</label>
+      <div class="preset-grid" id="presetGrid"></div>
+    </div>
+    <div class="field">
+      <label for="chapterRange">話数を指定</label>
+      <div class="slider-row">
+        <input type="range" id="chapterRange" min="1" max="1150" step="1">
+        <input type="number" id="chapterNumber" min="1" max="1150" inputmode="numeric" aria-label="話数">
+      </div>
+    </div>
+    <div class="draft-line" id="draftLine"></div>
+    <p class="draft-warn" id="draftWarn"></p>
+    <div class="sheet-actions">
+      <button type="button" class="btn" id="chapterCancel">キャンセル</button>
+      <button type="button" class="btn primary" id="chapterApply">適用</button>
+    </div>
+  </div>
+</div>
+
+<!-- クイックメモ／メモ編集モーダル -->
+<div class="backdrop" id="memoBackdrop" role="dialog" aria-modal="true" aria-labelledby="memoModalTitle">
+  <div class="sheet">
+    <div class="grab"></div>
+    <h2 id="memoModalTitle">クイックメモ</h2>
+    <p class="sheet-sub">考察や気づきを航海日誌に残します。関連項目を付けると、その詳細画面にも表示されます。</p>
+    <div class="field">
+      <label for="memoChapter">話数</label>
+      <input type="number" id="memoChapter" min="1" max="1150" inputmode="numeric">
+    </div>
+    <div class="field">
+      <label for="memoContent">本文</label>
+      <textarea id="memoContent" placeholder="例：この台詞、後で効いてきそう…"></textarea>
+    </div>
+    <p class="form-error" id="memoError">本文を入力してください。</p>
+    <div class="field">
+      <label>関連項目（タップで選択）</label>
+      <div id="memoRelations"></div>
+    </div>
+    <div class="sheet-actions">
+      <button type="button" class="btn" id="memoCancel">キャンセル</button>
+      <button type="button" class="btn primary" id="memoSave">保存する</button>
+    </div>
+  </div>
+</div>
+
+<!-- 登録・編集モーダル（人物・悪魔の実・伏線） -->
+<div class="backdrop" id="editorBackdrop" role="dialog" aria-modal="true" aria-labelledby="editorTitle">
+  <div class="sheet" id="editorSheet"></div>
+</div>
+
+<!-- 話数履歴の追記ミニモーダル -->
+<div class="backdrop" id="miniBackdrop" role="dialog" aria-modal="true" aria-labelledby="miniTitle">
+  <div class="sheet" id="miniSheet"></div>
+</div>
+
+<!-- 確認ダイアログ -->
+<div class="backdrop" id="confirmBackdrop" role="alertdialog" aria-modal="true" aria-labelledby="confirmText">
+  <div class="sheet confirm-sheet">
+    <div class="grab"></div>
+    <span class="lock-big" id="confirmIcon">🔒</span>
+    <p id="confirmText"></p>
+    <div class="sheet-actions">
+      <button type="button" class="btn" id="confirmCancel">やめておく</button>
+      <button type="button" class="btn primary" id="confirmOk">開く</button>
+    </div>
+  </div>
+</div>
+
+<input type="file" id="importFile" accept="application/json,.json" class="sr-only" aria-label="バックアップJSONを読み込む">
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+"use strict";
+/* ============================================================
+   GRAND LINE LOG — ネタバレ防止ロジック
+   現在地（currentChapter）より先の history / updates は、
+   一覧・検索・詳細のどこにも描画しない。
+   匂わせ表示ONのときだけ「第◯話で新情報あり」の
+   話数バッジを出し、開くには確認ダイアログを挟む。
+   ============================================================ */
+
+/* ---------- 初期サンプルデータ（JSONスキーマ準拠） ---------- */
+var SAMPLE_ARCS = [
+  { id:"arc_east_blue",     name:"東の海編",               startChapter:1,    endChapter:100 },
+  { id:"arc_alabasta",      name:"アラバスタ編",           startChapter:101,  endChapter:217 },
+  { id:"arc_skypiea",       name:"空島編",                 startChapter:218,  endChapter:302 },
+  { id:"arc_water7",        name:"ウォーターセブン編",     startChapter:303,  endChapter:441 },
+  { id:"arc_thriller_bark", name:"スリラーバーク編",       startChapter:442,  endChapter:489 },
+  { id:"arc_summit_war",    name:"頂上戦争編",             startChapter:490,  endChapter:597 },
+  { id:"arc_fishman_island",name:"魚人島編",               startChapter:598,  endChapter:653 },
+  { id:"arc_punk_hazard",   name:"パンクハザード編",       startChapter:654,  endChapter:699 },
+  { id:"arc_dressrosa",     name:"ドレスローザ編",         startChapter:700,  endChapter:801 },
+  { id:"arc_zou",           name:"ゾウ編",                 startChapter:802,  endChapter:824 },
+  { id:"arc_whole_cake",    name:"ホールケーキアイランド編", startChapter:825, endChapter:902 },
+  { id:"arc_levely",        name:"世界会議（レヴェリー）編", startChapter:903, endChapter:908 },
+  { id:"arc_wano",          name:"ワノ国編",               startChapter:909,  endChapter:1057 },
+  { id:"arc_egghead",       name:"エッグヘッド編",         startChapter:1058, endChapter:1125 },
+  { id:"arc_elbaf",         name:"エルバフ編",             startChapter:1126, endChapter:9999 }
+];
+
+var SAMPLE_CHARACTERS = [
+  {
+    id:"luffy", firstAppearanceChapter:1, firstAppearanceArcId:"arc_east_blue",
+    defaultName:"モンキー・D・ルフィ", devilFruitId:"gomu-gomu",
+    history:[
+      { chapter:1, type:"初登場", name:"モンキー・D・ルフィ", affiliation:"麦わらの一味（船長）", bounty:0,
+        summary:"ゴムゴムの実の能力者。海賊王を目指して東の海から出航した。" },
+      { chapter:96, type:"懸賞金", bounty:30000000,
+        summary:"アーロンを倒し、初めての懸賞金が付いた。" },
+      { chapter:213, type:"懸賞金", bounty:100000000,
+        summary:"クロコダイル撃破後、懸賞金が1億ベリーに跳ね上がった。" },
+      { chapter:1053, type:"進展", affiliation:"四皇／麦わらの一味（船長）", bounty:3000000000,
+        summary:"ワノ国での決戦を経て、四皇の一角として報じられた。" }
+    ]
+  },
+  {
+    id:"zoro", firstAppearanceChapter:3, firstAppearanceArcId:"arc_east_blue",
+    defaultName:"ロロノア・ゾロ", devilFruitId:null,
+    history:[
+      { chapter:3, type:"初登場", name:"ロロノア・ゾロ", affiliation:"麦わらの一味（戦闘員）", bounty:0,
+        summary:"「海賊狩りのゾロ」。三刀流の剣士で、世界一の大剣豪を目指す。" },
+      { chapter:217, type:"懸賞金", bounty:60000000,
+        summary:"アラバスタでの戦いの後、初めての懸賞金が付いた。" },
+      { chapter:1053, type:"懸賞金", bounty:1111000000,
+        summary:"ワノ国での決戦を経て、懸賞金が大きく上がった。" }
+    ]
+  },
+  {
+    id:"robin", firstAppearanceChapter:114, firstAppearanceArcId:"arc_alabasta",
+    defaultName:"ニコ・ロビン", devilFruitId:"hana-hana",
+    history:[
+      { chapter:114, type:"初登場", name:"ミス・オールサンデー", affiliation:"バロックワークス（副社長）", bounty:null,
+        summary:"クロコダイルの右腕として、麦わらの一味の前に姿を現した。" },
+      { chapter:218, type:"進展", name:"ニコ・ロビン", affiliation:"麦わらの一味（考古学者）",
+        summary:"アラバスタを離れる船に乗り込み、一味に加わった。歴史の本文（ポーネグリフ）を読める考古学者。" },
+      { chapter:398, type:"懸賞金", bounty:80000000,
+        summary:"エニエス・ロビーでの一件の後、懸賞金が更新された。" },
+      { chapter:1053, type:"懸賞金", bounty:930000000,
+        summary:"ワノ国での決戦を経て、懸賞金が大きく上がった。" }
+    ]
+  },
+  {
+    id:"teach", firstAppearanceChapter:223, firstAppearanceArcId:"arc_skypiea",
+    defaultName:"マーシャル・D・ティーチ", devilFruitId:"yami-yami",
+    history:[
+      { chapter:223, type:"初登場", name:"モックタウンの男", affiliation:"不明", bounty:null,
+        summary:"モックタウンの酒場でルフィと遭遇。「人の夢は終わらねェ」と語った。" },
+      { chapter:234, type:"進展", name:"マーシャル・D・ティーチ", affiliation:"黒ひげ海賊団（船長）",
+        summary:"「黒ひげ」マーシャル・D・ティーチと判明。ルフィを狙って動き出した。" },
+      { chapter:440, type:"進展",
+        summary:"エースと対決し、闇の能力を見せた。" },
+      { chapter:1053, type:"進展", affiliation:"四皇／黒ひげ海賊団（船長）",
+        summary:"四皇の一角として報じられている。" }
+    ]
+  }
+];
+
+var SAMPLE_DEVIL_FRUITS = [
+  {
+    id:"gomu-gomu", firstAppearanceChapter:1, currentUserId:"luffy",
+    history:[
+      { chapter:1, name:"ゴムゴムの実", category:"超人系", isAwakened:false,
+        description:"体がゴムのように伸び縮みする。打撃が効きにくい一方、刃物には弱い。" },
+      { chapter:1044, name:"ヒトヒトの実 幻獣種 モデル“ニカ”", category:"動物系（幻獣種）", isAwakened:true,
+        description:"「ゴムゴムの実」の真の名が判明し、覚醒に至った。自由に戦う「解放の戦士」の力。" }
+    ]
+  },
+  {
+    id:"hana-hana", firstAppearanceChapter:114, currentUserId:"robin",
+    history:[
+      { chapter:114, name:"ハナハナの実", category:"超人系", isAwakened:false,
+        description:"体のあらゆる場所から、自分の体の一部を「咲かせる」ことができる。" }
+    ]
+  },
+  {
+    id:"yami-yami", firstAppearanceChapter:440, currentUserId:"teach",
+    history:[
+      { chapter:440, name:"ヤミヤミの実", category:"自然系", isAwakened:false,
+        description:"闇の引力で全てを引き込む。能力者の力を無効化する、悪魔の実の歴史上最も凶悪とされる能力。" }
+    ]
+  }
+];
+
+var SAMPLE_FORESHADOWINGS = [
+  {
+    id:"will-of-d", title:"「D」の意志とは何か",
+    theme:["Dの一族","空白の100年"], firstMentionChapter:154,
+    relatedCharacterIds:["luffy","robin","teach"],
+    updates:[
+      { chapter:154, isResolved:false,
+        summary:"ドラム島で、Dの名を持つ者たちへの言及があった。「D」は何を意味するのか。" },
+      { chapter:203, isResolved:false,
+        summary:"アラバスタ編終盤、Dの名を持つ者たちの存在が重ねて示された。" }
+    ]
+  },
+  {
+    id:"pluton", title:"古代兵器プルトン",
+    theme:["古代兵器","空白の100年"], firstMentionChapter:192,
+    relatedCharacterIds:["robin"],
+    updates:[
+      { chapter:192, isResolved:false,
+        summary:"クロコダイルが求める古代兵器として、その名が挙がった。" },
+      { chapter:201, isResolved:false,
+        summary:"ポーネグリフにはプルトンの在処が記されていると判明した。" },
+      { chapter:1053, isResolved:true,
+        summary:"プルトンはワノ国にあると判明した。在処を巡る伏線は一区切り。" }
+    ]
+  }
+];
+
+var SAMPLE_MEMOS = [
+  {
+    id:"sample-memo-227", chapter:227,
+    createdAt:"2026-12-17T19:07:00+09:00",
+    content:"モックタウンで出会った男。「人の夢は終わらねェ」という言葉が妙に残る。ルフィと夢の話で意気投合したのに、どこか危うい。きっと後で再登場するはず。",
+    relatedCharacterIds:["teach"], relatedDevilFruitIds:[], relatedForeshadowingIds:[]
+  }
+];
+
+/* ---------- 永続化（設定・マイメモ・人物・悪魔の実・伏線・章） ---------- */
+var LS_SETTINGS = "grandLineLog.userSettings.v1";
+var LS_MEMOS = "grandLineLog.userMemos.v1";
+
+function loadJSON(key, fallback){
+  try{
+    var raw = localStorage.getItem(key);
+    if(!raw) return fallback;
+    var parsed = JSON.parse(raw);
+    return parsed == null ? fallback : parsed;
+  }catch(e){ return fallback; }
+}
+function saveJSON(key, value){
+  try{ localStorage.setItem(key, JSON.stringify(value)); }catch(e){ /* 保存できない環境ではセッション内のみ */ }
+}
+
+var userSettings = loadJSON(LS_SETTINGS, { currentChapter:300, showSpoilerHints:true });
+if(typeof userSettings.currentChapter !== "number" || userSettings.currentChapter < 1) userSettings.currentChapter = 300;
+if(typeof userSettings.showSpoilerHints !== "boolean") userSettings.showSpoilerHints = true;
+
+var userMemos = loadJSON(LS_MEMOS, null);
+if(!Array.isArray(userMemos)){
+  userMemos = SAMPLE_MEMOS.slice();
+  saveJSON(LS_MEMOS, userMemos);
+}
+
+function persistSettings(){ saveJSON(LS_SETTINGS, userSettings); }
+function persistMemos(){ saveJSON(LS_MEMOS, userMemos); }
+
+/* 人物・悪魔の実・伏線・章も localStorage に保存する。
+   初回起動時だけ初期サンプルデータを展開し、以後は保存済みデータを読む。 */
+var LS_ARCS = "grandLineLog.arcs.v1";
+var LS_CHARACTERS = "grandLineLog.characters.v1";
+var LS_FRUITS = "grandLineLog.devilFruits.v1";
+var LS_FORESHADOWINGS = "grandLineLog.foreshadowings.v1";
+
+function cloneJSON(value){ return JSON.parse(JSON.stringify(value)); }
+function loadCollection(key, sample, sanitize){
+  var raw = loadJSON(key, null);
+  var clean = Array.isArray(raw) ? sanitize(raw) : null;
+  if(clean) return clean;
+  var seeded = cloneJSON(sample);
+  saveJSON(key, seeded);
+  return seeded;
+}
+var arcs = loadCollection(LS_ARCS, SAMPLE_ARCS, sanitizeArcs);
+var characters = loadCollection(LS_CHARACTERS, SAMPLE_CHARACTERS, sanitizeCharacters);
+var devilFruits = loadCollection(LS_FRUITS, SAMPLE_DEVIL_FRUITS, sanitizeDevilFruits);
+var foreshadowings = loadCollection(LS_FORESHADOWINGS, SAMPLE_FORESHADOWINGS, sanitizeForeshadowings);
+
+function persistArcs(){ saveJSON(LS_ARCS, arcs); }
+function persistCharacters(){ saveJSON(LS_CHARACTERS, characters); }
+function persistFruits(){ saveJSON(LS_FRUITS, devilFruits); }
+function persistForeshadowings(){ saveJSON(LS_FORESHADOWINGS, foreshadowings); }
+function persistCollections(){
+  persistArcs(); persistCharacters(); persistFruits(); persistForeshadowings();
+}
+
+/* ---------- ネタバレ防止の計算ルール ---------- */
+function currentChapter(){ return userSettings.currentChapter; }
+
+/* history から chapter <= limit の要素だけを古い順に上書きマージ */
+function mergeHistory(history, limit){
+  var merged = {};
+  history.slice().sort(function(a,b){ return a.chapter - b.chapter; }).forEach(function(entry){
+    if(entry.chapter <= limit){
+      Object.keys(entry).forEach(function(k){ if(entry[k] !== undefined) merged[k] = entry[k]; });
+    }
+  });
+  return merged;
+}
+function pastEntries(list, key){
+  return list.filter(function(e){ return e[key] <= currentChapter(); })
+             .sort(function(a,b){ return a[key] - b[key]; });
+}
+function futureEntries(list, key){
+  return list.filter(function(e){ return e[key] > currentChapter(); })
+             .sort(function(a,b){ return a[key] - b[key]; });
+}
+/* 匂わせバッジ：最も近い未来の話数（表示OFFなら null） */
+function nextHintChapter(list, key){
+  if(!userSettings.showSpoilerHints) return null;
+  var future = futureEntries(list, key);
+  return future.length ? future[0][key] : null;
+}
+function arcFor(chapter){
+  for(var i=0;i<arcs.length;i++){
+    if(chapter >= arcs[i].startChapter && chapter <= arcs[i].endChapter) return arcs[i];
+  }
+  return null;
+}
+function arcNameFor(chapter){
+  var arc = arcFor(chapter);
+  return arc ? arc.name : "章未登録の海域";
+}
+function characterById(id){ return characters.filter(function(c){ return c.id === id; })[0] || null; }
+function fruitById(id){ return devilFruits.filter(function(f){ return f.id === id; })[0] || null; }
+function foreshadowingById(id){ return foreshadowings.filter(function(f){ return f.id === id; })[0] || null; }
+
+function characterStatus(c){ return mergeHistory(c.history, currentChapter()); }
+function characterName(c){
+  var s = characterStatus(c);
+  return s.name || c.defaultName;
+}
+function fruitStatus(f){ return mergeHistory(f.history, currentChapter()); }
+function fruitName(f){
+  var s = fruitStatus(f);
+  return s.name || "名称不明の実";
+}
+/* 伏線の回収判定：現在地までの updates に isResolved:true があれば回収済み */
+function foreshadowingResolved(f){
+  return f.updates.some(function(u){ return u.chapter <= currentChapter() && u.isResolved === true; });
+}
+function latestUpdate(f){
+  var past = pastEntries(f.updates, "chapter");
+  return past.length ? past[past.length - 1] : null;
+}
+function visibleCharacters(){ return characters.filter(function(c){ return c.firstAppearanceChapter <= currentChapter(); }); }
+function visibleFruits(){ return devilFruits.filter(function(f){ return f.firstAppearanceChapter <= currentChapter(); }); }
+function visibleForeshadowings(){ return foreshadowings.filter(function(f){ return f.firstMentionChapter <= currentChapter(); }); }
+
+/* ---------- 表示ヘルパー ---------- */
+function esc(s){
+  return String(s == null ? "" : s)
+    .replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")
+    .replace(/"/g,"&quot;").replace(/'/g,"&#39;");
+}
+function chLabel(ch){ return "CH." + String(ch).padStart(4,"0"); }
+function formatBounty(bounty){
+  if(bounty === null || bounty === undefined) return null;
+  if(bounty === 0) return "懸賞金なし";
+  var oku = Math.floor(bounty / 100000000);
+  var man = Math.floor((bounty % 100000000) / 10000);
+  var parts = "";
+  if(oku > 0) parts += oku + "億";
+  if(man > 0) parts += man.toLocaleString("ja-JP") + "万";
+  if(!parts) parts = bounty.toLocaleString("ja-JP");
+  return parts;
+}
+function bountyHTML(bounty){
+  var f = formatBounty(bounty);
+  if(f === null) return '<div class="bounty none">懸賞金：不明</div>';
+  if(bounty === 0) return '<div class="bounty none">懸賞金：なし</div>';
+  return '<div class="bounty">' + esc(f) + '<span class="unit">ベリー</span></div>';
+}
+function formatDate(iso){
+  var d = new Date(iso);
+  if(isNaN(d.getTime())) return "";
+  return d.getFullYear() + "/" + String(d.getMonth()+1).padStart(2,"0") + "/" + String(d.getDate()).padStart(2,"0");
+}
+function lockBadgeHTML(hintChapter, actionAttrs){
+  if(!hintChapter) return "";
+  var inner = "🔒 第" + hintChapter + "話で進展あり";
+  if(actionAttrs) return '<button type="button" class="lock-badge" ' + actionAttrs + '>' + inner + '</button>';
+  return '<span class="lock-badge">' + inner + '</span>';
+}
+function toast(msg){
+  var el = document.getElementById("toast");
+  el.textContent = msg;
+  el.classList.add("show");
+  clearTimeout(toast._t);
+  toast._t = setTimeout(function(){ el.classList.remove("show"); }, 2600);
+}
+
+/* ---------- 画面状態 ---------- */
+var state = {
+  tab:"characters",
+  detailStack:[],           /* {type,id,revealed:{chapter:true}} */
+  charQuery:"", charFilter:"all",
+  fruitQuery:"", fruitFilter:"all",
+  foreSegment:"all", foreTheme:"all",
+  memoSort:"new", memoFilter:"all", memoQuery:""
+};
+var mainEl = document.getElementById("main");
+
+function renderHeader(){
+  document.getElementById("positionValue").innerHTML =
+    '現在地：第<span class="ch">' + currentChapter() + '</span>話（' + esc(arcNameFor(currentChapter())) + '）まで';
+  document.getElementById("hintSwitch").setAttribute("aria-checked", userSettings.showSpoilerHints ? "true" : "false");
+  document.querySelectorAll("nav.tab-bar button").forEach(function(btn){
+    btn.setAttribute("aria-selected", btn.dataset.tab === state.tab && !state.detailStack.length ? "true" : "false");
+  });
+}
+function render(scrollTop){
+  renderHeader();
+  if(state.detailStack.length){
+    mainEl.innerHTML = detailHTML(state.detailStack[state.detailStack.length - 1]);
+  }else if(state.tab === "characters"){
+    mainEl.innerHTML = charactersHTML();
+  }else if(state.tab === "fruits"){
+    mainEl.innerHTML = fruitsHTML();
+  }else if(state.tab === "foreshadowings"){
+    mainEl.innerHTML = foreshadowingsHTML();
+  }else{
+    mainEl.innerHTML = memosHTML();
+  }
+  if(scrollTop) window.scrollTo(0,0);
+}
+function searchBoxHTML(id, value, placeholder){
+  return '<div class="search">' +
+    '<svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>' +
+    '<input type="search" id="' + id + '" value="' + esc(value) + '" placeholder="' + esc(placeholder) + '" aria-label="' + esc(placeholder) + '">' +
+  '</div>';
+}
+function emptyHTML(msg){
+  return '<div class="empty"><span class="compass">✦</span>' + esc(msg) + '</div>';
+}
+
+/* ---------- ① 人物タブ ---------- */
+function affiliationBase(affiliation){
+  return String(affiliation || "").split("／")[0].split("（")[0].trim();
+}
+function charactersHTML(){
+  var visible = visibleCharacters();
+  var chips = [{ value:"all", label:"すべて" }];
+  arcs.forEach(function(arc){
+    if(visible.some(function(c){ return c.firstAppearanceArcId === arc.id; })){
+      chips.push({ value:"arc:" + arc.id, label:arc.name + "に登場" });
+    }
+  });
+  var affils = [];
+  visible.forEach(function(c){
+    var base = affiliationBase(characterStatus(c).affiliation);
+    if(base && base !== "不明" && affils.indexOf(base) === -1) affils.push(base);
+  });
+  affils.forEach(function(a){ chips.push({ value:"aff:" + a, label:a }); });
+
+  var html = '<div class="view-head"><h1>登場人物</h1><span class="en">Wanted List</span>' +
+    '<span class="count">' + visible.length + '名</span></div>' +
+    '<p class="view-sub">第' + currentChapter() + '話までに登場した人物だけを表示しています。</p><hr class="rule">' +
+    '<div class="list-tools">' + searchBoxHTML("charSearch", state.charQuery, "名前・所属で検索") +
+    '<button type="button" class="btn-new" data-action="new-item" data-type="character">＋ 新規登録</button></div>' +
+    '<div class="chip-row" role="group" aria-label="人物フィルター">' +
+    chips.map(function(chip){
+      return '<button type="button" class="chip" data-action="char-filter" data-value="' + esc(chip.value) +
+        '" aria-pressed="' + (state.charFilter === chip.value) + '">' + esc(chip.label) + '</button>';
+    }).join("") + '</div>' +
+    '<div id="charList">' + characterListHTML() + '</div>';
+  return html;
+}
+function characterListHTML(){
+  var q = state.charQuery.trim();
+  var list = visibleCharacters().filter(function(c){
+    var s = characterStatus(c);
+    if(state.charFilter.indexOf("arc:") === 0 && c.firstAppearanceArcId !== state.charFilter.slice(4)) return false;
+    if(state.charFilter.indexOf("aff:") === 0 && affiliationBase(s.affiliation) !== state.charFilter.slice(4)) return false;
+    if(q && (characterName(c) + " " + (s.affiliation || "")).indexOf(q) === -1) return false;
+    return true;
+  });
+  if(!list.length) return emptyHTML("条件に合う人物はいません。検索やフィルターを変えてみてください。");
+  return '<div class="card-list">' + list.map(function(c){
+    var s = characterStatus(c);
+    var hint = nextHintChapter(c.history, "chapter");
+    return '<button type="button" class="card wanted" data-action="open-detail" data-type="character" data-id="' + esc(c.id) + '">' +
+      '<div class="wanted-word">WANTED</div>' +
+      '<p class="name">' + esc(characterName(c)) + '</p>' +
+      '<div class="meta">初登場 <span class="ch">' + chLabel(c.firstAppearanceChapter) + '</span>（第' + c.firstAppearanceChapter + '話）</div>' +
+      '<div class="affil"><span class="k">所属</span>' + esc(s.affiliation || "不明") + '</div>' +
+      bountyHTML(s.bounty) +
+      (hint ? '<span class="lock-badge">🔒 第' + hint + '話で進展あり</span>' : '') +
+    '</button>';
+  }).join("") + '</div>';
+}
+
+/* ---------- ② 悪魔の実タブ ---------- */
+function fruitsHTML(){
+  var visible = visibleFruits();
+  var cats = ["all","超人系","動物系","自然系"];
+  var html = '<div class="view-head"><h1>悪魔の実</h1><span class="en">Devil Fruits</span>' +
+    '<span class="count">' + visible.length + '個</span></div>' +
+    '<p class="view-sub">名称・系統・覚醒は、第' + currentChapter() + '話時点で判明している情報だけを表示します。</p><hr class="rule">' +
+    '<div class="list-tools">' + searchBoxHTML("fruitSearch", state.fruitQuery, "実の名前・能力者で検索") +
+    '<button type="button" class="btn-new" data-action="new-item" data-type="fruit">＋ 新規登録</button></div>' +
+    '<div class="chip-row" role="group" aria-label="系統フィルター">' +
+    cats.map(function(cat){
+      return '<button type="button" class="chip" data-action="fruit-filter" data-value="' + cat +
+        '" aria-pressed="' + (state.fruitFilter === cat) + '">' + (cat === "all" ? "すべて" : cat) + '</button>';
+    }).join("") + '</div>' +
+    '<div id="fruitList">' + fruitListHTML() + '</div>';
+  return html;
+}
+function fruitUserName(f){
+  var user = f.currentUserId ? characterById(f.currentUserId) : null;
+  if(user && user.firstAppearanceChapter <= currentChapter()) return characterName(user);
+  return "不明";
+}
+function fruitListHTML(){
+  var q = state.fruitQuery.trim();
+  var list = visibleFruits().filter(function(f){
+    var s = fruitStatus(f);
+    if(state.fruitFilter !== "all" && String(s.category || "").indexOf(state.fruitFilter) !== 0) return false;
+    if(q && (fruitName(f) + " " + fruitUserName(f) + " " + (s.category || "")).indexOf(q) === -1) return false;
+    return true;
+  });
+  if(!list.length) return emptyHTML("この条件の悪魔の実は、まだ判明していません。");
+  return '<div class="card-list">' + list.map(function(f){
+    var s = fruitStatus(f);
+    var hint = nextHintChapter(f.history, "chapter");
+    return '<button type="button" class="card" data-action="open-detail" data-type="fruit" data-id="' + esc(f.id) + '">' +
+      '<div class="card-top"><div class="grow">' +
+        '<p class="name">' + esc(fruitName(f)) + '</p>' +
+        '<div class="meta">初出 <span class="ch">' + chLabel(f.firstAppearanceChapter) + '</span>（第' + f.firstAppearanceChapter + '話）</div>' +
+      '</div><span class="stamp ' + (s.isAwakened ? "done" : "open") + '">' + (s.isAwakened ? "覚醒" : "未覚醒") + '</span></div>' +
+      '<div class="tag-row"><span class="tag gold">' + esc(s.category || "系統不明") + '</span>' +
+      '<span class="tag">能力者：' + esc(fruitUserName(f)) + '</span></div>' +
+      (s.description ? '<p class="desc">' + esc(s.description) + '</p>' : '') +
+      (hint ? '<span class="lock-badge">🔒 第' + hint + '話で進展あり</span>' : '') +
+    '</button>';
+  }).join("") + '</div>';
+}
+
+/* ---------- ③ 伏線・考察タブ ---------- */
+function foreshadowingsHTML(){
+  var visible = visibleForeshadowings();
+  var themes = [];
+  visible.forEach(function(f){
+    f.theme.forEach(function(t){ if(themes.indexOf(t) === -1) themes.push(t); });
+  });
+  var segs = [{v:"all",l:"すべて"},{v:"open",l:"未回収"},{v:"done",l:"回収済み"}];
+  var html = '<div class="view-head"><h1>伏線・考察</h1><span class="en">Foreshadowing</span>' +
+    '<span class="count">' + visible.length + '件</span></div>' +
+    '<p class="view-sub">回収の判定は第' + currentChapter() + '話時点の情報で動的に変わります。</p><hr class="rule">' +
+    '<div class="list-tools"><div class="segmented" role="group" aria-label="回収ステータス">' +
+    segs.map(function(seg){
+      return '<button type="button" data-action="fore-segment" data-value="' + seg.v +
+        '" aria-pressed="' + (state.foreSegment === seg.v) + '">' + seg.l + '</button>';
+    }).join("") + '</div>' +
+    '<button type="button" class="btn-new" data-action="new-item" data-type="foreshadowing">＋ 新規登録</button></div>' +
+    '<div class="chip-row" role="group" aria-label="テーマフィルター">' +
+    '<button type="button" class="chip" data-action="fore-theme" data-value="all" aria-pressed="' + (state.foreTheme === "all") + '">すべてのテーマ</button>' +
+    themes.map(function(t){
+      return '<button type="button" class="chip" data-action="fore-theme" data-value="' + esc(t) +
+        '" aria-pressed="' + (state.foreTheme === t) + '">' + esc(t) + '</button>';
+    }).join("") + '</div>' +
+    '<div id="foreList">' + foreshadowingListHTML() + '</div>';
+  return html;
+}
+function foreshadowingListHTML(){
+  var list = visibleForeshadowings().filter(function(f){
+    if(state.foreSegment === "open" && foreshadowingResolved(f)) return false;
+    if(state.foreSegment === "done" && !foreshadowingResolved(f)) return false;
+    if(state.foreTheme !== "all" && f.theme.indexOf(state.foreTheme) === -1) return false;
+    return true;
+  });
+  if(!list.length){
+    return emptyHTML(state.foreSegment === "done"
+      ? "第" + currentChapter() + "話時点で回収済みの伏線はまだありません。"
+      : "条件に合う伏線はありません。");
+  }
+  return '<div class="card-list">' + list.map(function(f){
+    var resolved = foreshadowingResolved(f);
+    var latest = latestUpdate(f);
+    var hint = nextHintChapter(f.updates, "chapter");
+    return '<button type="button" class="card" data-action="open-detail" data-type="foreshadowing" data-id="' + esc(f.id) + '">' +
+      '<div class="card-top"><div class="grow">' +
+        '<p class="name">' + esc(f.title) + '</p>' +
+        '<div class="meta">初出 <span class="ch">' + chLabel(f.firstMentionChapter) + '</span>（第' + f.firstMentionChapter + '話）</div>' +
+      '</div><span class="stamp ' + (resolved ? "done" : "open") + '">' + (resolved ? "回収済み" : "未回収") + '</span></div>' +
+      '<div class="tag-row">' + f.theme.map(function(t){ return '<span class="tag">' + esc(t) + '</span>'; }).join("") + '</div>' +
+      (latest ? '<p class="desc"><span class="k" style="font-size:10.5px;letter-spacing:.16em;color:var(--gold);font-weight:700">最新の判明事項　</span>' + esc(latest.summary) + '</p>' : '') +
+      (hint ? '<span class="lock-badge">🔒 第' + hint + '話で進展あり</span>' : '') +
+    '</button>';
+  }).join("") + '</div>';
+}
+
+/* ---------- ④ 詳細画面（共通フォーマット） ---------- */
+function relatedMemosFor(type, id){
+  var key = type === "character" ? "relatedCharacterIds"
+          : type === "fruit" ? "relatedDevilFruitIds" : "relatedForeshadowingIds";
+  return userMemos.filter(function(m){ return (m[key] || []).indexOf(id) !== -1; })
+    .sort(function(a,b){ return b.chapter - a.chapter; });
+}
+function memoRelationChipsHTML(memo){
+  var chips = [];
+  (memo.relatedCharacterIds || []).forEach(function(id){
+    var c = characterById(id);
+    if(c && c.firstAppearanceChapter <= currentChapter()){
+      chips.push('<button type="button" class="chip link" data-action="open-detail" data-type="character" data-id="' + esc(id) + '"><span class="kind">人物</span>' + esc(characterName(c)) + '</button>');
+    }else if(c){
+      chips.push('<span class="chip locked-chip">🔒 未登場の人物</span>');
+    }
+  });
+  (memo.relatedDevilFruitIds || []).forEach(function(id){
+    var f = fruitById(id);
+    if(f && f.firstAppearanceChapter <= currentChapter()){
+      chips.push('<button type="button" class="chip link" data-action="open-detail" data-type="fruit" data-id="' + esc(id) + '"><span class="kind">実</span>' + esc(fruitName(f)) + '</button>');
+    }else if(f){
+      chips.push('<span class="chip locked-chip">🔒 未判明の実</span>');
+    }
+  });
+  (memo.relatedForeshadowingIds || []).forEach(function(id){
+    var f = foreshadowingById(id);
+    if(f && f.firstMentionChapter <= currentChapter()){
+      chips.push('<button type="button" class="chip link" data-action="open-detail" data-type="foreshadowing" data-id="' + esc(id) + '"><span class="kind">伏線</span>' + esc(f.title) + '</button>');
+    }else if(f){
+      chips.push('<span class="chip locked-chip">🔒 未登場の伏線</span>');
+    }
+  });
+  return chips.length ? '<div class="memo-rel">' + chips.join("") + '</div>' : "";
+}
+function memoCardHTML(memo, withActions){
+  return '<article class="card memo-card">' +
+    '<div class="memo-head"><span class="memo-ch">' + chLabel(memo.chapter) + '</span>' +
+    '<span class="memo-date">第' + memo.chapter + '話時点 ・ ' + esc(formatDate(memo.createdAt)) + '</span>' +
+    (withActions
+      ? '<span class="memo-actions">' +
+        '<button type="button" class="icon-btn" data-action="memo-edit" data-id="' + esc(memo.id) + '" aria-label="メモを編集">' +
+        '<svg viewBox="0 0 24 24"><path d="M4 20h4L19.5 8.5a2.1 2.1 0 0 0-3-3L5 17Z"/><path d="m13.5 6.5 3 3"/></svg></button>' +
+        '<button type="button" class="icon-btn danger" data-action="memo-delete" data-id="' + esc(memo.id) + '" aria-label="メモを削除">' +
+        '<svg viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6.5 7l1 13h9l1-13M10 11v5M14 11v5"/></svg></button></span>'
+      : '') +
+    '</div>' +
+    '<p class="memo-body">' + esc(memo.content) + '</p>' +
+    memoRelationChipsHTML(memo) +
+  '</article>';
+}
+
+function timelineHTML(entries, detail, renderEntry){
+  var past = pastEntries(entries, "chapter");
+  var future = userSettings.showSpoilerHints ? futureEntries(entries, "chapter") : [];
+  var html = '<div class="timeline">';
+  past.forEach(function(e){ html += renderEntry(e, false); });
+  future.forEach(function(e){
+    if(detail.revealed[e.chapter]){
+      html += renderEntry(e, true);
+    }else{
+      /* 未来の本文はDOMにも入れず、ぼかしたダミー行だけを置く */
+      html += '<div class="tl-item locked">' +
+        '<span class="tl-ch">' + chLabel(e.chapter) + '</span>' +
+        '<button type="button" class="locked-entry" data-action="reveal" data-chapter="' + e.chapter + '" ' +
+          'aria-label="第' + e.chapter + '話の新情報を開く（ネタバレ確認あり）" style="margin-top:6px">' +
+          '<span class="blurred" aria-hidden="true">この先の記録は封印されています。読了ラインを進めるか、確認のうえで一時的に開いてください。</span>' +
+          '<span class="lock-line">🔒 第' + e.chapter + '話で新情報あり</span>' +
+        '</button></div>';
+    }
+  });
+  html += '</div>';
+  if(!past.length && !future.length) html = '<p class="no-links">まだ記録はありません。</p>';
+  return html;
+}
+
+function detailHTML(detail){
+  var hero = "", timeline = "", links = [];
+  var type = detail.type, id = detail.id;
+  var back = '<div class="detail-top">' +
+    '<button type="button" class="back-btn" data-action="back">← 一覧へ戻る</button>' +
+    '<button type="button" class="btn-edit" data-action="edit-item" data-type="' + type + '" data-id="' + esc(id) + '">編集</button></div>';
+
+  if(type === "character"){
+    var c = characterById(id); if(!c) return back + emptyHTML("項目が見つかりません。");
+    var s = characterStatus(c);
+    var fruit = c.devilFruitId ? fruitById(c.devilFruitId) : null;
+    var fruitVisible = fruit && fruit.firstAppearanceChapter <= currentChapter();
+    hero = '<div class="detail-hero wanted-hero"><div class="wanted-word" style="font-family:var(--serif);letter-spacing:.55em;text-indent:.55em;text-align:center;font-size:13px;font-weight:700;border-bottom:1px solid var(--line);padding-bottom:7px;margin-bottom:12px">WANTED</div>' +
+      '<h1>' + esc(characterName(c)) + '</h1>' +
+      '<div class="meta">初登場 <span class="ch">' + chLabel(c.firstAppearanceChapter) + '</span>（第' + c.firstAppearanceChapter + '話・' + esc(arcNameFor(c.firstAppearanceChapter)) + '）</div>' +
+      '<div class="status-box">' +
+        '<div class="kv"><span class="k">現在地時点の所属</span><span class="v">' + esc(s.affiliation || "不明") + '</span></div>' +
+        '<div class="kv"><span class="k">懸賞金</span>' + (formatBounty(s.bounty) && s.bounty > 0
+            ? '<span class="v mono">' + esc(formatBounty(s.bounty)) + 'ベリー</span>'
+            : '<span class="v">' + esc(formatBounty(s.bounty) || "不明") + '</span>') + '</div>' +
+        (fruitVisible ? '<div class="kv"><span class="k">悪魔の実</span><span class="v">' + esc(fruitName(fruit)) + '</span></div>' : '') +
+        (s.summary ? '<p class="status-summary">' + esc(s.summary) + '</p>' : '') +
+      '</div></div>';
+    timeline = timelineHTML(c.history, detail, function(e, revealed){
+      return '<div class="tl-item' + (revealed ? " revealed" : "") + '">' +
+        '<span class="tl-ch">' + chLabel(e.chapter) + '</span>' +
+        '<span class="tl-type">' + esc(e.type || "記録") + '</span>' +
+        (revealed ? '<span class="revealed-note">一時表示中</span>' : '') +
+        '<div class="tl-body">' + esc(e.summary || "") + '</div>' +
+        '<div class="tl-sub">' +
+          (e.name ? '名称：' + esc(e.name) + '　' : '') +
+          (e.affiliation ? '所属：' + esc(e.affiliation) + '　' : '') +
+          (e.bounty !== undefined && e.bounty !== null && e.bounty > 0 ? '懸賞金：<span class="mono">' + esc(formatBounty(e.bounty)) + 'ベリー</span>' : '') +
+        '</div></div>';
+    });
+    if(fruitVisible) links.push({ type:"fruit", id:fruit.id, kind:"悪魔の実", label:fruitName(fruit) });
+    visibleForeshadowings().forEach(function(f){
+      if(f.relatedCharacterIds.indexOf(c.id) !== -1) links.push({ type:"foreshadowing", id:f.id, kind:"伏線", label:f.title });
+    });
+  }
+
+  if(type === "fruit"){
+    var f2 = fruitById(id); if(!f2) return back + emptyHTML("項目が見つかりません。");
+    var fs = fruitStatus(f2);
+    hero = '<div class="detail-hero">' +
+      '<h1>' + esc(fruitName(f2)) + '</h1>' +
+      '<div class="meta">初出 <span class="ch">' + chLabel(f2.firstAppearanceChapter) + '</span>（第' + f2.firstAppearanceChapter + '話）</div>' +
+      '<div class="tag-row"><span class="tag gold">' + esc(fs.category || "系統不明") + '</span>' +
+      '<span class="tag ' + (fs.isAwakened ? "crimson" : "") + '">' + (fs.isAwakened ? "覚醒" : "未覚醒") + '</span></div>' +
+      '<div class="status-box">' +
+        '<div class="kv"><span class="k">能力者</span><span class="v">' + esc(fruitUserName(f2)) + '</span></div>' +
+        (fs.description ? '<p class="status-summary">' + esc(fs.description) + '</p>' : '') +
+      '</div></div>';
+    timeline = timelineHTML(f2.history, detail, function(e, revealed){
+      return '<div class="tl-item' + (revealed ? " revealed" : "") + '">' +
+        '<span class="tl-ch">' + chLabel(e.chapter) + '</span>' +
+        '<span class="tl-type">' + esc(e.category || "") + (e.isAwakened ? "・覚醒" : "") + '</span>' +
+        (revealed ? '<span class="revealed-note">一時表示中</span>' : '') +
+        '<div class="tl-body"><strong style="font-family:var(--serif)">' + esc(e.name || "") + '</strong></div>' +
+        '<div class="tl-sub">' + esc(e.description || "") + '</div></div>';
+    });
+    var user = f2.currentUserId ? characterById(f2.currentUserId) : null;
+    if(user && user.firstAppearanceChapter <= currentChapter()){
+      links.push({ type:"character", id:user.id, kind:"能力者", label:characterName(user) });
+      visibleForeshadowings().forEach(function(fo){
+        if(fo.relatedCharacterIds.indexOf(user.id) !== -1) links.push({ type:"foreshadowing", id:fo.id, kind:"伏線", label:fo.title });
+      });
+    }
+  }
+
+  if(type === "foreshadowing"){
+    var fo2 = foreshadowingById(id); if(!fo2) return back + emptyHTML("項目が見つかりません。");
+    var resolved = foreshadowingResolved(fo2);
+    var latest = latestUpdate(fo2);
+    hero = '<div class="detail-hero">' +
+      '<div class="card-top"><div class="grow"><h1>' + esc(fo2.title) + '</h1>' +
+      '<div class="meta">初出 <span class="ch">' + chLabel(fo2.firstMentionChapter) + '</span>（第' + fo2.firstMentionChapter + '話）</div></div>' +
+      '<span class="stamp ' + (resolved ? "done" : "open") + '">' + (resolved ? "回収済み" : "未回収") + '</span></div>' +
+      '<div class="tag-row">' + fo2.theme.map(function(t){ return '<span class="tag">' + esc(t) + '</span>'; }).join("") + '</div>' +
+      '<div class="status-box">' +
+        '<div class="kv"><span class="k">現在地時点の状態</span><span class="v">' + (resolved ? "回収済み" : "未回収") + '</span></div>' +
+        (latest ? '<p class="status-summary"><span class="k" style="font-size:10.5px;letter-spacing:.16em;color:var(--gold);font-weight:700">最新の判明事項　</span>' + esc(latest.summary) + '</p>' : '') +
+      '</div></div>';
+    timeline = timelineHTML(fo2.updates, detail, function(e, revealed){
+      return '<div class="tl-item' + (revealed ? " revealed" : "") + '">' +
+        '<span class="tl-ch">' + chLabel(e.chapter) + '</span>' +
+        '<span class="tl-type">' + (e.isResolved ? "回収" : "進展") + '</span>' +
+        (revealed ? '<span class="revealed-note">一時表示中</span>' : '') +
+        '<div class="tl-body">' + esc(e.summary || "") + '</div></div>';
+    });
+    fo2.relatedCharacterIds.forEach(function(cid){
+      var ch = characterById(cid);
+      if(ch && ch.firstAppearanceChapter <= currentChapter()){
+        links.push({ type:"character", id:ch.id, kind:"人物", label:characterName(ch) });
+        var fr = ch.devilFruitId ? fruitById(ch.devilFruitId) : null;
+        if(fr && fr.firstAppearanceChapter <= currentChapter() &&
+           !links.some(function(l){ return l.type === "fruit" && l.id === fr.id; })){
+          links.push({ type:"fruit", id:fr.id, kind:"悪魔の実", label:fruitName(fr) });
+        }
+      }
+    });
+  }
+
+  var memos = relatedMemosFor(type, id);
+  return back + hero +
+    '<section class="section"><h2>時系列の記録<span class="en">Timeline</span></h2>' + timeline +
+      '<button type="button" class="btn-add-history" data-action="add-history" data-type="' + type + '" data-id="' + esc(id) + '">＋ 話数履歴を追加</button></section>' +
+    '<section class="section"><h2>関連リンク<span class="en">Cross Links</span></h2>' +
+      (links.length
+        ? '<div class="link-chips">' + links.map(function(l){
+            return '<button type="button" class="chip link" data-action="open-detail" data-type="' + l.type + '" data-id="' + esc(l.id) +
+              '"><span class="kind">' + esc(l.kind) + '</span>' + esc(l.label) + '</button>';
+          }).join("") + '</div>'
+        : '<p class="no-links">現在地時点で判明している関連項目はありません。</p>') +
+    '</section>' +
+    '<section class="section"><h2>関連するマイメモ<span class="en">My Memos</span></h2>' +
+      (memos.length
+        ? '<div class="card-list">' + memos.map(function(m){ return memoCardHTML(m, false); }).join("") + '</div>'
+        : '<p class="no-links">この項目に紐づけたメモはまだありません。右下の＋から書けます。</p>') +
+    '</section>';
+}
+
+/* ---------- ⑤ マイメモタブ ---------- */
+function memoFilterOptions(){
+  var opts = [{ value:"all", label:"すべてのタグ" }];
+  var seen = {};
+  userMemos.forEach(function(m){
+    (m.relatedCharacterIds || []).forEach(function(id){
+      var c = characterById(id);
+      if(c && c.firstAppearanceChapter <= currentChapter() && !seen["character:" + id]){
+        seen["character:" + id] = true;
+        opts.push({ value:"character:" + id, label:characterName(c) });
+      }
+    });
+    (m.relatedDevilFruitIds || []).forEach(function(id){
+      var f = fruitById(id);
+      if(f && f.firstAppearanceChapter <= currentChapter() && !seen["fruit:" + id]){
+        seen["fruit:" + id] = true;
+        opts.push({ value:"fruit:" + id, label:fruitName(f) });
+      }
+    });
+    (m.relatedForeshadowingIds || []).forEach(function(id){
+      var f = foreshadowingById(id);
+      if(f && f.firstMentionChapter <= currentChapter() && !seen["foreshadowing:" + id]){
+        seen["foreshadowing:" + id] = true;
+        opts.push({ value:"foreshadowing:" + id, label:f.title });
+      }
+    });
+  });
+  if(userMemos.some(function(m){
+    return !(m.relatedCharacterIds || []).length && !(m.relatedDevilFruitIds || []).length && !(m.relatedForeshadowingIds || []).length;
+  })) opts.push({ value:"none", label:"タグなし" });
+  return opts;
+}
+function memosHTML(){
+  var opts = memoFilterOptions();
+  if(!opts.some(function(o){ return o.value === state.memoFilter; })) state.memoFilter = "all";
+  var html = '<div class="view-head"><h1>マイメモ</h1><span class="en">Captain\'s Log</span>' +
+    '<span class="count">' + userMemos.length + '件</span></div>' +
+    '<p class="view-sub">人物・悪魔の実・伏線・マイメモはこの端末に保存されます。JSON書き出しで全データを一括バックアップできます。</p><hr class="rule">' +
+    '<div class="backup-row">' +
+      '<button type="button" class="small-btn" data-action="export">⬇ JSON書き出し</button>' +
+      '<button type="button" class="small-btn" data-action="import">⬆ JSON読み込み</button>' +
+    '</div>' +
+    searchBoxHTML("memoSearch", state.memoQuery, "メモ本文を検索") +
+    '<div class="memo-tools"><div class="segmented" role="group" aria-label="並び順">' +
+      '<button type="button" data-action="memo-sort" data-value="new" aria-pressed="' + (state.memoSort === "new") + '">新しい話数順</button>' +
+      '<button type="button" data-action="memo-sort" data-value="old" aria-pressed="' + (state.memoSort === "old") + '">古い話数順</button>' +
+    '</div></div>' +
+    '<div class="chip-row" role="group" aria-label="タグで絞り込み">' +
+    opts.map(function(o){
+      return '<button type="button" class="chip" data-action="memo-filter" data-value="' + esc(o.value) +
+        '" aria-pressed="' + (state.memoFilter === o.value) + '">' + esc(o.label) + '</button>';
+    }).join("") + '</div>' +
+    '<div id="memoList">' + memoListHTML() + '</div>' +
+    '<div class="reset-row"><button type="button" class="reset-btn" data-action="reset-data">初期サンプルデータに戻す</button></div>';
+  return html;
+}
+function memoListHTML(){
+  var q = state.memoQuery.trim();
+  var list = userMemos.filter(function(m){
+    if(q && m.content.indexOf(q) === -1) return false;
+    if(state.memoFilter === "none"){
+      return !(m.relatedCharacterIds || []).length && !(m.relatedDevilFruitIds || []).length && !(m.relatedForeshadowingIds || []).length;
+    }
+    if(state.memoFilter !== "all"){
+      var parts = state.memoFilter.split(":");
+      var key = parts[0] === "character" ? "relatedCharacterIds"
+              : parts[0] === "fruit" ? "relatedDevilFruitIds" : "relatedForeshadowingIds";
+      return (m[key] || []).indexOf(parts[1]) !== -1;
+    }
+    return true;
+  }).sort(function(a,b){
+    var diff = state.memoSort === "new" ? b.chapter - a.chapter : a.chapter - b.chapter;
+    if(diff !== 0) return diff;
+    return state.memoSort === "new"
+      ? String(b.createdAt).localeCompare(String(a.createdAt))
+      : String(a.createdAt).localeCompare(String(b.createdAt));
+  });
+  if(!list.length) return emptyHTML(userMemos.length ? "条件に合うメモはありません。" : "まだメモがありません。右下の＋から最初の考察を書きましょう。");
+  return '<div class="card-list">' + list.map(function(m){ return memoCardHTML(m, true); }).join("") + '</div>';
+}
+
+/* ---------- モーダル共通 ---------- */
+function openBackdrop(id){ document.getElementById(id).classList.add("open"); }
+function closeBackdrop(id){ document.getElementById(id).classList.remove("open"); }
+document.querySelectorAll(".backdrop").forEach(function(bd){
+  bd.addEventListener("click", function(e){ if(e.target === bd) bd.classList.remove("open"); });
+});
+document.addEventListener("keydown", function(e){
+  if(e.key === "Escape") document.querySelectorAll(".backdrop.open").forEach(function(bd){ bd.classList.remove("open"); });
+});
+
+/* 確認ダイアログ（ネタバレ開封・削除・読み込みで共用） */
+var confirmCallback = null;
+function askConfirm(html, okLabel, icon, onOk){
+  document.getElementById("confirmText").innerHTML = html;
+  document.getElementById("confirmOk").textContent = okLabel;
+  document.getElementById("confirmIcon").textContent = icon || "🔒";
+  confirmCallback = onOk;
+  openBackdrop("confirmBackdrop");
+}
+document.getElementById("confirmCancel").addEventListener("click", function(){
+  confirmCallback = null;
+  closeBackdrop("confirmBackdrop");
+});
+document.getElementById("confirmOk").addEventListener("click", function(){
+  closeBackdrop("confirmBackdrop");
+  var cb = confirmCallback;
+  confirmCallback = null;
+  if(cb) cb();
+});
+
+/* ---------- 読了ライン設定モーダル ---------- */
+var draftChapter = currentChapter();
+function clampChapter(n){
+  n = Math.round(Number(n));
+  if(isNaN(n)) return currentChapter();
+  return Math.min(1150, Math.max(1, n));
+}
+function syncChapterModal(){
+  document.getElementById("chapterRange").value = draftChapter;
+  document.getElementById("chapterNumber").value = draftChapter;
+  document.getElementById("draftLine").innerHTML =
+    '第<span class="ch">' + draftChapter + '</span>話（' + esc(arcNameFor(draftChapter)) + '）まで読んだことにする';
+  var warn = "";
+  if(draftChapter > currentChapter()) warn = "⚠ 現在地より先へ進みます。第" + (currentChapter()+1) + "〜" + draftChapter + "話の情報が表示されるようになります。";
+  else if(draftChapter < currentChapter()) warn = "現在地より戻ります。先の情報は再び封印されます。";
+  document.getElementById("draftWarn").textContent = warn;
+  document.querySelectorAll("#presetGrid .preset").forEach(function(btn){
+    btn.setAttribute("aria-pressed", Number(btn.dataset.chapter) === draftChapter ? "true" : "false");
+  });
+}
+function openChapterModal(){
+  draftChapter = currentChapter();
+  /* 章プリセットは arcs 配列から自動生成する（章を追加・変更すればそのまま反映される） */
+  document.getElementById("presetGrid").innerHTML = arcs.map(function(arc){
+    /* endChapter:9999 は連載中の章。選択時は上限話数（最新話扱い）に丸める */
+    var openEnded = arc.endChapter >= 9999;
+    var targetChapter = clampChapter(arc.endChapter);
+    var range = openEnded
+      ? 'CH.' + String(arc.startChapter).padStart(4,"0") + '–（連載中・最新話まで）'
+      : 'CH.' + String(arc.startChapter).padStart(4,"0") + '–' + String(arc.endChapter).padStart(4,"0") +
+        '（〜第' + arc.endChapter + '話）';
+    return '<button type="button" class="preset" data-chapter="' + targetChapter + '" aria-pressed="false">' +
+      '<span class="p-name">' + esc(arc.name) + '</span>' +
+      '<span class="p-range">' + range + '</span></button>';
+  }).join("");
+  document.querySelectorAll("#presetGrid .preset").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      draftChapter = clampChapter(btn.dataset.chapter);
+      syncChapterModal();
+    });
+  });
+  syncChapterModal();
+  openBackdrop("chapterBackdrop");
+}
+document.getElementById("btnChangeChapter").addEventListener("click", openChapterModal);
+document.getElementById("chapterRange").addEventListener("input", function(e){
+  draftChapter = clampChapter(e.target.value);
+  syncChapterModal();
+});
+document.getElementById("chapterNumber").addEventListener("input", function(e){
+  if(e.target.value === "") return;
+  draftChapter = clampChapter(e.target.value);
+  document.getElementById("chapterRange").value = draftChapter;
+  document.getElementById("draftLine").innerHTML =
+    '第<span class="ch">' + draftChapter + '</span>話（' + esc(arcNameFor(draftChapter)) + '）まで読んだことにする';
+  syncChapterModalKeepInput();
+});
+function syncChapterModalKeepInput(){
+  var warn = "";
+  if(draftChapter > currentChapter()) warn = "⚠ 現在地より先へ進みます。第" + (currentChapter()+1) + "〜" + draftChapter + "話の情報が表示されるようになります。";
+  else if(draftChapter < currentChapter()) warn = "現在地より戻ります。先の情報は再び封印されます。";
+  document.getElementById("draftWarn").textContent = warn;
+  document.querySelectorAll("#presetGrid .preset").forEach(function(btn){
+    btn.setAttribute("aria-pressed", Number(btn.dataset.chapter) === draftChapter ? "true" : "false");
+  });
+}
+document.getElementById("chapterNumber").addEventListener("blur", syncChapterModal);
+document.getElementById("chapterCancel").addEventListener("click", function(){ closeBackdrop("chapterBackdrop"); });
+document.getElementById("chapterApply").addEventListener("click", function(){
+  userSettings.currentChapter = draftChapter;
+  persistSettings();
+  closeBackdrop("chapterBackdrop");
+  /* 現在地より先の詳細を開いていたら閉じて再ロックする */
+  state.detailStack = state.detailStack.filter(function(d){
+    if(d.type === "character"){ var c = characterById(d.id); return c && c.firstAppearanceChapter <= currentChapter(); }
+    if(d.type === "fruit"){ var f = fruitById(d.id); return f && f.firstAppearanceChapter <= currentChapter(); }
+    var fo = foreshadowingById(d.id); return fo && fo.firstMentionChapter <= currentChapter();
+  });
+  state.detailStack.forEach(function(d){ d.revealed = {}; });
+  render(false);
+  toast("現在地を第" + currentChapter() + "話（" + arcNameFor(currentChapter()) + "）に設定しました");
+});
+
+/* 匂わせ表示トグル */
+document.getElementById("hintSwitch").addEventListener("click", function(){
+  userSettings.showSpoilerHints = !userSettings.showSpoilerHints;
+  persistSettings();
+  if(!userSettings.showSpoilerHints){
+    state.detailStack.forEach(function(d){ d.revealed = {}; });
+  }
+  render(false);
+  toast(userSettings.showSpoilerHints ? "匂わせ表示をONにしました" : "匂わせ表示をOFFにしました");
+});
+
+/* ---------- クイックメモ／編集モーダル ---------- */
+var memoDraft = null; /* {id|null, relatedCharacterIds:Set相当の配列, ...} */
+function relationGroupHTML(cap, items, selected, group){
+  if(!items.length) return '<div class="rel-group"><div class="rel-cap">' + cap + '</div><span class="rel-none">現在地時点で判明している項目はありません</span></div>';
+  return '<div class="rel-group"><div class="rel-cap">' + cap + '</div><div class="rel-chips">' +
+    items.map(function(item){
+      return '<button type="button" class="chip" data-rel-group="' + group + '" data-rel-id="' + item.id +
+        '" aria-pressed="' + (selected.indexOf(item.id) !== -1) + '">' + esc(item.label) + '</button>';
+    }).join("") + '</div></div>';
+}
+function renderMemoRelations(){
+  var el = document.getElementById("memoRelations");
+  el.innerHTML =
+    relationGroupHTML("関連キャラ",
+      visibleCharacters().map(function(c){ return { id:c.id, label:characterName(c) }; }),
+      memoDraft.relatedCharacterIds, "relatedCharacterIds") +
+    relationGroupHTML("関連する悪魔の実",
+      visibleFruits().map(function(f){ return { id:f.id, label:fruitName(f) }; }),
+      memoDraft.relatedDevilFruitIds, "relatedDevilFruitIds") +
+    relationGroupHTML("関連する伏線",
+      visibleForeshadowings().map(function(f){ return { id:f.id, label:f.title }; }),
+      memoDraft.relatedForeshadowingIds, "relatedForeshadowingIds");
+  el.querySelectorAll("[data-rel-group]").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      var arr = memoDraft[btn.dataset.relGroup];
+      var idx = arr.indexOf(btn.dataset.relId);
+      if(idx === -1) arr.push(btn.dataset.relId); else arr.splice(idx, 1);
+      btn.setAttribute("aria-pressed", idx === -1 ? "true" : "false");
+    });
+  });
+}
+function openMemoModal(editingMemo){
+  if(editingMemo){
+    memoDraft = {
+      id: editingMemo.id,
+      relatedCharacterIds: (editingMemo.relatedCharacterIds || []).slice(),
+      relatedDevilFruitIds: (editingMemo.relatedDevilFruitIds || []).slice(),
+      relatedForeshadowingIds: (editingMemo.relatedForeshadowingIds || []).slice()
+    };
+    document.getElementById("memoModalTitle").textContent = "メモを編集";
+    document.getElementById("memoChapter").value = editingMemo.chapter;
+    document.getElementById("memoContent").value = editingMemo.content;
+  }else{
+    memoDraft = { id:null, relatedCharacterIds:[], relatedDevilFruitIds:[], relatedForeshadowingIds:[] };
+    /* 詳細画面から開いたら、その項目を自動で紐づける */
+    var top = state.detailStack[state.detailStack.length - 1];
+    if(top){
+      if(top.type === "character") memoDraft.relatedCharacterIds.push(top.id);
+      if(top.type === "fruit") memoDraft.relatedDevilFruitIds.push(top.id);
+      if(top.type === "foreshadowing") memoDraft.relatedForeshadowingIds.push(top.id);
+    }
+    document.getElementById("memoModalTitle").textContent = "クイックメモ";
+    document.getElementById("memoChapter").value = currentChapter();
+    document.getElementById("memoContent").value = "";
+  }
+  document.getElementById("memoError").style.display = "none";
+  renderMemoRelations();
+  openBackdrop("memoBackdrop");
+  setTimeout(function(){ document.getElementById("memoContent").focus(); }, 250);
+}
+document.getElementById("fabMemo").addEventListener("click", function(){ openMemoModal(null); });
+document.getElementById("memoCancel").addEventListener("click", function(){ closeBackdrop("memoBackdrop"); });
+document.getElementById("memoSave").addEventListener("click", function(){
+  var content = document.getElementById("memoContent").value.trim();
+  if(!content){
+    document.getElementById("memoError").style.display = "block";
+    document.getElementById("memoContent").focus();
+    return;
+  }
+  var chapter = clampChapter(document.getElementById("memoChapter").value || currentChapter());
+  if(memoDraft.id){
+    var target = userMemos.filter(function(m){ return m.id === memoDraft.id; })[0];
+    if(target){
+      target.chapter = chapter;
+      target.content = content;
+      target.relatedCharacterIds = memoDraft.relatedCharacterIds;
+      target.relatedDevilFruitIds = memoDraft.relatedDevilFruitIds;
+      target.relatedForeshadowingIds = memoDraft.relatedForeshadowingIds;
+    }
+    toast("メモを更新しました");
+  }else{
+    userMemos.push({
+      id: "memo-" + Date.now().toString(36) + "-" + Math.random().toString(36).slice(2,7),
+      chapter: chapter,
+      createdAt: new Date().toISOString(),
+      content: content,
+      relatedCharacterIds: memoDraft.relatedCharacterIds,
+      relatedDevilFruitIds: memoDraft.relatedDevilFruitIds,
+      relatedForeshadowingIds: memoDraft.relatedForeshadowingIds
+    });
+    toast("第" + chapter + "話のメモを保存しました");
+  }
+  persistMemos();
+  closeBackdrop("memoBackdrop");
+  render(false);
+});
+
+/* ---------- JSON書き出し／読み込み ---------- */
+function exportJSON(){
+  var payload = {
+    app: "GRAND LINE LOG",
+    version: 2,
+    exportedAt: new Date().toISOString(),
+    userSettings: userSettings,
+    arcs: arcs,
+    characters: characters,
+    devilFruits: devilFruits,
+    foreshadowings: foreshadowings,
+    userMemos: userMemos
+  };
+  var blob = new Blob([JSON.stringify(payload, null, 2)], { type:"application/json" });
+  var url = URL.createObjectURL(blob);
+  var a = document.createElement("a");
+  a.href = url;
+  a.download = "grand-line-log-backup.json";
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(function(){ URL.revokeObjectURL(url); }, 2000);
+  toast("全データのバックアップJSONを書き出しました");
+}
+
+/* 読み込み・保存済みデータの検証（壊れた項目は落として安全に取り込む） */
+function sanitizeChapterValue(value){
+  var n = Math.round(Number(value));
+  if(isNaN(n) || n < 1) return null;
+  return Math.min(9999, n);
+}
+function isSafeId(value){
+  return typeof value === "string" && value.length <= 80 &&
+    /^[A-Za-z0-9][A-Za-z0-9_-]*$/.test(value);
+}
+function sanitizeId(value, prefix, seen){
+  var id = isSafeId(value) ? value
+    : prefix + Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+  while(seen[id]) id = id + "-" + Math.random().toString(36).slice(2, 6);
+  seen[id] = true;
+  return id;
+}
+function sanitizeStringList(raw){
+  /* ID参照リスト用：安全な文字種のIDだけを通す */
+  return Array.isArray(raw) ? raw.filter(function(x){ return isSafeId(x); }) : [];
+}
+function sanitizeThemeList(raw){
+  /* テーマタグ用：日本語を含む文字列をそのまま保持し、空文字と重複だけ落とす */
+  if(!Array.isArray(raw)) return [];
+  var seen = {}, clean = [];
+  raw.forEach(function(t){
+    if(typeof t !== "string") return;
+    var tag = t.trim();
+    if(tag && !seen[tag]){ seen[tag] = true; clean.push(tag); }
+  });
+  return clean;
+}
+function sanitizeArcs(raw){
+  if(!Array.isArray(raw) || !raw.length) return null;
+  var seen = {}, clean = [];
+  raw.forEach(function(arc){
+    if(!arc || typeof arc.name !== "string" || !arc.name) return;
+    var start = sanitizeChapterValue(arc.startChapter);
+    var end = sanitizeChapterValue(arc.endChapter);
+    if(start === null || end === null) return;
+    clean.push({
+      id: sanitizeId(arc.id, "arc_", seen), name: arc.name,
+      startChapter: start, endChapter: Math.max(start, end)
+    });
+  });
+  return clean.length ? clean : null;
+}
+function sanitizeCharacters(raw){
+  if(!Array.isArray(raw)) return null;
+  var seen = {}, clean = [];
+  raw.forEach(function(c){
+    if(!c || typeof c !== "object") return;
+    var history = [];
+    (Array.isArray(c.history) ? c.history : []).forEach(function(e){
+      if(!e || typeof e !== "object") return;
+      var chapter = sanitizeChapterValue(e.chapter);
+      if(chapter === null) return;
+      var entry = { chapter: chapter };
+      if(typeof e.type === "string" && e.type) entry.type = e.type;
+      if(typeof e.name === "string" && e.name) entry.name = e.name;
+      if(typeof e.affiliation === "string" && e.affiliation) entry.affiliation = e.affiliation;
+      if(e.bounty === null) entry.bounty = null;
+      else if(typeof e.bounty === "number" && e.bounty >= 0) entry.bounty = Math.round(e.bounty);
+      if(typeof e.summary === "string" && e.summary) entry.summary = e.summary;
+      history.push(entry);
+    });
+    history.sort(function(a, b){ return a.chapter - b.chapter; });
+    clean.push({
+      id: sanitizeId(c.id, "char_", seen),
+      firstAppearanceChapter: sanitizeChapterValue(c.firstAppearanceChapter) || 1,
+      firstAppearanceArcId: isSafeId(c.firstAppearanceArcId) ? c.firstAppearanceArcId : null,
+      defaultName: (typeof c.defaultName === "string" && c.defaultName) ? c.defaultName : "名称未設定",
+      devilFruitId: isSafeId(c.devilFruitId) ? c.devilFruitId : null,
+      history: history
+    });
+  });
+  return clean;
+}
+function sanitizeDevilFruits(raw){
+  if(!Array.isArray(raw)) return null;
+  var seen = {}, clean = [];
+  raw.forEach(function(f){
+    if(!f || typeof f !== "object") return;
+    var history = [];
+    (Array.isArray(f.history) ? f.history : []).forEach(function(e){
+      if(!e || typeof e !== "object") return;
+      var chapter = sanitizeChapterValue(e.chapter);
+      if(chapter === null) return;
+      var entry = { chapter: chapter };
+      if(typeof e.name === "string" && e.name) entry.name = e.name;
+      if(typeof e.category === "string" && e.category) entry.category = e.category;
+      if(typeof e.isAwakened === "boolean") entry.isAwakened = e.isAwakened;
+      if(typeof e.description === "string" && e.description) entry.description = e.description;
+      history.push(entry);
+    });
+    history.sort(function(a, b){ return a.chapter - b.chapter; });
+    clean.push({
+      id: sanitizeId(f.id, "fruit_", seen),
+      firstAppearanceChapter: sanitizeChapterValue(f.firstAppearanceChapter) || 1,
+      currentUserId: isSafeId(f.currentUserId) ? f.currentUserId : null,
+      history: history
+    });
+  });
+  return clean;
+}
+function sanitizeForeshadowings(raw){
+  if(!Array.isArray(raw)) return null;
+  var seen = {}, clean = [];
+  raw.forEach(function(f){
+    if(!f || typeof f !== "object") return;
+    var updates = [];
+    (Array.isArray(f.updates) ? f.updates : []).forEach(function(e){
+      if(!e || typeof e !== "object") return;
+      var chapter = sanitizeChapterValue(e.chapter);
+      if(chapter === null) return;
+      updates.push({
+        chapter: chapter,
+        isResolved: e.isResolved === true,
+        summary: typeof e.summary === "string" ? e.summary : ""
+      });
+    });
+    updates.sort(function(a, b){ return a.chapter - b.chapter; });
+    clean.push({
+      id: sanitizeId(f.id, "fore_", seen),
+      title: (typeof f.title === "string" && f.title) ? f.title : "無題の伏線",
+      theme: sanitizeThemeList(f.theme),
+      firstMentionChapter: sanitizeChapterValue(f.firstMentionChapter) || 1,
+      relatedCharacterIds: sanitizeStringList(f.relatedCharacterIds),
+      updates: updates
+    });
+  });
+  return clean;
+}
+function sanitizeMemos(raw){
+  if(!Array.isArray(raw)) return null;
+  var clean = [];
+  raw.forEach(function(m){
+    if(!m || typeof m.content !== "string") return;
+    clean.push({
+      id: isSafeId(m.id) ? m.id : "memo-" + Math.random().toString(36).slice(2,9),
+      chapter: clampChapter(m.chapter || 1),
+      createdAt: typeof m.createdAt === "string" ? m.createdAt : new Date().toISOString(),
+      content: m.content,
+      relatedCharacterIds: sanitizeStringList(m.relatedCharacterIds),
+      relatedDevilFruitIds: sanitizeStringList(m.relatedDevilFruitIds),
+      relatedForeshadowingIds: sanitizeStringList(m.relatedForeshadowingIds)
+    });
+  });
+  return clean;
+}
+document.getElementById("importFile").addEventListener("change", function(e){
+  var file = e.target.files && e.target.files[0];
+  e.target.value = "";
+  if(!file) return;
+  var reader = new FileReader();
+  reader.onload = function(){
+    var data;
+    try{ data = JSON.parse(String(reader.result)); }
+    catch(err){ toast("読み込めませんでした。JSONファイルを確認してください"); return; }
+    if(!data || typeof data !== "object"){ toast("読み込めませんでした。JSONファイルを確認してください"); return; }
+
+    /* 旧形式（マイメモ＋設定のみ）も読み込めるよう、含まれる項目だけを上書きする */
+    var incoming = {};
+    var parts = [];
+    if("userMemos" in data || "memos" in data){
+      incoming.userMemos = sanitizeMemos(data.userMemos || data.memos);
+      if(!incoming.userMemos){ toast("メモデータが読み取れませんでした"); return; }
+      parts.push("マイメモ" + incoming.userMemos.length + "件");
+    }
+    if("characters" in data){
+      incoming.characters = sanitizeCharacters(data.characters);
+      if(!incoming.characters){ toast("人物データが読み取れませんでした"); return; }
+      parts.push("人物" + incoming.characters.length + "名");
+    }
+    if("devilFruits" in data){
+      incoming.devilFruits = sanitizeDevilFruits(data.devilFruits);
+      if(!incoming.devilFruits){ toast("悪魔の実データが読み取れませんでした"); return; }
+      parts.push("悪魔の実" + incoming.devilFruits.length + "個");
+    }
+    if("foreshadowings" in data){
+      incoming.foreshadowings = sanitizeForeshadowings(data.foreshadowings);
+      if(!incoming.foreshadowings){ toast("伏線データが読み取れませんでした"); return; }
+      parts.push("伏線" + incoming.foreshadowings.length + "件");
+    }
+    if("arcs" in data){
+      incoming.arcs = sanitizeArcs(data.arcs);
+      if(!incoming.arcs){ toast("章データが読み取れませんでした"); return; }
+      parts.push("章" + incoming.arcs.length + "章");
+    }
+    var settings = data.userSettings || data.settings || null;
+    if(settings && typeof settings.currentChapter === "number") parts.push("読了ライン設定");
+    if(!parts.length){ toast("読み込めるデータが見つかりませんでした"); return; }
+
+    askConfirm(
+      "バックアップ（" + parts.join("・") + "）を読み込むと、現在の同じ項目が上書きされます。よろしいですか？",
+      "読み込む", "⬆",
+      function(){
+        if(incoming.userMemos){ userMemos = incoming.userMemos; persistMemos(); }
+        if(incoming.characters){ characters = incoming.characters; persistCharacters(); }
+        if(incoming.devilFruits){ devilFruits = incoming.devilFruits; persistFruits(); }
+        if(incoming.foreshadowings){ foreshadowings = incoming.foreshadowings; persistForeshadowings(); }
+        if(incoming.arcs){ arcs = incoming.arcs; persistArcs(); }
+        if(settings && typeof settings.currentChapter === "number"){
+          userSettings.currentChapter = clampChapter(settings.currentChapter);
+          if(typeof settings.showSpoilerHints === "boolean") userSettings.showSpoilerHints = settings.showSpoilerHints;
+          persistSettings();
+        }
+        state.detailStack = [];
+        render(false);
+        toast("バックアップを読み込みました（" + parts.join("・") + "）");
+      }
+    );
+  };
+  reader.readAsText(file);
+});
+
+/* ---------- 登録・編集（人物・悪魔の実・伏線） ---------- */
+var CHARACTER_TYPES = ["初登場", "プロフィール", "懸賞金", "所属変更", "進展", "その他"];
+var FRUIT_CATEGORIES = ["超人系", "動物系", "動物系 幻獣種", "動物系 古代種", "自然系", "不明"];
+
+function typeLabel(type){
+  return type === "character" ? "登場人物" : type === "fruit" ? "悪魔の実" : "伏線・考察";
+}
+function itemByType(type, id){
+  return type === "character" ? characterById(id)
+       : type === "fruit" ? fruitById(id) : foreshadowingById(id);
+}
+function itemDisplayName(type, item){
+  if(!item) return "";
+  return type === "character" ? characterName(item)
+       : type === "fruit" ? fruitName(item) : item.title;
+}
+function genId(prefix){
+  var id;
+  do{
+    id = prefix + Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+  }while(characterById(id) || fruitById(id) || foreshadowingById(id));
+  return id;
+}
+function normalizeCategory(category){
+  return String(category || "不明")
+    .replace("（幻獣種）", " 幻獣種")
+    .replace("（古代種）", " 古代種");
+}
+function optionsHTML(values, current){
+  var list = values.slice();
+  if(current && list.indexOf(current) === -1) list.push(current);
+  return list.map(function(v){
+    return '<option value="' + esc(v) + '"' + (v === current ? " selected" : "") + '>' + esc(v) + '</option>';
+  }).join("");
+}
+function parseChapterInput(value){
+  if(value === "" || value === null || value === undefined) return null;
+  return sanitizeChapterValue(value);
+}
+function pruneDetailStack(){
+  state.detailStack = state.detailStack.filter(function(d){
+    var item = itemByType(d.type, d.id);
+    if(!item) return false;
+    var first = d.type === "foreshadowing" ? item.firstMentionChapter : item.firstAppearanceChapter;
+    return first <= currentChapter();
+  });
+}
+
+/* 編集中の下書き。未来の履歴（chapter > currentChapter）は
+   「🔒 未来の履歴を表示」を押すまで描画しない。 */
+var editorDraft = null;
+
+function defaultRow(type){
+  if(type === "character"){
+    return { chapter: currentChapter(), type: "プロフィール", name: "", affiliation: "", bounty: "", summary: "" };
+  }
+  if(type === "fruit"){
+    var last = null;
+    if(editorDraft && editorDraft.rows.length){
+      last = editorDraft.rows.slice().sort(function(a, b){
+        return (Number(a.chapter) || 0) - (Number(b.chapter) || 0);
+      })[editorDraft.rows.length - 1];
+    }
+    return {
+      chapter: currentChapter(),
+      name: last ? (last.name || "") : "",
+      category: last ? normalizeCategory(last.category) : "超人系",
+      isAwakened: last ? !!last.isAwakened : false,
+      description: ""
+    };
+  }
+  return { chapter: currentChapter(), isResolved: false, summary: "" };
+}
+
+function openEditor(type, id){
+  var item = id ? itemByType(type, id) : null;
+  if(id && !item){ toast("項目が見つかりませんでした"); return; }
+  var basic = {
+    name: "", title: "", themes: "",
+    firstChapter: currentChapter(), arcId: "", devilFruitId: "", currentUserId: ""
+  };
+  var rows = [];
+  var relatedCharacterIds = [];
+  if(item && type === "character"){
+    basic.name = item.defaultName || "";
+    basic.firstChapter = item.firstAppearanceChapter;
+    var autoArc = arcFor(item.firstAppearanceChapter);
+    basic.arcId = (item.firstAppearanceArcId && (!autoArc || item.firstAppearanceArcId !== autoArc.id))
+      ? item.firstAppearanceArcId : "";
+    basic.devilFruitId = item.devilFruitId || "";
+    rows = cloneJSON(item.history || []);
+  }else if(item && type === "fruit"){
+    basic.firstChapter = item.firstAppearanceChapter;
+    basic.currentUserId = item.currentUserId || "";
+    rows = cloneJSON(item.history || []).map(function(e){
+      e.category = normalizeCategory(e.category);
+      return e;
+    });
+  }else if(item && type === "foreshadowing"){
+    basic.title = item.title || "";
+    basic.firstChapter = item.firstMentionChapter;
+    basic.themes = (item.theme || []).join(", ");
+    relatedCharacterIds = (item.relatedCharacterIds || []).slice();
+    rows = cloneJSON(item.updates || []);
+  }
+  if(!item) rows = [defaultRow(type)];
+  rows.forEach(function(row){
+    if(row.bounty === null || row.bounty === undefined) row.bounty = "";
+    row._future = Number(row.chapter) > currentChapter();
+  });
+  editorDraft = {
+    type: type, id: id || null, isNew: !item,
+    basic: basic, rows: rows,
+    relatedCharacterIds: relatedCharacterIds, showFuture: false
+  };
+  renderEditor();
+  openBackdrop("editorBackdrop");
+  setTimeout(function(){
+    var first = document.querySelector("#editorSheet input, #editorSheet select, #editorSheet textarea");
+    if(first) first.focus();
+  }, 250);
+}
+
+function editorBasicHTML(){
+  var d = editorDraft, b = d.basic;
+  if(d.type === "character"){
+    var fruitOptions = '<option value="">なし</option>';
+    var currentFruit = b.devilFruitId ? fruitById(b.devilFruitId) : null;
+    if(currentFruit && currentFruit.firstAppearanceChapter > currentChapter()){
+      fruitOptions += '<option value="' + esc(currentFruit.id) + '" selected>🔒 未判明の実（そのまま保持）</option>';
+    }
+    fruitOptions += visibleFruits().map(function(f){
+      return '<option value="' + esc(f.id) + '"' + (f.id === b.devilFruitId ? " selected" : "") + '>' + esc(fruitName(f)) + '</option>';
+    }).join("");
+    var autoArc = arcFor(Number(b.firstChapter) || currentChapter());
+    var arcOptions = '<option value=""' + (b.arcId === "" ? " selected" : "") + ' id="edArcAuto">自動判定（第' +
+      esc(b.firstChapter) + '話 → ' + esc(autoArc ? autoArc.name : "章未登録") + '）</option>' +
+      arcs.map(function(arc){
+        return '<option value="' + esc(arc.id) + '"' + (arc.id === b.arcId ? " selected" : "") + '>' +
+          esc(arc.name) + '（第' + arc.startChapter + '〜' + (arc.endChapter >= 9999 ? "最新" : arc.endChapter) + '話）</option>';
+      }).join("");
+    return '<div class="field"><label for="edName">名前（必須）</label>' +
+        '<input type="text" id="edName" value="' + esc(b.name) + '" placeholder="例：モンキー・D・ルフィ"></div>' +
+      '<div class="form-grid">' +
+        '<div class="field"><label for="edFirstChapter">初登場話数（必須）</label>' +
+        '<input type="number" id="edFirstChapter" min="1" max="9999" inputmode="numeric" value="' + esc(b.firstChapter) + '"></div>' +
+        '<div class="field"><label for="edArc">初登場章</label><select id="edArc">' + arcOptions + '</select></div>' +
+      '</div>' +
+      '<div class="field"><label for="edFruit">紐づく悪魔の実</label><select id="edFruit">' + fruitOptions + '</select></div>';
+  }
+  if(d.type === "fruit"){
+    var userOptions = '<option value="">なし（不明）</option>';
+    var currentUser = b.currentUserId ? characterById(b.currentUserId) : null;
+    if(currentUser && currentUser.firstAppearanceChapter > currentChapter()){
+      userOptions += '<option value="' + esc(currentUser.id) + '" selected>🔒 未登場の人物（そのまま保持）</option>';
+    }
+    userOptions += visibleCharacters().map(function(c){
+      return '<option value="' + esc(c.id) + '"' + (c.id === b.currentUserId ? " selected" : "") + '>' + esc(characterName(c)) + '</option>';
+    }).join("");
+    return '<div class="form-grid">' +
+        '<div class="field"><label for="edFirstChapter">初登場話数（必須）</label>' +
+        '<input type="number" id="edFirstChapter" min="1" max="9999" inputmode="numeric" value="' + esc(b.firstChapter) + '"></div>' +
+        '<div class="field"><label for="edUser">現在の能力者</label><select id="edUser">' + userOptions + '</select></div>' +
+      '</div>' +
+      '<p class="editor-note">実の名称・系統・覚醒は、下の履歴で話数ごとに管理します。</p>';
+  }
+  var visible = visibleCharacters();
+  var hiddenRelated = d.relatedCharacterIds.filter(function(cid){
+    var c = characterById(cid);
+    return c && c.firstAppearanceChapter > currentChapter();
+  }).length;
+  return '<div class="field"><label for="edTitle">タイトル（必須）</label>' +
+      '<input type="text" id="edTitle" value="' + esc(b.title) + '" placeholder="例：「D」の意志とは何か"></div>' +
+    '<div class="form-grid">' +
+      '<div class="field"><label for="edFirstChapter">初出話数（必須）</label>' +
+      '<input type="number" id="edFirstChapter" min="1" max="9999" inputmode="numeric" value="' + esc(b.firstChapter) + '"></div>' +
+      '<div class="field"><label for="edThemes">テーマタグ（カンマ区切り）</label>' +
+      '<input type="text" id="edThemes" value="' + esc(b.themes) + '" placeholder="Dの一族, 空白の100年"></div>' +
+    '</div>' +
+    '<div class="field"><label>関連キャラ（タップで選択）</label>' +
+      (visible.length
+        ? '<div class="rel-chips">' + visible.map(function(c){
+            return '<button type="button" class="chip" data-editor-action="rel-char" data-id="' + esc(c.id) +
+              '" aria-pressed="' + (d.relatedCharacterIds.indexOf(c.id) !== -1) + '">' + esc(characterName(c)) + '</button>';
+          }).join("") + '</div>'
+        : '<span class="rel-none">現在地時点で判明している人物はいません</span>') +
+      (hiddenRelated ? '<p class="editor-note" style="margin:8px 0 0">🔒 読了ラインより先の関連キャラ' + hiddenRelated + '名はそのまま保持されます。</p>' : '') +
+    '</div>';
+}
+
+function editorRowHTML(row, index, displayNo){
+  var d = editorDraft;
+  var head = '<div class="hist-row-head"><span class="no">' +
+      (d.type === "foreshadowing" ? "進展 " : "履歴 ") + displayNo + '</span>' +
+      '<button type="button" class="btn-remove-row" data-editor-action="remove-row" data-index="' + index + '">この行を削除</button></div>';
+  var chapterField = '<div class="field"><label>話数</label>' +
+    '<input type="number" min="1" max="9999" inputmode="numeric" data-row="' + index + '" data-field="chapter" value="' + esc(row.chapter) + '"></div>';
+  if(d.type === "character"){
+    return '<div class="hist-row">' + head +
+      '<div class="form-grid">' + chapterField +
+        '<div class="field"><label>種別</label><select data-row="' + index + '" data-field="type">' +
+        optionsHTML(CHARACTER_TYPES, row.type || "プロフィール") + '</select></div></div>' +
+      '<div class="form-grid">' +
+        '<div class="field"><label>所属</label><input type="text" data-row="' + index + '" data-field="affiliation" value="' + esc(row.affiliation || "") + '" placeholder="空欄＝変更なし"></div>' +
+        '<div class="field"><label>懸賞金（ベリー）</label><input type="number" min="0" inputmode="numeric" data-row="' + index + '" data-field="bounty" value="' + esc(row.bounty) + '" placeholder="空欄＝変更なし"></div></div>' +
+      '<div class="field"><label>名称（改名・正体判明がある場合のみ）</label>' +
+        '<input type="text" data-row="' + index + '" data-field="name" value="' + esc(row.name || "") + '" placeholder="空欄＝変更なし"></div>' +
+      '<div class="field"><label>概要</label>' +
+        '<textarea class="small" data-row="' + index + '" data-field="summary" placeholder="この話数で判明したこと">' + esc(row.summary || "") + '</textarea></div>' +
+    '</div>';
+  }
+  if(d.type === "fruit"){
+    return '<div class="hist-row">' + head +
+      '<div class="form-grid">' + chapterField +
+        '<label class="check-row"><input type="checkbox" data-row="' + index + '" data-field="isAwakened"' +
+        (row.isAwakened ? " checked" : "") + '>覚醒している</label></div>' +
+      '<div class="form-grid">' +
+        '<div class="field"><label>実の名称</label><input type="text" data-row="' + index + '" data-field="name" value="' + esc(row.name || "") + '"></div>' +
+        '<div class="field"><label>系統</label><select data-row="' + index + '" data-field="category">' +
+        optionsHTML(FRUIT_CATEGORIES, normalizeCategory(row.category)) + '</select></div></div>' +
+      '<div class="field"><label>能力の説明</label>' +
+        '<textarea class="small" data-row="' + index + '" data-field="description" placeholder="この話数時点で判明している能力">' + esc(row.description || "") + '</textarea></div>' +
+    '</div>';
+  }
+  return '<div class="hist-row">' + head +
+    '<div class="form-grid">' + chapterField +
+      '<label class="check-row"><input type="checkbox" data-row="' + index + '" data-field="isResolved"' +
+      (row.isResolved ? " checked" : "") + '>回収済み</label></div>' +
+    '<div class="field"><label>判明事項・進展の概要</label>' +
+      '<textarea class="small" data-row="' + index + '" data-field="summary" placeholder="この話数で判明したこと">' + esc(row.summary || "") + '</textarea></div>' +
+  '</div>';
+}
+
+function renderEditor(){
+  var d = editorDraft;
+  var futureCount = d.rows.filter(function(r){ return r._future; }).length;
+  var displayNo = 0;
+  var rowsHTML = d.rows.map(function(row, index){
+    if(row._future && !d.showFuture) return "";
+    displayNo++;
+    return editorRowHTML(row, index, displayNo);
+  }).join("");
+  var futureHTML = "";
+  if(futureCount && !d.showFuture){
+    futureHTML = '<button type="button" class="future-toggle" data-editor-action="toggle-future">' +
+      '🔒 未来の履歴を表示（読了ラインより先の' + futureCount + '件）</button>';
+  }else if(futureCount && d.showFuture){
+    futureHTML = '<button type="button" class="future-toggle" data-editor-action="toggle-future">' +
+      '🔒 未来の履歴を隠す</button>';
+  }
+  document.getElementById("editorSheet").innerHTML =
+    '<div class="grab"></div>' +
+    '<h2 id="editorTitle">' + (d.isNew ? "新規登録" : "編集") + '：' + typeLabel(d.type) + '</h2>' +
+    '<p class="sheet-sub">現在地は第' + currentChapter() + '話です。読了ラインより先の話数で登録した項目は、ラインが進むまで一覧に表示されません。</p>' +
+    editorBasicHTML() +
+    '<div class="hist-head"><span class="cap">' + (d.type === "foreshadowing" ? "進展履歴" : "時系列履歴") + '</span></div>' +
+    rowsHTML + futureHTML +
+    '<button type="button" class="btn-add-row" data-editor-action="add-row">＋ ' +
+      (d.type === "foreshadowing" ? "進展を追加" : "履歴を追加") + '</button>' +
+    '<p class="form-error" id="editorError"></p>' +
+    '<div class="sheet-actions">' +
+      (d.isNew ? "" : '<button type="button" class="btn delete" data-editor-action="delete">このデータを削除</button>') +
+      '<button type="button" class="btn" data-editor-action="cancel">キャンセル</button>' +
+      '<button type="button" class="btn primary" data-editor-action="save">保存</button>' +
+    '</div>';
+}
+
+function collectEditor(){
+  var d = editorDraft;
+  if(!d) return;
+  var sheet = document.getElementById("editorSheet");
+  function valueOf(id){
+    var el = document.getElementById(id);
+    return el ? el.value : undefined;
+  }
+  if(valueOf("edName") !== undefined) d.basic.name = valueOf("edName");
+  if(valueOf("edTitle") !== undefined) d.basic.title = valueOf("edTitle");
+  if(valueOf("edThemes") !== undefined) d.basic.themes = valueOf("edThemes");
+  if(valueOf("edFirstChapter") !== undefined) d.basic.firstChapter = valueOf("edFirstChapter");
+  if(valueOf("edArc") !== undefined) d.basic.arcId = valueOf("edArc");
+  if(valueOf("edFruit") !== undefined) d.basic.devilFruitId = valueOf("edFruit");
+  if(valueOf("edUser") !== undefined) d.basic.currentUserId = valueOf("edUser");
+  sheet.querySelectorAll("[data-row]").forEach(function(input){
+    var row = d.rows[Number(input.dataset.row)];
+    if(!row) return;
+    row[input.dataset.field] = input.type === "checkbox" ? input.checked : input.value;
+  });
+}
+function editorError(message){
+  var el = document.getElementById("editorError");
+  if(el){
+    el.textContent = message;
+    el.style.display = "block";
+    el.scrollIntoView({ block: "center" });
+  }
+}
+
+function buildCleanRows(){
+  var d = editorDraft;
+  var clean = [];
+  for(var i = 0; i < d.rows.length; i++){
+    var row = d.rows[i];
+    var chapter = parseChapterInput(row.chapter);
+    if(chapter === null) return { error: (i + 1) + "件目の履歴の話数を入力してください。" };
+    if(d.type === "character"){
+      var entry = { chapter: chapter, type: row.type || "その他" };
+      if(String(row.name || "").trim()) entry.name = String(row.name).trim();
+      if(String(row.affiliation || "").trim()) entry.affiliation = String(row.affiliation).trim();
+      if(String(row.bounty === null || row.bounty === undefined ? "" : row.bounty).trim() !== ""){
+        var bounty = Number(row.bounty);
+        if(isNaN(bounty) || bounty < 0) return { error: (i + 1) + "件目の懸賞金は0以上の数値で入力してください。" };
+        entry.bounty = Math.round(bounty);
+      }
+      if(String(row.summary || "").trim()) entry.summary = String(row.summary).trim();
+      clean.push(entry);
+    }else if(d.type === "fruit"){
+      if(!String(row.name || "").trim()) return { error: (i + 1) + "件目の履歴に実の名称を入力してください。" };
+      var fruitEntry = {
+        chapter: chapter,
+        name: String(row.name).trim(),
+        category: row.category || "不明",
+        isAwakened: !!row.isAwakened
+      };
+      if(String(row.description || "").trim()) fruitEntry.description = String(row.description).trim();
+      clean.push(fruitEntry);
+    }else{
+      if(!String(row.summary || "").trim()) return { error: (i + 1) + "件目の進展の概要を入力してください。" };
+      clean.push({
+        chapter: chapter,
+        isResolved: !!row.isResolved,
+        summary: String(row.summary).trim()
+      });
+    }
+  }
+  clean.sort(function(a, b){ return a.chapter - b.chapter; });
+  return { rows: clean };
+}
+
+function saveEditor(){
+  collectEditor();
+  var d = editorDraft;
+  var firstChapter = parseChapterInput(d.basic.firstChapter);
+  if(firstChapter === null){
+    editorError((d.type === "foreshadowing" ? "初出話数" : "初登場話数") + "を1以上の数値で入力してください。");
+    return;
+  }
+  if(d.type === "character" && !String(d.basic.name || "").trim()){
+    editorError("名前を入力してください。");
+    return;
+  }
+  if(d.type === "foreshadowing" && !String(d.basic.title || "").trim()){
+    editorError("タイトルを入力してください。");
+    return;
+  }
+  if(d.type === "fruit" && !d.rows.length){
+    editorError("履歴を1件以上追加し、実の名称を入力してください。");
+    return;
+  }
+  var built = buildCleanRows();
+  if(built.error){ editorError(built.error); return; }
+  var rows = built.rows;
+
+  var item = d.isNew ? null : itemByType(d.type, d.id);
+  if(d.type === "character"){
+    var name = String(d.basic.name).trim();
+    var oldName = item ? item.defaultName : null;
+    if(oldName && oldName !== name){
+      var replaced = false;
+      rows.forEach(function(e){
+        if(e.name === oldName){ e.name = name; replaced = true; }
+      });
+      if(!replaced && rows.length && !rows.some(function(e){ return e.name; })) rows[0].name = name;
+    }
+    if(!item){
+      if(rows.length && !rows.some(function(e){ return e.name; })) rows[0].name = name;
+      item = { id: genId("char_") };
+      characters.push(item);
+    }
+    var arc = d.basic.arcId ? arcs.filter(function(a){ return a.id === d.basic.arcId; })[0] : arcFor(firstChapter);
+    item.firstAppearanceChapter = firstChapter;
+    item.firstAppearanceArcId = arc ? arc.id : null;
+    item.defaultName = name;
+    item.devilFruitId = d.basic.devilFruitId || null;
+    item.history = rows;
+    persistCharacters();
+  }else if(d.type === "fruit"){
+    if(!item){
+      item = { id: genId("fruit_") };
+      devilFruits.push(item);
+    }
+    item.firstAppearanceChapter = firstChapter;
+    item.currentUserId = d.basic.currentUserId || null;
+    item.history = rows;
+    persistFruits();
+  }else{
+    if(!item){
+      item = { id: genId("fore_") };
+      foreshadowings.push(item);
+    }
+    item.title = String(d.basic.title).trim();
+    item.theme = String(d.basic.themes || "").split(/[,、]/)
+      .map(function(t){ return t.trim(); })
+      .filter(function(t, idx, arr){ return t && arr.indexOf(t) === idx; });
+    item.firstMentionChapter = firstChapter;
+    item.relatedCharacterIds = d.relatedCharacterIds.slice();
+    item.updates = rows;
+    persistForeshadowings();
+  }
+
+  var wasNew = d.isNew;
+  editorDraft = null;
+  closeBackdrop("editorBackdrop");
+  pruneDetailStack();
+  render(false);
+  if(firstChapter > currentChapter()){
+    toast("保存しました。第" + firstChapter + "話の項目のため、読了ラインが進むまで一覧には表示されません");
+  }else{
+    toast(wasNew ? typeLabel(d.type) + "を登録しました" : "変更を保存しました");
+  }
+}
+
+function deleteEditorItem(){
+  var d = editorDraft;
+  var item = itemByType(d.type, d.id);
+  if(!item) return;
+  var name = itemDisplayName(d.type, item);
+  askConfirm(
+    "「" + esc(name) + "」を削除しますか？<br>" +
+    '<span style="font-size:12.5px;color:var(--sub)">関連付けも外れます。この操作は取り消せません。</span>',
+    "削除する", "🗑",
+    function(){
+      if(d.type === "character"){
+        characters = characters.filter(function(c){ return c.id !== d.id; });
+        devilFruits.forEach(function(f){ if(f.currentUserId === d.id) f.currentUserId = null; });
+        foreshadowings.forEach(function(f){
+          f.relatedCharacterIds = (f.relatedCharacterIds || []).filter(function(cid){ return cid !== d.id; });
+        });
+        userMemos.forEach(function(m){
+          m.relatedCharacterIds = (m.relatedCharacterIds || []).filter(function(cid){ return cid !== d.id; });
+        });
+      }else if(d.type === "fruit"){
+        devilFruits = devilFruits.filter(function(f){ return f.id !== d.id; });
+        characters.forEach(function(c){ if(c.devilFruitId === d.id) c.devilFruitId = null; });
+        userMemos.forEach(function(m){
+          m.relatedDevilFruitIds = (m.relatedDevilFruitIds || []).filter(function(fid){ return fid !== d.id; });
+        });
+      }else{
+        foreshadowings = foreshadowings.filter(function(f){ return f.id !== d.id; });
+        userMemos.forEach(function(m){
+          m.relatedForeshadowingIds = (m.relatedForeshadowingIds || []).filter(function(fid){ return fid !== d.id; });
+        });
+      }
+      persistCollections();
+      persistMemos();
+      editorDraft = null;
+      closeBackdrop("editorBackdrop");
+      state.detailStack = state.detailStack.filter(function(x){
+        return !(x.type === d.type && x.id === d.id);
+      });
+      render(false);
+      toast("「" + name + "」を削除しました");
+    }
+  );
+}
+
+document.getElementById("editorBackdrop").addEventListener("click", function(e){
+  var el = e.target.closest("[data-editor-action]");
+  if(!el || !editorDraft) return;
+  var action = el.dataset.editorAction;
+  if(action === "cancel"){
+    editorDraft = null;
+    closeBackdrop("editorBackdrop");
+  }else if(action === "save"){
+    saveEditor();
+  }else if(action === "delete"){
+    collectEditor();
+    deleteEditorItem();
+  }else if(action === "add-row"){
+    collectEditor();
+    editorDraft.rows.push(defaultRow(editorDraft.type));
+    renderEditor();
+    var chapters = document.querySelectorAll('#editorSheet [data-field="chapter"]');
+    var last = chapters[chapters.length - 1];
+    if(last){ last.focus(); last.select(); }
+  }else if(action === "remove-row"){
+    collectEditor();
+    editorDraft.rows.splice(Number(el.dataset.index), 1);
+    renderEditor();
+  }else if(action === "toggle-future"){
+    collectEditor();
+    editorDraft.showFuture = !editorDraft.showFuture;
+    renderEditor();
+  }else if(action === "rel-char"){
+    var arr = editorDraft.relatedCharacterIds;
+    var idx = arr.indexOf(el.dataset.id);
+    if(idx === -1) arr.push(el.dataset.id); else arr.splice(idx, 1);
+    el.setAttribute("aria-pressed", idx === -1 ? "true" : "false");
+  }
+});
+document.getElementById("editorBackdrop").addEventListener("input", function(e){
+  if(e.target.id !== "edFirstChapter") return;
+  var auto = document.getElementById("edArcAuto");
+  if(!auto) return;
+  var chapter = parseChapterInput(e.target.value);
+  var arc = chapter ? arcFor(chapter) : null;
+  auto.textContent = "自動判定（第" + (chapter || "—") + "話 → " + (arc ? arc.name : "章未登録") + "）";
+});
+
+/* ---------- 話数履歴の追記（ミニモーダル） ---------- */
+var miniDraft = null;
+function openMini(type, id){
+  var item = itemByType(type, id);
+  if(!item){ toast("項目が見つかりませんでした"); return; }
+  miniDraft = { type: type, id: id };
+  var fields = "";
+  var chapterField = '<div class="field"><label for="miniChapter">話数</label>' +
+    '<input type="number" id="miniChapter" min="1" max="9999" inputmode="numeric" value="' + currentChapter() + '"></div>';
+  if(type === "character"){
+    fields =
+      '<div class="form-grid">' + chapterField +
+        '<div class="field"><label for="miniType">種別</label><select id="miniType">' +
+        optionsHTML(CHARACTER_TYPES, "進展") + '</select></div></div>' +
+      '<div class="form-grid">' +
+        '<div class="field"><label for="miniAffiliation">所属</label><input type="text" id="miniAffiliation" placeholder="空欄＝変更なし"></div>' +
+        '<div class="field"><label for="miniBounty">懸賞金（ベリー）</label><input type="number" id="miniBounty" min="0" inputmode="numeric" placeholder="空欄＝変更なし"></div></div>' +
+      '<div class="field"><label for="miniName">名称（改名・正体判明がある場合のみ）</label>' +
+        '<input type="text" id="miniName" placeholder="空欄＝変更なし"></div>' +
+      '<div class="field"><label for="miniSummary">概要</label>' +
+        '<textarea class="small" id="miniSummary" placeholder="この話数で起きたこと・判明したこと"></textarea></div>';
+  }else if(type === "fruit"){
+    var status = fruitStatus(item);
+    fields =
+      '<div class="form-grid">' + chapterField +
+        '<label class="check-row"><input type="checkbox" id="miniAwakened"' +
+        (status.isAwakened ? " checked" : "") + '>覚醒している</label></div>' +
+      '<div class="form-grid">' +
+        '<div class="field"><label for="miniName">実の名称</label><input type="text" id="miniName" value="' + esc(status.name || "") + '"></div>' +
+        '<div class="field"><label for="miniCategory">系統</label><select id="miniCategory">' +
+        optionsHTML(FRUIT_CATEGORIES, normalizeCategory(status.category)) + '</select></div></div>' +
+      '<div class="field"><label for="miniSummary">能力の説明</label>' +
+        '<textarea class="small" id="miniSummary" placeholder="新たに判明した能力・変化"></textarea></div>';
+  }else{
+    fields =
+      '<div class="form-grid">' + chapterField +
+        '<label class="check-row"><input type="checkbox" id="miniResolved">回収済み</label></div>' +
+      '<div class="field"><label for="miniSummary">判明事項・進展の概要</label>' +
+        '<textarea class="small" id="miniSummary" placeholder="この話数で判明したこと"></textarea></div>';
+  }
+  document.getElementById("miniSheet").innerHTML =
+    '<div class="grab"></div>' +
+    '<h2 id="miniTitle">話数履歴を追加</h2>' +
+    '<p class="sheet-sub">「' + esc(itemDisplayName(type, item)) + '」に、読み進めた話数の記録を1件追記します。</p>' +
+    fields +
+    '<p class="form-error" id="miniError"></p>' +
+    '<div class="sheet-actions">' +
+      '<button type="button" class="btn" data-mini-action="cancel">キャンセル</button>' +
+      '<button type="button" class="btn primary" data-mini-action="save">保存</button>' +
+    '</div>';
+  openBackdrop("miniBackdrop");
+  setTimeout(function(){
+    var summary = document.getElementById("miniSummary");
+    if(summary) summary.focus();
+  }, 250);
+}
+function miniError(message){
+  var el = document.getElementById("miniError");
+  if(el){ el.textContent = message; el.style.display = "block"; }
+}
+function saveMini(){
+  var item = itemByType(miniDraft.type, miniDraft.id);
+  if(!item){ closeBackdrop("miniBackdrop"); return; }
+  var chapter = parseChapterInput(document.getElementById("miniChapter").value);
+  if(chapter === null){ miniError("話数を1以上の数値で入力してください。"); return; }
+  var summary = document.getElementById("miniSummary").value.trim();
+  if(miniDraft.type === "character"){
+    var entry = { chapter: chapter, type: document.getElementById("miniType").value };
+    var name = document.getElementById("miniName").value.trim();
+    var affiliation = document.getElementById("miniAffiliation").value.trim();
+    var bountyRaw = document.getElementById("miniBounty").value.trim();
+    if(name) entry.name = name;
+    if(affiliation) entry.affiliation = affiliation;
+    if(bountyRaw !== ""){
+      var bounty = Number(bountyRaw);
+      if(isNaN(bounty) || bounty < 0){ miniError("懸賞金は0以上の数値で入力してください。"); return; }
+      entry.bounty = Math.round(bounty);
+    }
+    if(summary) entry.summary = summary;
+    if(!name && !affiliation && bountyRaw === "" && !summary){
+      miniError("概要・所属・懸賞金のいずれかを入力してください。");
+      return;
+    }
+    item.history.push(entry);
+    item.history.sort(function(a, b){ return a.chapter - b.chapter; });
+    persistCharacters();
+  }else if(miniDraft.type === "fruit"){
+    var fruitNameValue = document.getElementById("miniName").value.trim();
+    if(!fruitNameValue){ miniError("実の名称を入力してください。"); return; }
+    var fruitEntry = {
+      chapter: chapter,
+      name: fruitNameValue,
+      category: document.getElementById("miniCategory").value,
+      isAwakened: document.getElementById("miniAwakened").checked
+    };
+    if(summary) fruitEntry.description = summary;
+    item.history.push(fruitEntry);
+    item.history.sort(function(a, b){ return a.chapter - b.chapter; });
+    persistFruits();
+  }else{
+    if(!summary){ miniError("判明事項・進展の概要を入力してください。"); return; }
+    item.updates.push({
+      chapter: chapter,
+      isResolved: document.getElementById("miniResolved").checked,
+      summary: summary
+    });
+    item.updates.sort(function(a, b){ return a.chapter - b.chapter; });
+    persistForeshadowings();
+  }
+  miniDraft = null;
+  closeBackdrop("miniBackdrop");
+  render(false);
+  if(chapter > currentChapter()){
+    toast("第" + chapter + "話の履歴を追加しました。読了ラインより先のため封印表示になります");
+  }else{
+    toast("第" + chapter + "話の履歴を追加しました");
+  }
+}
+document.getElementById("miniBackdrop").addEventListener("click", function(e){
+  var el = e.target.closest("[data-mini-action]");
+  if(!el) return;
+  if(el.dataset.miniAction === "cancel"){
+    miniDraft = null;
+    closeBackdrop("miniBackdrop");
+  }else if(el.dataset.miniAction === "save"){
+    saveMini();
+  }
+});
+
+/* ---------- 初期サンプルデータへのリセット ---------- */
+function resetToSampleData(){
+  askConfirm(
+    "人物・悪魔の実・伏線・章・マイメモ・読了ラインを、すべて初期サンプルデータに戻しますか？<br>" +
+    '<span style="font-size:12.5px;color:var(--sub)">登録・編集した内容は消えます。先にJSON書き出しでバックアップするのがおすすめです。</span>',
+    "初期データに戻す", "↺",
+    function(){
+      arcs = cloneJSON(SAMPLE_ARCS);
+      characters = cloneJSON(SAMPLE_CHARACTERS);
+      devilFruits = cloneJSON(SAMPLE_DEVIL_FRUITS);
+      foreshadowings = cloneJSON(SAMPLE_FORESHADOWINGS);
+      userMemos = cloneJSON(SAMPLE_MEMOS);
+      userSettings = { currentChapter: 300, showSpoilerHints: true };
+      persistCollections();
+      persistMemos();
+      persistSettings();
+      state.detailStack = [];
+      state.charQuery = ""; state.charFilter = "all";
+      state.fruitQuery = ""; state.fruitFilter = "all";
+      state.foreSegment = "all"; state.foreTheme = "all";
+      state.memoFilter = "all"; state.memoQuery = "";
+      render(true);
+      toast("初期サンプルデータに戻しました");
+    }
+  );
+}
+
+/* ---------- 画面遷移・アクション（イベント委譲） ---------- */
+document.querySelectorAll("nav.tab-bar button").forEach(function(btn){
+  btn.addEventListener("click", function(){
+    state.tab = btn.dataset.tab;
+    state.detailStack = []; /* 詳細を閉じると一時表示は再ロック */
+    render(true);
+  });
+});
+mainEl.addEventListener("click", function(e){
+  var el = e.target.closest("[data-action]");
+  if(!el) return;
+  var action = el.dataset.action;
+
+  if(action === "open-detail"){
+    state.detailStack.push({ type:el.dataset.type, id:el.dataset.id, revealed:{} });
+    render(true);
+  }
+  else if(action === "back"){
+    state.detailStack.pop(); /* revealed は破棄され再ロック */
+    render(true);
+  }
+  else if(action === "reveal"){
+    var chapter = Number(el.dataset.chapter);
+    askConfirm(
+      "第<span class=\"ch\">" + chapter + "</span>話のネタバレを含みます。<br>この項目だけ一時的に開きますか？<br><span style=\"font-size:12.5px;color:var(--sub)\">詳細画面を閉じると自動的に再び封印されます。</span>",
+      "一時的に開く", "🔒",
+      function(){
+        var top = state.detailStack[state.detailStack.length - 1];
+        if(top){
+          top.revealed[chapter] = true;
+          render(false);
+        }
+      }
+    );
+  }
+  else if(action === "char-filter"){ state.charFilter = el.dataset.value; render(false); }
+  else if(action === "fruit-filter"){ state.fruitFilter = el.dataset.value; render(false); }
+  else if(action === "fore-segment"){ state.foreSegment = el.dataset.value; render(false); }
+  else if(action === "fore-theme"){ state.foreTheme = el.dataset.value; render(false); }
+  else if(action === "memo-sort"){ state.memoSort = el.dataset.value; render(false); }
+  else if(action === "memo-filter"){ state.memoFilter = el.dataset.value; render(false); }
+  else if(action === "memo-edit"){
+    var memo = userMemos.filter(function(m){ return m.id === el.dataset.id; })[0];
+    if(memo) openMemoModal(memo);
+  }
+  else if(action === "memo-delete"){
+    var target = userMemos.filter(function(m){ return m.id === el.dataset.id; })[0];
+    if(!target) return;
+    askConfirm(
+      "第<span class=\"ch\">" + target.chapter + "</span>話のメモを削除しますか？<br><span style=\"font-size:12.5px;color:var(--sub)\">この操作は取り消せません。</span>",
+      "削除する", "🗑",
+      function(){
+        userMemos = userMemos.filter(function(m){ return m.id !== target.id; });
+        persistMemos();
+        render(false);
+        toast("メモを削除しました");
+      }
+    );
+  }
+  else if(action === "new-item"){ openEditor(el.dataset.type, null); }
+  else if(action === "edit-item"){ openEditor(el.dataset.type, el.dataset.id); }
+  else if(action === "add-history"){ openMini(el.dataset.type, el.dataset.id); }
+  else if(action === "reset-data"){ resetToSampleData(); }
+  else if(action === "export"){ exportJSON(); }
+  else if(action === "import"){ document.getElementById("importFile").click(); }
+});
+/* 検索入力は一覧部分だけを差し替えてフォーカスを保つ */
+mainEl.addEventListener("input", function(e){
+  if(e.target.id === "charSearch"){
+    state.charQuery = e.target.value;
+    document.getElementById("charList").innerHTML = characterListHTML();
+  }else if(e.target.id === "fruitSearch"){
+    state.fruitQuery = e.target.value;
+    document.getElementById("fruitList").innerHTML = fruitListHTML();
+  }else if(e.target.id === "memoSearch"){
+    state.memoQuery = e.target.value;
+    document.getElementById("memoList").innerHTML = memoListHTML();
+  }
+});
+
+/* ---------- 起動 ---------- */
+render(false);
+</script>
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', function () {
+    navigator.serviceWorker.register('./sw.js', { scope: './' }).catch(function () {});
+  });
+}
+</script>
+</body>
+</html>
