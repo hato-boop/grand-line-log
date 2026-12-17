@@ -937,7 +937,7 @@ var state = {
   foreSegment:"all", foreTheme:"all",
   memoSort:"new", memoFilter:"all", memoQuery:""
 };
-/* GitHubパック（./packs/packs.json）の一覧と取り込み状態。
+/* GitHubパック（./packs.json または ./packs/packs.json）の一覧と取り込み状態。
    マイメモタブを開いたときに一度だけ取得し、以後は画面遷移しても保持する。 */
 var githubPacks = {
   status:"idle",        /* idle | loading | loaded | error */
@@ -2219,9 +2219,12 @@ document.getElementById("pasteRead").addEventListener("click", function(){
 });
 
 /* ---------- GitHubパック読み込み ----------
-   リポジトリの ./packs/ フォルダに置いたJSONパックをタップで取り込む。
-   ./packs/packs.json（ファイル名と表示名の一覧）をfetchしてパック一覧を表示し、
-   各パックは既存のマージ読み込み（追記・更新）で取り込む。
+   リポジトリ直下または ./packs/ フォルダに置いたJSONパックをタップで取り込む。
+   一覧（ファイル名と表示名）は ./packs.json を優先し、取得できなければ
+   ./packs/packs.json を試す。各パックも直下（./pack1.json）を優先し、
+   無ければ ./packs/pack1.json を試す。マニフェストの file が
+   "packs/pack1.json" でも "pack1.json" でも同じファイルとして解決する。
+   取り込みは既存のマージ読み込み（追記・更新）で、
    マイメモ・読了ライン設定はそのまま残る。 */
 function githubPacksHTML(){
   var g = githubPacks;
@@ -2229,7 +2232,7 @@ function githubPacksHTML(){
   if(g.status === "idle" || g.status === "loading"){
     body = '<p class="pack-message" aria-live="polite">パック一覧を読み込んでいます…</p>';
   }else if(g.status === "error"){
-    body = '<p class="pack-message error" aria-live="polite">パック一覧を取得できませんでした。オフラインのときや、packsフォルダがまだ無いときは読み込めません。</p>' +
+    body = '<p class="pack-message error" aria-live="polite">パック一覧を取得できませんでした。オフラインのときや、packs.json がまだ無いときは読み込めません。</p>' +
       '<button type="button" class="small-btn" data-action="github-refresh">もう一度試す</button>';
   }else if(!g.packs.length){
     body = '<p class="pack-message" aria-live="polite">読み込めるパックがまだありません。</p>';
@@ -2241,7 +2244,7 @@ function githubPacksHTML(){
         '<div class="pack-info">' +
           '<div class="pack-name">' + esc(pack.name) + '</div>' +
           (pack.description ? '<div class="pack-desc">' + esc(pack.description) + '</div>' : '') +
-          '<div class="pack-file">packs/' + esc(pack.file) + '</div>' +
+          '<div class="pack-file">' + esc(pack.file) + '</div>' +
           (result ? '<div class="pack-result' + (result.ok ? '' : ' error') + '" aria-live="polite">' + esc(result.text) + '</div>' : '') +
         '</div>' +
         '<button type="button" class="small-btn" data-action="github-import" data-file="' + esc(pack.file) + '"' +
@@ -2258,7 +2261,7 @@ function githubPacksHTML(){
         ? '<button type="button" class="pack-refresh" data-action="github-refresh"' + (g.busy ? ' disabled' : '') + '>一覧を更新</button>'
         : '') +
     '</div>' +
-    '<p class="backup-note">リポジトリの packs フォルダにあるJSONパックを、追記・更新（マージ）で取り込みます。既存のマイメモや読了ライン設定はそのまま残ります。</p>' +
+    '<p class="backup-note">リポジトリ直下または packs フォルダにあるJSONパックを、追記・更新（マージ）で取り込みます。既存のマイメモや読了ライン設定はそのまま残ります。</p>' +
     body +
   '</div>';
 }
@@ -2286,8 +2289,13 @@ function normalizePackManifest(data){
       name = entry.name || entry.title || entry.label || entry.displayName || "";
       description = entry.description || entry.desc || "";
     }
-    file = String(file).trim().replace(/^\.\//, "").replace(/^packs\//, "");
-    /* packsフォルダの外や外部URLは読みに行かない */
+    /* "pack1.json" / "./pack1.json" / "packs/pack1.json" / "./packs/pack1.json" を
+       すべて "pack1.json" にそろえる（直下と packs/ のどちらでも探せるように） */
+    file = String(file).trim()
+      .replace(/^(\.\/)+/, "")
+      .replace(/^packs\//, "")
+      .replace(/^(\.\/)+/, "");
+    /* リポジトリの外や外部URLは読みに行かない */
     if(!file || file.charAt(0) === "/" || file.indexOf("://") !== -1) return;
     if(file.split("/").indexOf("..") !== -1) return;
     if(!/\.json$/i.test(file) || seen[file]) return;
@@ -2300,12 +2308,22 @@ function normalizePackManifest(data){
   });
   return packs;
 }
+/* 一覧はリポジトリ直下の ./packs.json を優先し、
+   取得できない（無い・読めない）ときは ./packs/packs.json を試す */
+function fetchPackManifest(){
+  function toPacks(data){
+    var packs = normalizePackManifest(data);
+    if(!packs) throw new Error("invalid manifest");
+    return packs;
+  }
+  return fetchJSON("./packs.json").then(toPacks).then(null, function(){
+    return fetchJSON("./packs/packs.json").then(toPacks);
+  });
+}
 function loadGithubPacks(){
   if(githubPacks.status === "loading" || githubPacks.busy) return;
   githubPacks.status = "loading";
-  fetchJSON("./packs/packs.json").then(function(data){
-    var packs = normalizePackManifest(data);
-    if(!packs) throw new Error("invalid manifest");
+  fetchPackManifest().then(function(packs){
     githubPacks.packs = packs;
     githubPacks.status = "loaded";
   }, function(){
@@ -2314,12 +2332,20 @@ function loadGithubPacks(){
     if(state.tab === "memos" && !state.detailStack.length) render(false);
   });
 }
-function packURL(file){
-  return "./packs/" + file.split("/").map(encodeURIComponent).join("/");
+/* パック本体も直下（./pack1.json）を優先し、無ければ packs/ の中を試す */
+function packURLs(file){
+  var path = file.split("/").map(encodeURIComponent).join("/");
+  return ["./" + path, "./packs/" + path];
+}
+function fetchPackJSON(file){
+  var urls = packURLs(file);
+  return fetchJSON(urls[0]).then(null, function(){
+    return fetchJSON(urls[1]);
+  });
 }
 /* 1パックをfetchしてマージ取り込みし、追加・更新の件数を返す */
 function importGithubPack(pack){
-  return fetchJSON(packURL(pack.file)).then(function(data){
+  return fetchPackJSON(pack.file).then(function(data){
     var parsed = parseImportData(data);
     if(parsed.error) throw new Error(parsed.error);
     if(!parsed.mergeable) throw new Error("追記・更新できるデータが含まれていませんでした");

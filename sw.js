@@ -1,18 +1,18 @@
 // GRAND LINE LOG Service Worker
 // Strategy: Network First + Cache Fallback (online: fetch latest & update cache; offline: serve from cache)
-const CACHE_NAME = 'grand-line-log-v6';
+const CACHE_NAME = 'grand-line-log-v7';
 const PRECACHE_URLS = [
   './',
   './index.html',
   './manifest.json',
   './icon-192.png',
   './icon-512.png',
-  './packs/packs.json',
-  './packs/pack1.json',
-  './packs/pack2.json',
-  './packs/pack3.json',
-  './packs/pack4.json',
-  './packs/pack5.json'
+  './packs.json',
+  './pack1.json',
+  './pack2.json',
+  './pack3.json',
+  './pack4.json',
+  './pack5.json'
 ];
 
 self.addEventListener('install', (event) => {
