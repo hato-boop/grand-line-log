@@ -1,0 +1,1037 @@
+{
+  "app": "GRAND LINE LOG",
+  "version": 1,
+  "packName": "パック6：伏線・考察（50件）",
+  "characters": [],
+  "devilFruits": [],
+  "foreshadowings": [
+    {
+      "firstMentionChapter": 1,
+      "id": "fs_01",
+      "relatedCharacterIds": [
+        "luffy",
+        "roger"
+      ],
+      "theme": [
+        "ひとつなぎの大秘宝",
+        "空白の100年"
+      ],
+      "title": "ひとつなぎの大秘宝（ワンピース）の正体",
+      "updates": [
+        {
+          "chapter": 1,
+          "isResolved": false,
+          "summary": "海賊王ロジャーが死に際に残した大秘宝。富・名声・力のすべてがラフテルにあるとされる。"
+        },
+        {
+          "chapter": 967,
+          "isResolved": false,
+          "summary": "ロジャー海賊団が最終地点に到達した際、ジョイボーイの残した「途方もない宝」を見て全員で大笑いした。"
+        },
+        {
+          "chapter": 1113,
+          "isResolved": false,
+          "summary": "ベガパンクが「世界の運命はワンピースを手にした者に委ねられる」と世界中に配信。"
+        }
+      ]
+    },
+    {
+      "firstMentionChapter": 585,
+      "id": "fs_02",
+      "relatedCharacterIds": [
+        "luffy"
+      ],
+      "theme": [
+        "麦わらの一味",
+        "ひとつなぎの大秘宝"
+      ],
+      "title": "ルフィの「夢の果て」とは何か",
+      "updates": [
+        {
+          "chapter": 585,
+          "isResolved": false,
+          "summary": "幼少期のルフィがエースとサボに「海賊王の先にある夢」を語り、二人に笑われる。"
+        },
+        {
+          "chapter": 966,
+          "isResolved": false,
+          "summary": "ロジャーも白ひげとおでんにルフィと全く同じ「夢の果て」を語っていたことが判明。"
+        },
+        {
+          "chapter": 1060,
+          "isResolved": false,
+          "summary": "ルフィが麦わらの一味全員に夢の果てを告白。一味全員が驚愕・爆笑する。"
+        }
+      ]
+    },
+    {
+      "firstMentionChapter": 395,
+      "id": "fs_03",
+      "relatedCharacterIds": [
+        "robin"
+      ],
+      "theme": [
+        "空白の100年",
+        "世界政府・天竜人"
+      ],
+      "title": "「空白の100年」に起きた真実",
+      "updates": [
+        {
+          "chapter": 395,
+          "isResolved": false,
+          "summary": "クローバー博士が「ある巨大な王国」と20の連合国との戦争、そして世界政府誕生の仮説を語る。"
+        },
+        {
+          "chapter": 1114,
+          "isResolved": false,
+          "summary": "ベガパンクが「ジョイボーイ」と世界政府の戦いで世界が海に沈んだ事実を暴露。"
+        }
+      ]
+    },
+    {
+      "firstMentionChapter": 908,
+      "id": "fs_04",
+      "relatedCharacterIds": [],
+      "theme": [
+        "世界政府・天竜人",
+        "空白の100年"
+      ],
+      "title": "イム様の正体と不老手術",
+      "updates": [
+        {
+          "chapter": 908,
+          "isResolved": false,
+          "summary": "誰も座らないはずの「虚の玉座」に座り、五老星を跪かせる世界の王の存在が判明。"
+        },
+        {
+          "chapter": 1086,
+          "isResolved": false,
+          "summary": "最初の20人の一人「ネロナ・イム聖」の名が浮上。オペオペの実の不老手術を受けた可能性が示唆される。"
+        }
+      ]
+    },
+    {
+      "firstMentionChapter": 906,
+      "id": "fs_05",
+      "relatedCharacterIds": [
+        "luffy"
+      ],
+      "theme": [
+        "世界政府・天竜人",
+        "空白の100年"
+      ],
+      "title": "マリージョアの「巨大な麦わら帽子」",
+      "updates": [
+        {
+          "chapter": 906,
+          "isResolved": false,
+          "summary": "聖地マリージョアの冷凍室のような部屋に、人間より遥かに巨大な麦わら帽子が厳重に保管されている。"
+        }
+      ]
+    },
+    {
+      "firstMentionChapter": 650,
+      "id": "fs_06",
+      "relatedCharacterIds": [],
+      "theme": [
+        "古代兵器",
+        "世界政府・天竜人"
+      ],
+      "title": "古代兵器ウラヌスの正体と所在",
+      "updates": [
+        {
+          "chapter": 650,
+          "isResolved": false,
+          "summary": "ニコロビンとネプチューンの会話で、3つ目の古代兵器「ウラヌス」の名が初出。"
+        },
+        {
+          "chapter": 1060,
+          "isResolved": false,
+          "summary": "イム様の命令により空から降り注いだ光線でルルシア王国が一瞬で消滅。ウラヌス＋マザーフレイム使用説が濃厚に。"
+        }
+      ]
+    },
+    {
+      "firstMentionChapter": 649,
+      "id": "fs_07",
+      "relatedCharacterIds": [],
+      "theme": [
+        "古代兵器",
+        "空白の100年"
+      ],
+      "title": "古代兵器ポセイドンの正体",
+      "updates": [
+        {
+          "chapter": 649,
+          "isResolved": true,
+          "summary": "海王類を操る人魚姫・しらほしが古代兵器ポセイドンであることが判明。"
+        }
+      ]
+    },
+    {
+      "id": "fs_07b",
+      "title": "「約束の舟ノア」とジョイボーイの約束",
+      "theme": [
+        "古代兵器",
+        "空白の100年"
+      ],
+      "firstMentionChapter": 649,
+      "relatedCharacterIds": [],
+      "updates": [
+        {
+          "chapter": 649,
+          "isResolved": false,
+          "summary": "ジョイボーイが残した「約束の舟ノア」を何のために使うのか、約束の中身は未だ不明。"
+        }
+      ]
+    },
+    {
+      "firstMentionChapter": 225,
+      "id": "fs_08",
+      "relatedCharacterIds": [
+        "teach"
+      ],
+      "theme": [
+        "黒ひげ・四皇",
+        "悪魔の実"
+      ],
+      "title": "黒ひげ（ティーチ）が2つの悪魔の実を食べられた理由",
+      "updates": [
+        {
+          "chapter": 225,
+          "isResolved": false,
+          "summary": "ジャヤでルフィとゾロが黒ひげを「あいつら」と複数形で呼ぶ謎の描写。"
+        },
+        {
+          "chapter": 577,
+          "isResolved": false,
+          "summary": "ヤミヤミの実に加えて白ひげのグラグラの実を奪取。マルコは「体の構造が異形」と言及。"
+        },
+        {
+          "chapter": 1080,
+          "isResolved": false,
+          "summary": "五老星（サターン聖）がティーチの「特別な血筋」について言及。"
+        }
+      ]
+    },
+    {
+      "firstMentionChapter": 134,
+      "id": "fs_09",
+      "relatedCharacterIds": [
+        "teach"
+      ],
+      "theme": [
+        "黒ひげ・四皇"
+      ],
+      "title": "黒ひげは「一度も眠ったことがない」",
+      "updates": [
+        {
+          "chapter": 134,
+          "isResolved": false,
+          "summary": "ルフィが「雪国の人間は眠らないらしい」と発言。"
+        },
+        {
+          "chapter": 966,
+          "isResolved": false,
+          "summary": "バギーが「あいつ（ティーチ）は生まれてから一度も眠ったことがねェらしい」と証言。"
+        }
+      ]
+    },
+    {
+      "firstMentionChapter": 907,
+      "id": "fs_10",
+      "relatedCharacterIds": [],
+      "theme": [
+        "黒ひげ・四皇",
+        "世界政府・天竜人"
+      ],
+      "title": "シャンクスの正体とフィガーランド家",
+      "updates": [
+        {
+          "chapter": 907,
+          "isResolved": false,
+          "summary": "シャンクスが五老星と単独で面会し「ある海賊について話がある」と発言。"
+        },
+        {
+          "chapter": 1086,
+          "isResolved": false,
+          "summary": "神の騎士団最高司令官「フィガーランド・ガーリング聖」が登場。シャンクスとの血縁が示唆される。"
+        },
+        {
+          "chapter": 1134,
+          "isResolved": false,
+          "summary": "シャンクスと瓜二つの人物（双子の兄・シャムロック）の存在が浮上。"
+        }
+      ]
+    },
+    {
+      "firstMentionChapter": 1069,
+      "id": "fs_11",
+      "relatedCharacterIds": [],
+      "theme": [
+        "悪魔の実",
+        "空白の100年"
+      ],
+      "title": "悪魔の実の誕生理由と「人の夢」",
+      "updates": [
+        {
+          "chapter": 1069,
+          "isResolved": false,
+          "summary": "ベガパンクが「悪魔の実は誰かが望んだ人の進化の可能性（夢）が具現化したもの」との仮説を発表。"
+        }
+      ]
+    },
+    {
+      "firstMentionChapter": 628,
+      "id": "fs_12",
+      "relatedCharacterIds": [
+        "luffy"
+      ],
+      "theme": [
+        "空白の100年",
+        "神話・歴史"
+      ],
+      "title": "ジョイボーイの正体と象主（ズニーシャ）の罪",
+      "updates": [
+        {
+          "chapter": 628,
+          "isResolved": false,
+          "summary": "魚人島のポーネグリフに「ジョイボーイ」からの謝罪文が記されていた。"
+        },
+        {
+          "chapter": 1043,
+          "isResolved": false,
+          "summary": "ズニーシャがルフィの解放のドラムを聞き「ジョイボーイが帰ってきた」と歓喜。800年前の仲間だったと判明。"
+        },
+        {
+          "chapter": 1114,
+          "isResolved": false,
+          "summary": "ジョイボーイは「最初の海賊」であり、ゴムのように伸びる体で戦ったことが明かされる。"
+        }
+      ]
+    },
+    {
+      "firstMentionChapter": 56,
+      "id": "fs_13",
+      "relatedCharacterIds": [],
+      "theme": [
+        "麦わらの一味",
+        "ひとつなぎの大秘宝"
+      ],
+      "title": "オールブルーの存在とレッドライン破壊説",
+      "updates": [
+        {
+          "chapter": 56,
+          "isResolved": false,
+          "summary": "サンジの夢である「世界中の海の魚が集まる伝説の海」オールブルー。"
+        },
+        {
+          "chapter": 610,
+          "isResolved": false,
+          "summary": "マダム・シャーリーが「ルフィが魚人島を滅ぼす」と予言。赤い土の大陸（レッドライン）を破壊することで4つの海が一つになり、オールブルーが誕生するという考察が有力。"
+        }
+      ]
+    },
+    {
+      "firstMentionChapter": 1056,
+      "id": "fs_14",
+      "relatedCharacterIds": [],
+      "theme": [
+        "ひとつなぎの大秘宝",
+        "世界政府・天竜人"
+      ],
+      "title": "「火ノ傷の男」の正体と最後のロードポーネグリフ",
+      "updates": [
+        {
+          "chapter": 1056,
+          "isResolved": false,
+          "summary": "キッドがワンピース争奪戦の鍵として「火ノ傷の男」に言及。"
+        },
+        {
+          "chapter": 1081,
+          "isResolved": false,
+          "summary": "真っ黒な船に乗り、近づく敵船を渦潮で飲み込む男で、世界政府側の人間である可能性が語られる。"
+        }
+      ]
+    },
+    {
+      "firstMentionChapter": 287,
+      "id": "fs_15",
+      "relatedCharacterIds": [
+        "luffy"
+      ],
+      "theme": [
+        "神話・歴史",
+        "空白の100年"
+      ],
+      "title": "太陽の神ニカと4人の神（太陽・雨・森・大地）",
+      "updates": [
+        {
+          "chapter": 287,
+          "isResolved": false,
+          "summary": "空島編の回想で、シャンディアが信仰する「太陽・雨・森・大地の神」が登場。"
+        },
+        {
+          "chapter": 1018,
+          "isResolved": false,
+          "summary": "フーズ・フーが奴隷を解放する伝説の戦士「太陽の神ニカ」について語る。"
+        },
+        {
+          "chapter": 1044,
+          "isResolved": true,
+          "summary": "ルフィのゴムゴムの実の真名が「ヒトヒトの実 幻獣種 モデル“ニカ”」と判明。"
+        }
+      ]
+    },
+    {
+      "firstMentionChapter": 327,
+      "id": "fs_16",
+      "relatedCharacterIds": [],
+      "theme": [
+        "空白の100年",
+        "古代兵器"
+      ],
+      "title": "世界が海に沈む理由と海面上昇",
+      "updates": [
+        {
+          "chapter": 327,
+          "isResolved": false,
+          "summary": "ウォーターセブンが年々海に沈み続けている現象（アクア・ラグナ）。"
+        },
+        {
+          "chapter": 1113,
+          "isResolved": false,
+          "summary": "ベガパンクが「この世界は海に沈む」と警告。空白の100年で海面が200m上昇した事実が明かされる。"
+        }
+      ]
+    },
+    {
+      "firstMentionChapter": 1084,
+      "id": "fs_17",
+      "relatedCharacterIds": [],
+      "theme": [
+        "空白の100年",
+        "Dの一族"
+      ],
+      "title": "ネフェルタリ・リリィの失踪とポーネグリフ拡散",
+      "updates": [
+        {
+          "chapter": 1084,
+          "isResolved": false,
+          "summary": "800年前、天竜人になるのを唯一辞退したアラバスタの女王リリィが帰国せず失踪。"
+        },
+        {
+          "chapter": 1085,
+          "isResolved": false,
+          "summary": "リリィの本名が「ネフェルタリ・D・リリィ」であり、ポーネグリフを世界中にばら撒いた当事者であることが判明。"
+        }
+      ]
+    },
+    {
+      "firstMentionChapter": 100,
+      "id": "fs_18",
+      "relatedCharacterIds": [
+        "luffy"
+      ],
+      "theme": [
+        "Dの一族",
+        "世界政府・天竜人"
+      ],
+      "title": "モンキー・D・ドラゴンの能力と過去",
+      "updates": [
+        {
+          "chapter": 100,
+          "isResolved": false,
+          "summary": "ローグタウンで突風と雷を起こしルフィを救出。天候や風を操る能力者説が有力。"
+        },
+        {
+          "chapter": 1097,
+          "isResolved": false,
+          "summary": "かつて海軍に所属していたが、そこに正義を見出せず脱退し自勇軍を結成した過去が判明。"
+        }
+      ]
+    },
+    {
+      "firstMentionChapter": 432,
+      "id": "fs_19",
+      "relatedCharacterIds": [
+        "luffy"
+      ],
+      "theme": [
+        "Dの一族",
+        "麦わらの一味"
+      ],
+      "title": "ルフィの母親は誰か",
+      "updates": [
+        {
+          "chapter": 432,
+          "isResolved": false,
+          "summary": "ガープから父親がドラゴンと明かされるも、母親については一切語られていない。"
+        }
+      ]
+    },
+    {
+      "firstMentionChapter": 598,
+      "id": "fs_20",
+      "relatedCharacterIds": [
+        "zoro"
+      ],
+      "theme": [
+        "麦わらの一味"
+      ],
+      "title": "ゾロの左目が閉じている理由",
+      "updates": [
+        {
+          "chapter": 598,
+          "isResolved": false,
+          "summary": "2年間のミホークとの修行を経て、左目に縦の傷を負い閉じた状態で再登場。開眼によるパワーアップ説や単なる代償説が存在。"
+        }
+      ]
+    },
+    {
+      "firstMentionChapter": 937,
+      "id": "fs_21",
+      "relatedCharacterIds": [
+        "zoro"
+      ],
+      "theme": [
+        "麦わらの一味",
+        "神話・歴史"
+      ],
+      "title": "黒刀（こくとう）が成る条件",
+      "updates": [
+        {
+          "chapter": 937,
+          "isResolved": false,
+          "summary": "牛鬼丸が「リューマの秋水は歴戦の末に黒刀に成った」と言及。武装色の覇気だけでは成らない未知の条件があるとされる。"
+        }
+      ]
+    },
+    {
+      "firstMentionChapter": 957,
+      "id": "fs_22",
+      "relatedCharacterIds": [
+        "roger"
+      ],
+      "theme": [
+        "Dの一族",
+        "空白の100年"
+      ],
+      "title": "ロックス・D・ジーベックの正体とゴッドバレー事件",
+      "updates": [
+        {
+          "chapter": 957,
+          "isResolved": false,
+          "summary": "38年前、世界の王を目指したロックス海賊団をガープとロジャーが共闘して壊滅させた。"
+        },
+        {
+          "chapter": 1096,
+          "isResolved": false,
+          "summary": "ゴッドバレーでは天竜人による人間狩り大会が開かれており、ロックス海賊団は奪われた宝を取り返しに襲撃したことが判明。"
+        }
+      ]
+    },
+    {
+      "firstMentionChapter": 1094,
+      "id": "fs_23",
+      "relatedCharacterIds": [],
+      "theme": [
+        "世界政府・天竜人",
+        "エッグヘッド・エルバフ"
+      ],
+      "title": "五老星の正体と悪魔の実（または怪物）の能力",
+      "updates": [
+        {
+          "chapter": 1094,
+          "isResolved": false,
+          "summary": "サターン聖が魔法陣から「牛鬼」の姿で降臨。悪魔の実の名称ではなく妖怪名のみで紹介された。"
+        },
+        {
+          "chapter": 1110,
+          "isResolved": false,
+          "summary": "五老星全員が巨大な妖怪の姿に変身し、不死身に近い再生能力を披露。"
+        }
+      ]
+    },
+    {
+      "firstMentionChapter": 470,
+      "id": "fs_24",
+      "relatedCharacterIds": [],
+      "theme": [
+        "神話・歴史",
+        "空白の100年"
+      ],
+      "title": "月の古代都市「ビルカ」と3つの有翼種族",
+      "updates": [
+        {
+          "chapter": 470,
+          "isResolved": false,
+          "summary": "扉絵連載「エネルのスペース大作戦」にて、月の壁画に羽を持つ3種族（空島人・シャンディア・ビルカ人）が資源不足で青い星へ降りた記録が描かれる。"
+        }
+      ]
+    },
+    {
+      "firstMentionChapter": 474,
+      "id": "fs_25",
+      "relatedCharacterIds": [],
+      "theme": [
+        "神話・歴史"
+      ],
+      "title": "エネルの再登場と月の軍団",
+      "updates": [
+        {
+          "chapter": 474,
+          "isResolved": false,
+          "summary": "方舟マクシムで月（フェアリーヴァース）へ到達したエネルが、古代の機械人形（スペーシー中尉ら）を従えて君臨。"
+        }
+      ]
+    },
+    {
+      "firstMentionChapter": 540,
+      "id": "fs_26",
+      "relatedCharacterIds": [],
+      "theme": [
+        "黒ひげ・四皇"
+      ],
+      "title": "クロコダイルがイワンコフに握られている「弱み」",
+      "updates": [
+        {
+          "chapter": 540,
+          "isResolved": false,
+          "summary": "インペルダウンでイワンコフがクロコダイルのルーキー時代の秘密を握っていると脅迫。元女性説や元奴隷説などが根強い。"
+        }
+      ]
+    },
+    {
+      "firstMentionChapter": 1053,
+      "id": "fs_27",
+      "relatedCharacterIds": [],
+      "theme": [
+        "黒ひげ・四皇"
+      ],
+      "title": "バギーの正体と異常な幸運（Dの一族説・ロックスの息子説）",
+      "updates": [
+        {
+          "chapter": 1053,
+          "isResolved": false,
+          "summary": "クロスギルドのトップ（と誤認され）四皇に就任。最終的にワンピースへ一番乗りするのではという考察も。"
+        }
+      ]
+    },
+    {
+      "firstMentionChapter": 1058,
+      "id": "fs_28",
+      "relatedCharacterIds": [
+        "zoro"
+      ],
+      "theme": [
+        "黒ひげ・四皇"
+      ],
+      "title": "ミホークの過去と「海兵狩り」の異名",
+      "updates": [
+        {
+          "chapter": 1058,
+          "isResolved": false,
+          "summary": "過去に「海兵狩り」と呼ばれていたこと、そしてイム様と同じ二重の瞳（鷹の目）を持つ謎が注目されている。"
+        }
+      ]
+    },
+    {
+      "firstMentionChapter": 24,
+      "id": "fs_29",
+      "relatedCharacterIds": [],
+      "theme": [
+        "麦わらの一味"
+      ],
+      "title": "ウソップの「嘘」がすべて現実になる法則",
+      "updates": [
+        {
+          "chapter": 24,
+          "isResolved": false,
+          "summary": "巨大な金魚、小人族、ケルベロス、3000万ベリーなどカヤについた嘘が次々と実現。残る「8000人の部下」「覇王色の覇気」「勇敢なる海の戦士」の回収が期待される。"
+        }
+      ]
+    },
+    {
+      "firstMentionChapter": 77,
+      "id": "fs_30",
+      "relatedCharacterIds": [],
+      "theme": [
+        "麦わらの一味"
+      ],
+      "title": "ナミの出自と異常な天候感知能力",
+      "updates": [
+        {
+          "chapter": 77,
+          "isResolved": false,
+          "summary": "ベルメールが戦場（オイコット王国）で拾った孤児。本物の両親や故郷の正体は明かされていない。"
+        }
+      ]
+    },
+    {
+      "firstMentionChapter": 353,
+      "id": "fs_31",
+      "relatedCharacterIds": [],
+      "theme": [
+        "麦わらの一味"
+      ],
+      "title": "フランキーの本当の両親（海賊）",
+      "updates": [
+        {
+          "chapter": 353,
+          "isResolved": false,
+          "summary": "「手に負えない」と親である海賊に海に捨てられ、ウォーターセブンに流れ着いた。親がクイーンではないかという考察が有名。"
+        }
+      ]
+    },
+    {
+      "firstMentionChapter": 489,
+      "id": "fs_32",
+      "relatedCharacterIds": [],
+      "theme": [
+        "麦わらの一味"
+      ],
+      "title": "ブルックの「ある王国の護衛戦団団長」時代",
+      "updates": [
+        {
+          "chapter": 489,
+          "isResolved": false,
+          "summary": "ルンバー海賊団に入る前、西の海の「ある王国」で護衛戦団の団長をしていた経歴がある。"
+        }
+      ]
+    },
+    {
+      "firstMentionChapter": 507,
+      "id": "fs_33",
+      "relatedCharacterIds": [
+        "luffy",
+        "roger"
+      ],
+      "theme": [
+        "Dの一族",
+        "神話・歴史"
+      ],
+      "title": "「万物の声を聞く」能力の正体",
+      "updates": [
+        {
+          "chapter": 507,
+          "isResolved": false,
+          "summary": "ロジャーがポーネグリフや海王類の声を聞けた能力。ルフィ、モモの助、おでんも同様に発現。"
+        }
+      ]
+    },
+    {
+      "firstMentionChapter": 818,
+      "id": "fs_34",
+      "relatedCharacterIds": [
+        "roger"
+      ],
+      "theme": [
+        "ひとつなぎの大秘宝"
+      ],
+      "title": "ラフテルの正確な位置と「到達するための条件」",
+      "updates": [
+        {
+          "chapter": 818,
+          "isResolved": false,
+          "summary": "4つの赤いロードポーネグリフが示す4地点の交点に浮かび上がる最後の島。海底・空・エニエスロビー跡地など諸説あり。"
+        }
+      ]
+    },
+    {
+      "firstMentionChapter": 375,
+      "id": "fs_35",
+      "relatedCharacterIds": [],
+      "theme": [
+        "空白の100年",
+        "古代兵器"
+      ],
+      "title": "エニエス・ロビーの「巨大な穴」と「昼の島」の謎",
+      "updates": [
+        {
+          "chapter": 375,
+          "isResolved": false,
+          "summary": "決して夜が来ず、島の下に底なしの巨大な穴が空いている。"
+        },
+        {
+          "chapter": 1089,
+          "isResolved": false,
+          "summary": "ルルシア王国が消滅した跡に全く同じ巨大な穴が出現。エニエス・ロビーも過去に古代兵器で撃たれた跡と推測される。"
+        }
+      ]
+    },
+    {
+      "firstMentionChapter": 490,
+      "id": "fs_36",
+      "relatedCharacterIds": [],
+      "theme": [
+        "神話・歴史"
+      ],
+      "title": "魔の三角地帯（フロリアントライアングル）の巨大な影",
+      "updates": [
+        {
+          "chapter": 490,
+          "isResolved": false,
+          "summary": "スリラーバーク脱出後、霧の奥に島より遥かに巨大な「目を持つ影」が描かれたまま未回収。"
+        }
+      ]
+    },
+    {
+      "firstMentionChapter": 612,
+      "id": "fs_37",
+      "relatedCharacterIds": [],
+      "theme": [
+        "神話・歴史",
+        "エッグヘッド・エルバフ"
+      ],
+      "title": "宝樹アダムと陽樹イブの正体",
+      "updates": [
+        {
+          "chapter": 612,
+          "isResolved": false,
+          "summary": "マリージョアから魚人島まで根を張り太陽光を届ける「陽樹イブ」が登場。"
+        },
+        {
+          "chapter": 1130,
+          "isResolved": false,
+          "summary": "エルバフにそびえ立つ巨大な世界樹が「宝樹アダム」であることが判明。"
+        }
+      ]
+    },
+    {
+      "firstMentionChapter": 1130,
+      "id": "fs_38",
+      "relatedCharacterIds": [
+        "luffy"
+      ],
+      "theme": [
+        "エッグヘッド・エルバフ",
+        "悪魔の実"
+      ],
+      "title": "エルバフの王子ロキと「伝説の悪魔の実」",
+      "updates": [
+        {
+          "chapter": 1130,
+          "isResolved": false,
+          "summary": "父王ハラルドを殺害し、王家に伝わる「伝説の悪魔の実」を食べた罪で磔にされているロキが登場。"
+        }
+      ]
+    },
+    {
+      "firstMentionChapter": 1138,
+      "id": "fs_39",
+      "relatedCharacterIds": [
+        "luffy"
+      ],
+      "theme": [
+        "エッグヘッド・エルバフ",
+        "空白の100年",
+        "神話・歴史"
+      ],
+      "title": "ハーレイ（神典）に記された3つの世界",
+      "updates": [
+        {
+          "chapter": 1138,
+          "isResolved": false,
+          "summary": "エルバフに伝わる神典『ハーレイ』と壁画に、第一・第二・第三の世界の滅亡と再生の予言が描かれていることが判明。"
+        }
+      ]
+    },
+    {
+      "firstMentionChapter": 968,
+      "id": "fs_40",
+      "relatedCharacterIds": [
+        "luffy"
+      ],
+      "theme": [
+        "空白の100年",
+        "古代兵器"
+      ],
+      "title": "「2人の王」が再び出会う日",
+      "updates": [
+        {
+          "chapter": 968,
+          "isResolved": false,
+          "summary": "海王類たちが「ぼくらの王（しらほし）が生まれ、遠い海でもう1人の王が生まれる。今度こそきっとうまくいく」と語っていた。"
+        }
+      ]
+    },
+    {
+      "firstMentionChapter": 524,
+      "id": "fs_41",
+      "relatedCharacterIds": [
+        "robin"
+      ],
+      "theme": [
+        "世界政府・天竜人",
+        "空白の100年"
+      ],
+      "title": "巨大な橋「テキーラウルフ」を700年間作り続ける理由",
+      "updates": [
+        {
+          "chapter": 524,
+          "isResolved": false,
+          "summary": "天竜人の命令で東の海に700年間建設され続けている巨大な橋。海面上昇に備えた避難路・島同士の連結説がある。"
+        }
+      ]
+    },
+    {
+      "firstMentionChapter": 1095,
+      "id": "fs_42",
+      "relatedCharacterIds": [],
+      "theme": [
+        "空白の100年",
+        "世界政府・天竜人"
+      ],
+      "title": "バッカニア族が過去に犯した「大罪」",
+      "updates": [
+        {
+          "chapter": 1095,
+          "isResolved": false,
+          "summary": "巨人族の血を引くバーソロミュー・くまの一族。過去に世界政府に対して大罪を犯したとされ滅ぼされた。"
+        }
+      ]
+    },
+    {
+      "firstMentionChapter": 1023,
+      "id": "fs_43",
+      "relatedCharacterIds": [],
+      "theme": [
+        "空白の100年",
+        "神話・歴史"
+      ],
+      "title": "ルナーリア族が「赤い土の大陸」に住んでいた過去",
+      "updates": [
+        {
+          "chapter": 1023,
+          "isResolved": false,
+          "summary": "かつて「神の国」と呼ばれたレッドラインの上に住んでいた発火能力を持つ種族。天竜人に滅ぼされたとされる。"
+        }
+      ]
+    },
+    {
+      "firstMentionChapter": 1055,
+      "id": "fs_44",
+      "relatedCharacterIds": [],
+      "theme": [
+        "古代兵器",
+        "空白の100年"
+      ],
+      "title": "ワノ国の開国と「富士山の壁」を壊す意味",
+      "updates": [
+        {
+          "chapter": 1055,
+          "isResolved": false,
+          "summary": "ワノ国を開国することは、国を囲む巨大な壁を壊して地下に眠る古代兵器プルトンを解き放つことを意味すると判明。"
+        }
+      ]
+    },
+    {
+      "firstMentionChapter": 761,
+      "id": "fs_45",
+      "relatedCharacterIds": [],
+      "theme": [
+        "世界政府・天竜人",
+        "悪魔の実"
+      ],
+      "title": "ドフラミンゴが知る「マリージョアの国宝」",
+      "updates": [
+        {
+          "chapter": 761,
+          "isResolved": false,
+          "summary": "存在するだけで世界を揺るがす国宝。オペオペの実の「人格移植」があれば世界の実権を握れたとドフラミンゴが発言。"
+        }
+      ]
+    },
+    {
+      "firstMentionChapter": 1081,
+      "id": "fs_46",
+      "relatedCharacterIds": [
+        "teach"
+      ],
+      "theme": [
+        "黒ひげ・四皇"
+      ],
+      "title": "青キジ（クザン）が黒ひげ海賊団に入った真の目的",
+      "updates": [
+        {
+          "chapter": 1081,
+          "isResolved": false,
+          "summary": "十番船船長として加入し恩師ガープと激突。SWORDの潜入捜査説や独自の正義説が議論されている。"
+        }
+      ]
+    },
+    {
+      "firstMentionChapter": 1080,
+      "id": "fs_47",
+      "relatedCharacterIds": [],
+      "theme": [
+        "世界政府・天竜人"
+      ],
+      "title": "「SWORD（ソード）」の真の目的と海軍分裂",
+      "updates": [
+        {
+          "chapter": 1080,
+          "isResolved": false,
+          "summary": "辞表を提出済みの海軍機密特殊部隊。世界政府の命令に縛られず四皇とも戦える組織であり、最終章での海軍分裂の鍵とされる。"
+        }
+      ]
+    },
+    {
+      "firstMentionChapter": 968,
+      "id": "fs_48",
+      "relatedCharacterIds": [
+        "roger"
+      ],
+      "theme": [
+        "ひとつなぎの大秘宝",
+        "空白の100年"
+      ],
+      "title": "ロジャーが「早すぎた」と言った理由",
+      "updates": [
+        {
+          "chapter": 968,
+          "isResolved": false,
+          "summary": "ラフテルに到達したロジャーが「おれ達は早すぎたんだ」と発言。しらほし（ポセイドン）の誕生時期がまだ来ていなかったためとされる。"
+        }
+      ]
+    },
+    {
+      "firstMentionChapter": 1,
+      "id": "fs_49",
+      "relatedCharacterIds": [
+        "luffy"
+      ],
+      "theme": [
+        "麦わらの一味"
+      ],
+      "title": "「麦わらの一味」最後の10人目の仲間は誰か",
+      "updates": [
+        {
+          "chapter": 1,
+          "isResolved": false,
+          "summary": "ルフィが「まずは仲間集めだ。10人はほしいな」と発言。現在ルフィを除き9人。ビビ再合流説、ヤマト説、ボニー説、ロキ説などが有力。"
+        }
+      ]
+    },
+    {
+      "firstMentionChapter": 576,
+      "id": "fs_50",
+      "relatedCharacterIds": [
+        "luffy"
+      ],
+      "theme": [
+        "ひとつなぎの大秘宝",
+        "世界政府・天竜人"
+      ],
+      "title": "最終章の「巨大な戦い」と世界政府の崩壊",
+      "updates": [
+        {
+          "chapter": 576,
+          "isResolved": false,
+          "summary": "白ひげが死の間際に「誰かがあの宝を見つけた時、世界はひっくり返る。世界中を巻き込む巨大な戦いが起きる」と予言。"
+        }
+      ]
+    }
+  ]
+}
