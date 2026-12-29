@@ -550,6 +550,58 @@ button.lock-badge:active{background:var(--gold-soft);color:var(--ink)}
   main:has(> .detail-top) > .section:nth-of-type(3){grid-column:2;grid-row:3}
   main:has(> .detail-top) .card-list{grid-template-columns:minmax(0,1fr)}
 }
+
+/* ---------- 強さチャート ---------- */
+.power-arc-row{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 12px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.power-arc-row::-webkit-scrollbar{display:none}
+.power-arc-chip{flex:0 0 auto;background:var(--card);border:1px solid var(--line-dark);border-radius:999px;
+  padding:8px 16px;font-size:13px;font-weight:700;color:var(--sub);min-height:var(--tap);white-space:nowrap}
+.power-arc-chip[aria-pressed="true"]{background:linear-gradient(180deg,#E8C96A,#C9A227);border-color:var(--gold);color:#3A2A05;
+  box-shadow:0 2px 8px rgba(184,134,11,.35)}
+.power-card{background:var(--card);border:1px solid var(--line-dark);border-radius:14px;padding:16px;margin-bottom:16px;
+  box-shadow:0 2px 10px rgba(44,34,30,.07)}
+.power-card h2{font-family:var(--serif);font-size:17px;margin:0 0 12px;letter-spacing:.06em}
+.power-compare{display:flex;align-items:stretch;gap:8px}
+.power-compare .side{flex:1 1 0;min-width:0;border:1.5px solid;border-radius:10px;padding:8px 10px;background:#FFFDF6}
+.power-compare .side.a{border-color:var(--crimson)}
+.power-compare .side.b{border-color:#2C4A73}
+.power-compare .side .who{font-size:10.5px;font-weight:700;letter-spacing:.14em}
+.power-compare .side.a .who{color:var(--crimson)}
+.power-compare .side.b .who{color:#2C4A73}
+.power-compare select{width:100%;border:none;background:none;font-size:16px;font-weight:700;padding:2px 0;min-height:36px;
+  text-overflow:ellipsis}
+.power-compare .aff{font-size:11.5px;color:var(--sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.power-swap{flex:0 0 auto;align-self:center;width:44px;height:44px;border-radius:50%;border:1px solid var(--gold);
+  background:var(--gold-soft);color:#6B4E05;font-size:17px;font-weight:700}
+.power-chart{display:block;width:100%;max-width:520px;height:auto;margin:8px auto 0}
+.power-legend{display:flex;gap:8px;flex-wrap:wrap;margin-top:4px}
+.power-legend .item{flex:1 1 140px;display:flex;align-items:center;gap:8px;border:1px solid var(--line);
+  border-radius:8px;padding:8px 12px;font-size:13px;font-weight:700;min-width:0}
+.power-legend .dot{flex:0 0 auto;width:11px;height:11px;border-radius:50%}
+.power-legend .total{margin-left:auto;font-family:var(--mono);font-size:15px}
+.power-note{border-top:1px dashed var(--line-dark);padding:10px 2px 0;margin-top:12px;font-size:13px}
+.power-note .nm{font-weight:700;font-family:var(--serif)}
+.power-note p{margin:2px 0 0;color:var(--sub)}
+.power-disclaimer{font-size:12px;color:var(--sub);margin:0 0 16px}
+.power-rank-row{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:var(--card);
+  border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin-bottom:8px;min-height:56px}
+.power-rank-row.picked-a{border-color:var(--crimson);box-shadow:inset 3px 0 0 var(--crimson)}
+.power-rank-row.picked-b{border-color:#2C4A73;box-shadow:inset 3px 0 0 #2C4A73}
+.power-rank-num{flex:0 0 auto;width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  font-family:var(--mono);font-weight:700;font-size:15px;background:var(--gold-soft);color:#6B4E05;border:1px solid var(--gold)}
+.power-rank-num.top1{background:linear-gradient(180deg,#E8C96A,#C9A227);color:#3A2A05}
+.power-rank-main{flex:1 1 auto;min-width:0;display:block}
+.power-rank-name,.power-rank-aff{display:block}
+.power-rank-bar{display:block}
+.power-rank-name{font-weight:700;font-size:14.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.power-rank-name .badge{font-size:10px;font-weight:700;border-radius:4px;padding:1px 5px;margin-left:6px;color:#fff;vertical-align:2px}
+.power-rank-name .badge.a{background:var(--crimson)}
+.power-rank-name .badge.b{background:#2C4A73}
+.power-rank-aff{font-size:11.5px;color:var(--sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.power-rank-bar{height:8px;border-radius:4px;background:#EFE7D3;margin-top:5px;overflow:hidden}
+.power-rank-bar i{display:block;height:100%;border-radius:4px;background:linear-gradient(90deg,var(--gold),var(--crimson))}
+.power-rank-total{flex:0 0 auto;text-align:right;font-family:var(--mono);font-weight:700;font-size:17px}
+.power-rank-total small{display:block;font-size:9.5px;color:var(--sub);letter-spacing:.14em;font-family:var(--sans)}
 </style>
 <link rel="manifest" href="./manifest.json">
 <link rel="apple-touch-icon" href="./icon-192.png">
@@ -591,6 +643,10 @@ button.lock-badge:active{background:var(--gold-soft);color:var(--ink)}
     <button type="button" role="tab" data-tab="foreshadowings" aria-selected="false">
       <svg viewBox="0 0 24 24"><path d="M6 3.5h12v17l-6-4.2-6 4.2Z"/><path d="M9.5 8h5M9.5 11.5h5"/></svg>
       伏線・考察
+    </button>
+    <button type="button" role="tab" data-tab="power" aria-selected="false">
+      <svg viewBox="0 0 24 24"><polygon points="12,3 19.8,7.5 19.8,16.5 12,21 4.2,16.5 4.2,7.5"/><polygon points="12,7.5 16,9.8 16,14.2 12,16.5 8,14.2 8,9.8"/><circle cx="12" cy="12" r="1.4"/></svg>
+      強さ
     </button>
     <button type="button" role="tab" data-tab="memos" aria-selected="false">
       <svg viewBox="0 0 24 24"><path d="M5 4.5A1.5 1.5 0 0 1 6.5 3H19v15H6.7A1.7 1.7 0 0 0 5 19.7Z"/><path d="M5 18V4.5M8.5 7.5h7M8.5 11h5"/></svg>
@@ -1446,7 +1502,8 @@ var state = {
   charQuery:"", charFilter:"all", charView:"list", charClosedFactions:{},
   fruitQuery:"", fruitFilter:"all",
   foreSegment:"all", foreTheme:"all",
-  memoSort:"new", memoFilter:"all", memoQuery:""
+  memoSort:"new", memoFilter:"all", memoQuery:"",
+  powerArcId:null, powerA:"luffy", powerB:null
 };
 /* GitHubパック（相対パス、無ければ公開サイトの絶対URL）の一覧と取り込み状態。
    マイメモタブを開いたときに一度だけ取得し、以後は画面遷移しても保持する。 */
@@ -1477,6 +1534,8 @@ function render(scrollTop){
     mainEl.innerHTML = fruitsHTML();
   }else if(state.tab === "foreshadowings"){
     mainEl.innerHTML = foreshadowingsHTML();
+  }else if(state.tab === "power"){
+    mainEl.innerHTML = powerHTML();
   }else{
     mainEl.innerHTML = memosHTML();
   }
@@ -3635,6 +3694,409 @@ function resetToSampleData(){
   );
 }
 
+/* ---------- ⑤ 強さチャート＋強さランキング ----------
+   編ごとに変わる「考察値」（公式の強さ順位ではない）。
+   ネタバレ防止：
+   - 編タブは読了ライン（currentChapter）までに始まった編だけ表示する。
+   - キャラは初登場話数が読了ライン以下の者だけ表示する。
+   - 各レコードには「その強さの描写が読める話数（from）」を持たせ、
+     from が読了ラインより先のレコードは使わず、それ以前のレコードへ
+     フォールバックする（編の途中でも先の展開を漏らさない）。
+   - 名前・所属・根拠メモもレコード時点のものを使う（未来の所属や
+     能力名を先に出さない）。「覇気」という概念名は第597話で
+     説明されるまでは軸ラベルを「気迫」と表示する。
+   レコード形式：[編index, from話数, 攻撃, 防御, 速度, 覇気, 悪魔の実, 経験,
+                  所属, 根拠メモ, 名前上書き(任意)]
+   編indexは POWER_ARCS（章マスタと同じ区分）の並び。 */
+var POWER_ARCS = [
+  { id:"arc_east_blue",     name:"東の海編",               start:1,    end:100 },
+  { id:"arc_alabasta",      name:"アラバスタ編",           start:101,  end:217 },
+  { id:"arc_skypiea",       name:"空島編",                 start:218,  end:302 },
+  { id:"arc_water7",        name:"ウォーターセブン編",     start:303,  end:441 },
+  { id:"arc_thriller_bark", name:"スリラーバーク編",       start:442,  end:489 },
+  { id:"arc_summit_war",    name:"頂上戦争編",             start:490,  end:597 },
+  { id:"arc_fishman_island",name:"魚人島編",               start:598,  end:653 },
+  { id:"arc_punk_hazard",   name:"パンクハザード編",       start:654,  end:699 },
+  { id:"arc_dressrosa",     name:"ドレスローザ編",         start:700,  end:801 },
+  { id:"arc_zou",           name:"ゾウ編",                 start:802,  end:824 },
+  { id:"arc_whole_cake",    name:"ホールケーキアイランド編", start:825,  end:902 },
+  { id:"arc_levely",        name:"世界会議（レヴェリー）編", start:903,  end:908 },
+  { id:"arc_wano",          name:"ワノ国編",               start:909,  end:1057 },
+  { id:"arc_egghead",       name:"エッグヘッド編",         start:1058, end:1125 },
+  { id:"arc_elbaf",         name:"エルバフ編",             start:1126, end:9999 }
+];
+var POWER_AXES = ["攻撃","防御","速度","覇気","悪魔の実","経験"];
+var POWER_CHARS = [
+{ id:"luffy", name:"モンキー・D・ルフィ", debut:1, records:[
+  [0,1,45,42,50,20,48,15,"麦わらの一味（船長）","ゴムゴムの実の伸縮打撃で東の海の海賊たちを倒した。"],
+  [1,180,55,50,58,25,55,25,"麦わらの一味（船長）","クロコダイルとの死闘を経て打撃と耐久が伸びた。"],
+  [2,280,62,55,62,28,60,32,"麦わらの一味（船長）","エネル戦でゴムの特性と機転を活かした。"],
+  [3,387,72,60,80,35,70,40,"麦わらの一味（船長）","ギア2で速度と打撃が跳ね上がった。ギア3も習得した。"],
+  [5,550,76,64,82,45,72,48,"麦わらの一味（船長）","頂上戦争に参戦した。覇王色の片鱗は見せたが、大将・四皇級には及ばない。"],
+  [6,634,84,74,86,72,78,58,"麦わらの一味（船長）","2年の修行で武装色・見聞色を習得し、ギア2とギア3を使いこなす。"],
+  [8,784,90,82,84,78,88,64,"麦わらの一味（船長）","ギア4「バウンドマン」でドフラミンゴを圧倒した。"],
+  [10,895,92,84,92,84,90,70,"麦わらの一味（船長）","カタクリ戦で見聞色が研ぎ澄まされ、ギア4スネイクマンを披露した。"],
+  [12,1010,95,88,92,93,92,76,"麦わらの一味（船長）","覇王色を纏う打撃を身につけ、カイドウと渡り合う。"],
+  [12,1044,99,92,95,96,99,80,"麦わらの一味（船長）","ギア5で自由な戦い方を手に入れ、カイドウを撃破した。"],
+  [12,1053,99,92,95,96,99,81,"四皇／麦わらの一味（船長）","ワノ国での決戦を経て、四皇の一角として報じられた。"],
+  [13,1058,99,92,95,96,99,82,"四皇／麦わらの一味（船長）","エッグヘッドでもギア5で戦う。"]
+]},
+{ id:"zoro", name:"ロロノア・ゾロ", debut:3, records:[
+  [0,3,48,40,45,25,0,30,"麦わらの一味（戦闘員）","三刀流の剣士。「海賊狩りのゾロ」と恐れられた。"],
+  [1,195,58,48,52,30,0,38,"麦わらの一味（戦闘員）","ダズ・ボーネス戦で鉄を斬る境地に至った。"],
+  [2,280,64,54,58,34,0,44,"麦わらの一味（戦闘員）","空島で斬撃の威力を高めた。"],
+  [3,417,74,62,66,42,0,52,"麦わらの一味（戦闘員）","阿修羅を披露し、カクを倒した。"],
+  [4,485,78,70,68,48,0,58,"麦わらの一味（戦闘員）","くまの前でルフィのダメージをすべて引き受けた。"],
+  [6,634,86,76,76,76,0,66,"麦わらの一味（戦闘員）","2年の修行で武装色を纏う斬撃を習得した。"],
+  [8,778,90,80,78,82,0,72,"麦わらの一味（戦闘員）","ピーカを両断した。"],
+  [12,1035,96,86,84,94,0,80,"麦わらの一味（戦闘員）","閻魔と覇王色を纏う斬撃でキングを倒した。"],
+  [13,1058,97,87,85,95,0,82,"麦わらの一味（戦闘員）","エッグヘッドでも一味の戦闘を担う。"]
+]},
+{ id:"nami", name:"ナミ", debut:8, records:[
+  [0,8,22,20,38,12,0,35,"アーロン一味","天候を読む航海術に長ける。"],
+  [0,94,24,22,40,14,0,38,"麦わらの一味（航海士）","アーロン一味から解放され、麦わらの一味の航海士となった。"],
+  [1,190,38,30,44,16,0,42,"麦わらの一味（航海士）","クリマ・タクトで天候を操る戦い方を確立した。"],
+  [3,405,48,38,50,22,0,50,"麦わらの一味（航海士）","パーフェクト・クリマ・タクトでカリファを倒した。"],
+  [6,634,58,46,56,30,0,60,"麦わらの一味（航海士）","ソーサリー・クリマ・タクトで天候操作が進化した。"],
+  [10,890,66,50,58,36,50,66,"麦わらの一味（航海士）","ゼウスを従え、雷雲を操る力を得た。"],
+  [12,1010,70,54,60,40,58,72,"麦わらの一味（航海士）","ワノ国でも天候と雷で戦線を支える。"]
+]},
+{ id:"usopp", name:"ウソップ", debut:23, records:[
+  [0,23,30,24,40,15,0,22,"麦わらの一味（狙撃手）","パチンコの狙撃と機転で戦う。"],
+  [1,190,38,30,46,18,0,30,"麦わらの一味（狙撃手）","アラバスタで狙撃と嘘を活かして戦った。"],
+  [3,370,46,36,52,24,0,40,"麦わらの一味（狙撃手）","そげキングとして狙撃で貢献した。"],
+  [4,470,50,40,54,28,0,46,"麦わらの一味（狙撃手）","ネガティブな性格を活かしてペローナを退けた。"],
+  [6,634,60,48,60,40,0,56,"麦わらの一味（狙撃手）","ポップグリーンを操る戦い方を習得した。"],
+  [8,758,64,50,62,62,0,62,"麦わらの一味（狙撃手）","見聞色の片鱗で遠くのシュガーを狙撃した。"],
+  [12,980,68,54,64,66,0,68,"麦わらの一味（狙撃手）","ワノ国でも狙撃で一味を支える。"]
+]},
+{ id:"sanji", name:"サンジ", debut:43, records:[
+  [0,43,46,38,52,22,0,28,"麦わらの一味（コック）","蹴り技で戦うコック。"],
+  [1,190,54,44,60,26,0,34,"麦わらの一味（コック）","アラバスタで蹴り技の冴えを見せた。"],
+  [2,280,60,50,66,30,0,40,"麦わらの一味（コック）","空島でも機転と蹴りで戦った。"],
+  [3,415,70,58,74,38,0,48,"麦わらの一味（コック）","悪魔風脚を習得し、ジャブラを倒した。"],
+  [6,634,82,70,88,74,0,58,"麦わらの一味（コック）","空中歩行と武装色を習得した。"],
+  [10,863,86,74,92,78,0,64,"麦わらの一味（コック）","ビッグ・マム海賊団の中で機転と速度を見せた。"],
+  [12,1028,93,88,94,84,0,72,"麦わらの一味（コック）","血統因子の力が目覚めて耐久と速度が上がり、クイーンを倒した。"],
+  [13,1058,94,89,95,85,0,74,"麦わらの一味（コック）","エッグヘッドでも一味の戦闘を担う。"]
+]},
+{ id:"chopper", name:"トニートニー・チョッパー", debut:134, records:[
+  [1,152,40,38,42,15,45,20,"麦わらの一味（船医）","ヒトヒトの実の能力者。ランブルボールで変形する。"],
+  [3,406,58,55,48,20,62,28,"麦わらの一味（船医）","巨大化して暴走し、圧倒的な力を見せた。"],
+  [6,634,68,62,58,35,72,40,"麦わらの一味（船医）","怪物強化を制御できるようになった。"],
+  [12,1005,72,66,60,40,76,48,"麦わらの一味（船医）","クイーンのウイルスへの対抗薬を作り、戦線を支えた。"]
+]},
+{ id:"robin", name:"ニコ・ロビン", debut:114, records:[
+  [1,114,52,40,48,20,60,55,"バロックワークス副社長","ハナハナの実で体の一部を自在に生やす。","ミス・オールサンデー"],
+  [2,218,56,44,52,24,64,58,"麦わらの一味（考古学者）","空島で一味として戦った。"],
+  [3,390,60,48,54,28,68,62,"麦わらの一味（考古学者）","エニエス・ロビーでの一件を経て一味に戻った。"],
+  [6,634,70,58,62,45,76,70,"麦わらの一味（考古学者）","巨大な手足を生やす戦い方を習得した。"],
+  [12,1021,78,66,66,55,86,78,"麦わらの一味（考古学者）","デーモニオ・フルールでブラックマリアを倒した。"]
+]},
+{ id:"franky", name:"フランキー", debut:329, records:[
+  [3,329,62,68,45,25,0,50,"フランキー一家棟梁","サイボーグの体と内蔵武器で戦う。"],
+  [3,435,66,72,48,28,0,54,"麦わらの一味（船大工）","麦わらの一味の船大工となった。"],
+  [6,634,76,82,55,40,0,62,"麦わらの一味（船大工）","フランキー将軍などの新兵器を開発した。"],
+  [8,775,80,86,58,45,0,68,"麦わらの一味（船大工）","セニョール・ピンクとの男の勝負を制した。"],
+  [12,1010,84,88,60,50,0,74,"麦わらの一味（船大工）","ワノ国でも兵器と装甲で戦う。"]
+]},
+{ id:"brook", name:"ブルック", debut:442, records:[
+  [4,442,58,42,72,30,55,60,"麦わらの一味（音楽家）","ヨミヨミの実で蘇った骨の剣士。素早い剣技を使う。"],
+  [6,634,68,50,80,45,65,66,"麦わらの一味（音楽家）","魂の力を操る戦い方を習得した。"],
+  [10,860,72,54,84,52,72,72,"麦わらの一味（音楽家）","ビッグ・マムの前でも臆せず立ち回った。"],
+  [12,980,76,58,86,56,76,76,"麦わらの一味（音楽家）","ワノ国でも剣と魂の力で戦う。"]
+]},
+{ id:"jinbe", name:"ジンベエ", debut:528, records:[
+  [5,528,82,80,70,70,0,78,"元王下七武海","魚人空手の使い手。頂上戦争でルフィを支えた。"],
+  [6,634,84,82,72,74,0,80,"タイヨウの海賊団船長","魚人島で一味と共に戦った。"],
+  [10,863,88,86,74,80,0,84,"麦わらの一味","ビッグ・マム海賊団を離脱し、一味入りを宣言した。"],
+  [12,976,90,88,76,84,0,86,"麦わらの一味（操舵手）","ワノ国で正式に合流し、フーズ・フーを倒した。"],
+  [13,1058,91,89,77,85,0,87,"麦わらの一味（操舵手）","エッグヘッドでも一味を支える。"]
+]},
+{ id:"shanks", name:"シャンクス", debut:1, records:[
+  [0,1,88,80,82,95,0,85,"赤髪海賊団船長","海王類を睨みだけで退けた。"],
+  [5,579,96,90,92,99,0,92,"四皇／赤髪海賊団船長","頂上戦争を終わらせるべく現れた四皇。"],
+  [13,1079,98,92,96,100,0,94,"四皇／赤髪海賊団船長","神避でキッド海賊団を一撃で沈めた。"]
+]},
+{ id:"mihawk", name:"ジュラキュール・ミホーク", debut:50, records:[
+  [0,50,92,78,80,85,0,88,"王下七武海","世界一の大剣豪。ゾロを圧倒した。"],
+  [5,550,95,84,86,90,0,92,"王下七武海","頂上戦争で白ひげとの距離を測る斬撃を放った。"],
+  [13,1058,96,86,88,92,0,94,"クロスギルド","七武海制度の廃止後、クロスギルドに名を連ねた。"]
+]},
+{ id:"smoker", name:"スモーカー", debut:97, records:[
+  [0,97,58,55,55,30,62,45,"海軍大佐","モクモクの実の煙人間。ルフィを追う。"],
+  [1,217,60,57,57,34,64,48,"海軍准将","アラバスタの一件の後、昇進した。"],
+  [7,659,76,72,72,68,76,62,"海軍中将","パンクハザードで武装色を駆使して戦った。"]
+]},
+{ id:"arlong", name:"アーロン", debut:69, untilArc:0, records:[
+  [0,69,52,48,45,18,0,40,"アーロン一味船長","魚人の腕力で東の海の一帯を支配した。"]
+]},
+{ id:"buggy", name:"バギー", debut:9, records:[
+  [0,9,35,30,40,15,45,38,"バギー海賊団船長","バラバラの実で体を切り離す。"],
+  [5,550,42,38,48,22,52,48,"脱獄囚","頂上戦争で名を上げた。"],
+  [8,700,45,40,50,25,55,52,"王下七武海","七武海入りが報じられた。"],
+  [13,1058,48,42,52,28,58,60,"四皇／クロスギルド","四皇として報じられた。"]
+]},
+{ id:"crocodile", name:"クロコダイル", debut:126, records:[
+  [1,126,72,60,62,45,80,70,"王下七武海","スナスナの実で砂を操り、アラバスタを支配しようとした。"],
+  [5,550,76,64,66,52,84,74,"元王下七武海","頂上戦争でミホークやドフラミンゴと渡り合った。"],
+  [13,1058,80,68,68,58,86,80,"クロスギルド","クロスギルドを立ち上げた。"]
+]},
+{ id:"ace", name:"ポートガス・D・エース", debut:154, untilArc:5, records:[
+  [1,154,74,62,70,55,82,55,"白ひげ海賊団二番隊隊長","メラメラの実の「火拳」。"],
+  [3,440,78,66,72,60,86,60,"白ひげ海賊団二番隊隊長","黒ひげと対決し、敗れた。"],
+  [5,550,80,68,74,65,88,62,"白ひげ海賊団二番隊隊長","頂上戦争で処刑台から救出された。"]
+]},
+{ id:"enel", name:"エネル", debut:254, untilArc:2, records:[
+  [2,254,78,55,85,70,90,50,"空島の神","ゴロゴロの実とマントラで空島を支配した。"]
+]},
+{ id:"teach", name:"マーシャル・D・ティーチ", debut:223, records:[
+  [2,234,70,68,55,50,85,65,"黒ひげ海賊団船長","ヤミヤミの実で能力者を無力化する。"],
+  [5,550,78,74,60,60,90,72,"王下七武海","頂上戦争に現れた。"],
+  [5,577,88,80,62,65,97,74,"黒ひげ海賊団船長","白ひげの能力を奪い、二つの実の力を得た。"],
+  [9,820,92,86,68,78,98,82,"四皇／黒ひげ海賊団船長","四皇の一人として報じられた。"],
+  [13,1063,94,88,70,84,99,86,"四皇／黒ひげ海賊団船長","ローと対決し、勝利した。"]
+]},
+{ id:"whitebeard", name:"エドワード・ニューゲート", debut:234, untilArc:5, records:[
+  [2,234,97,92,78,95,98,95,"白ひげ海賊団船長","「世界最強の男」と呼ばれる四皇。"],
+  [5,550,96,88,74,94,98,96,"四皇／白ひげ海賊団船長","病を抱えながら、頂上戦争で圧倒的な力を見せた。"]
+]},
+{ id:"garp", name:"モンキー・D・ガープ", debut:431, records:[
+  [3,431,90,86,80,92,0,90,"海軍中将","ルフィの祖父。「海軍の英雄」と呼ばれる。"],
+  [5,550,91,87,80,93,0,92,"海軍中将","頂上戦争に参戦した。"],
+  [13,1080,92,88,82,94,0,94,"海軍中将","ハチノスで黒ひげ海賊団と戦った。"]
+]},
+{ id:"lucci", name:"ロブ・ルッチ", debut:327, records:[
+  [3,327,76,70,82,45,78,60,"CP9","ネコネコの実モデル豹。六式の達人。"],
+  [8,801,84,78,88,72,84,68,"CP0","CP0として再登場した。"],
+  [13,1069,90,84,92,82,94,74,"CP0","覚醒した姿でルフィと再戦した。"]
+]},
+{ id:"kuzan", name:"クザン（青雉）", debut:319, records:[
+  [3,319,90,86,84,88,94,82,"海軍大将","ヒエヒエの実で海を凍らせる大将。"],
+  [5,550,91,87,85,89,95,84,"海軍大将","頂上戦争で白ひげ海賊団と戦った。"],
+  [7,699,92,88,86,90,96,86,"元海軍大将","海軍を去り、独自に動いている。"],
+  [13,1081,93,89,87,92,97,88,"黒ひげ海賊団","黒ひげ海賊団の一員としてガープと対峙した。"]
+]},
+{ id:"moria", name:"ゲッコー・モリア", debut:449, records:[
+  [4,449,68,60,50,40,78,65,"王下七武海","カゲカゲの実で影を操り、ゾンビ軍団を作った。"],
+  [5,550,66,58,48,38,76,66,"王下七武海","頂上戦争で敗北を重ねた。"],
+  [12,925,64,56,46,36,74,68,"元王下七武海","ハチノスで黒ひげ海賊団と対峙した。"]
+]},
+{ id:"kuma", name:"バーソロミュー・くま", debut:473, records:[
+  [4,473,84,82,78,60,88,70,"王下七武海","ニキュニキュの実で一味を各地へ飛ばした。"],
+  [5,550,85,83,78,58,88,70,"王下七武海","人間兵器パシフィスタとして参戦した。"],
+  [13,1103,86,84,80,62,90,72,"元王下七武海","エッグヘッドへ向かい、ボニーたちを守った。"]
+]},
+{ id:"hancock", name:"ボア・ハンコック", debut:516, records:[
+  [5,519,80,72,78,82,84,66,"王下七武海／九蛇海賊団船長","メロメロの実と覇王色を持つ女帝。"],
+  [13,1059,84,76,82,88,88,72,"元王下七武海／九蛇海賊団船長","黒ひげの襲撃を退けさせた。"]
+]},
+{ id:"doflamingo", name:"ドンキホーテ・ドフラミンゴ", debut:233, untilArc:8, records:[
+  [5,550,84,76,80,84,88,78,"王下七武海","イトイトの実で人を操る。"],
+  [8,700,88,80,84,88,92,82,"王下七武海／ドンキホーテファミリー","鳥カゴでドレスローザを支配した。"],
+  [8,801,80,74,76,84,92,82,"元王下七武海","敗北し、海軍に捕らえられた。"]
+]},
+{ id:"kid", name:"ユースタス・キッド", debut:498, records:[
+  [5,498,68,60,62,55,72,40,"キッド海賊団船長","磁力を操る能力者。シャボンディ諸島で暴れた。"],
+  [7,677,76,68,68,66,80,52,"キッド海賊団船長","新世界で名を上げ、同盟を結んだ。"],
+  [12,1030,88,80,76,84,92,64,"キッド海賊団船長","覚醒した磁力でビッグ・マムと戦った。"],
+  [13,1079,89,81,77,85,93,66,"キッド海賊団船長","シャンクスに敗れ、海賊団は壊滅した。"]
+]},
+{ id:"law", name:"トラファルガー・ロー", debut:498, records:[
+  [5,498,66,58,70,52,80,48,"ハートの海賊団船長","オペオペの実で空間を支配する。"],
+  [7,659,78,68,78,70,88,60,"王下七武海","パンクハザードでスモーカーやヴェルゴと戦った。"],
+  [8,700,82,72,80,76,90,66,"王下七武海","ドフラミンゴと対決した。"],
+  [12,1030,90,80,84,86,96,74,"ハートの海賊団船長","覚醒した能力でビッグ・マムと戦った。"],
+  [13,1063,91,81,85,87,97,76,"ハートの海賊団船長","黒ひげに敗れたが、ベポに助けられた。"]
+]},
+{ id:"sakazuki", name:"サカズキ（赤犬）", debut:550, records:[
+  [5,550,94,90,80,90,96,84,"海軍大将","マグマグの実で白ひげ海賊団と戦った。"],
+  [6,650,95,91,81,91,97,88,"海軍元帥","元帥となり、本部を新世界へ移した。"],
+  [13,1058,96,92,82,92,98,90,"海軍元帥","海軍を率いる元帥として構える。"]
+]},
+{ id:"borsalino", name:"ボルサリーノ（黄猿）", debut:504, records:[
+  [5,504,90,84,98,86,94,80,"海軍大将","ピカピカの実で光の速度で動く。"],
+  [13,1085,92,86,99,89,96,84,"海軍大将","エッグヘッドでルフィたちと戦った。"]
+]},
+{ id:"rayleigh", name:"シルバーズ・レイリー", debut:500, records:[
+  [5,501,92,86,88,96,0,95,"元ロジャー海賊団副船長","「冥王」と呼ばれる覇気の達人。"],
+  [5,597,92,86,88,96,0,95,"元ロジャー海賊団副船長","ルフィに覇気の基礎を教えた。"],
+  [13,1059,93,87,89,97,0,96,"元ロジャー海賊団副船長","女ヶ島で黒ひげを退かせた。"]
+]},
+{ id:"fujitora", name:"藤虎", debut:701, records:[
+  [8,701,90,86,82,88,94,80,"海軍大将","重力を操る能力者。ドレスローザに現れた。"],
+  [11,903,91,87,83,89,95,82,"海軍大将","世界会議の護衛を務めた。"]
+]},
+{ id:"sabo", name:"サボ", debut:794, records:[
+  [8,794,84,76,84,80,88,62,"革命軍参謀総長","メラメラの実を継ぎ、藤虎と渡り合った。"],
+  [12,956,88,80,88,85,92,68,"革命軍参謀総長","世界会議での戦いが報じられた。"],
+  [13,1085,90,82,90,88,94,72,"革命軍参謀総長","エッグヘッドの真相を持ち帰った。"]
+]},
+{ id:"katakuri", name:"シャーロット・カタクリ", debut:860, records:[
+  [10,860,90,84,92,92,90,78,"ビッグ・マム海賊団将星","見聞色で未来を視る。ルフィと死闘を繰り広げた。"]
+]},
+{ id:"bigmom", name:"シャーロット・リンリン", debut:827, records:[
+  [10,827,96,95,78,94,96,88,"四皇／ビッグ・マム海賊団船長","ソルソルの実で魂を操る四皇。"],
+  [12,1010,97,96,80,95,97,90,"四皇／ビッグ・マム海賊団船長","ワノ国でキッド・ローと戦った。"]
+]},
+{ id:"kaido", name:"カイドウ", debut:923, records:[
+  [12,923,98,97,84,96,97,90,"四皇／百獣海賊団総督","「最強の生物」と呼ばれる四皇。ルフィを一撃で沈めた。"],
+  [12,1044,99,98,88,98,98,92,"四皇／百獣海賊団総督","ギア5のルフィと死闘の末に敗れた。"]
+]}
+];
+function powerVisibleArcs(){
+  return POWER_ARCS.filter(function(a){ return a.start <= currentChapter(); });
+}
+function powerRecordFor(c, arcIdx){
+  if(c.debut > currentChapter()) return null;
+  if(c.debut > POWER_ARCS[arcIdx].end) return null;
+  if(typeof c.untilArc === "number" && arcIdx > c.untilArc) return null;
+  var best = null;
+  c.records.forEach(function(r){
+    if(r[0] <= arcIdx && r[1] <= currentChapter()) best = r;
+  });
+  if(!best) return null;
+  var stats = [best[2],best[3],best[4],best[5],best[6],best[7]];
+  var total = stats.reduce(function(s,v){ return s + v; }, 0);
+  return { id:c.id, name:best[10] || c.name, affiliation:best[8], note:best[9],
+           stats:stats, total:total };
+}
+function powerRanking(arcIdx){
+  var list = [];
+  POWER_CHARS.forEach(function(c){
+    var r = powerRecordFor(c, arcIdx);
+    if(r) list.push(r);
+  });
+  list.sort(function(a,b){ return b.total - a.total || a.name.localeCompare(b.name,"ja"); });
+  return list;
+}
+function powerAxisLabels(arcIdx){
+  var upto = Math.min(currentChapter(), POWER_ARCS[arcIdx].end);
+  return POWER_AXES.map(function(label,i){
+    return (i === 3 && upto < 597) ? "気迫" : label;
+  });
+}
+function powerRadarSVG(a, b, labels){
+  var cx = 160, cy = 148, R = 104;
+  function pt(i, v){
+    var ang = (-90 + i * 60) * Math.PI / 180;
+    var r = R * v / 100;
+    return [cx + r * Math.cos(ang), cy + r * Math.sin(ang)];
+  }
+  function poly(vals){
+    return vals.map(function(v,i){
+      var p = pt(i,v); return p[0].toFixed(1) + "," + p[1].toFixed(1);
+    }).join(" ");
+  }
+  var s = '<svg class="power-chart" viewBox="0 0 320 296" role="img" aria-label="6軸レーダーチャート">';
+  [25,50,75,100].forEach(function(v){
+    s += '<polygon points="' + poly([v,v,v,v,v,v]) + '" fill="none" stroke="#D8CEBE" stroke-width="1"/>';
+  });
+  for(var i=0;i<6;i++){
+    var p = pt(i,100);
+    s += '<line x1="' + cx + '" y1="' + cy + '" x2="' + p[0].toFixed(1) + '" y2="' + p[1].toFixed(1) + '" stroke="#D8CEBE" stroke-width="1"/>';
+  }
+  s += '<polygon points="' + poly(b.stats) + '" fill="rgba(44,74,115,.28)" stroke="#2C4A73" stroke-width="2" stroke-linejoin="round"/>';
+  s += '<polygon points="' + poly(a.stats) + '" fill="rgba(155,27,48,.24)" stroke="#9B1B30" stroke-width="2" stroke-linejoin="round"/>';
+  [a,b].forEach(function(ch,ci){
+    ch.stats.forEach(function(v,i){
+      var p = pt(i,v);
+      s += '<circle cx="' + p[0].toFixed(1) + '" cy="' + p[1].toFixed(1) + '" r="3.4" fill="' +
+           (ci === 0 ? "#9B1B30" : "#2C4A73") + '"/>';
+    });
+  });
+  labels.forEach(function(label,i){
+    var p = pt(i,118);
+    var anchor = Math.abs(p[0] - cx) < 12 ? "middle" : (p[0] > cx ? "start" : "end");
+    var y = p[1] + (i === 0 ? -2 : (i === 3 ? 12 : 4));
+    s += '<text x="' + p[0].toFixed(1) + '" y="' + y.toFixed(1) + '" text-anchor="' + anchor +
+         '" font-size="13" font-weight="700" fill="#2C221E">' + esc(label) + '</text>';
+    s += '<text x="' + p[0].toFixed(1) + '" y="' + (y + 15).toFixed(1) + '" text-anchor="' + anchor +
+         '" font-size="11" fill="#6B5B53">' + a.stats[i] + "・" + b.stats[i] + '</text>';
+  });
+  s += "</svg>";
+  return s;
+}
+function powerHTML(){
+  var visibleArcs = powerVisibleArcs();
+  var arcIdx = -1;
+  visibleArcs.forEach(function(a){
+    if(a.id === state.powerArcId) arcIdx = POWER_ARCS.indexOf(a);
+  });
+  if(arcIdx < 0){
+    var cur = arcFor(currentChapter());
+    arcIdx = 0;
+    POWER_ARCS.forEach(function(a,i){ if(cur && a.id === cur.id) arcIdx = i; });
+    if(POWER_ARCS[arcIdx].start > currentChapter()) arcIdx = POWER_ARCS.indexOf(visibleArcs[visibleArcs.length - 1]);
+    state.powerArcId = POWER_ARCS[arcIdx].id;
+  }
+  var ranking = powerRanking(arcIdx);
+  function find(id){ return ranking.filter(function(r){ return r.id === id; })[0] || null; }
+  var a = find(state.powerA), b = find(state.powerB);
+  if(!a) a = find("luffy") || ranking[0];
+  if(!b || b.id === a.id) b = ranking.filter(function(r){ return r.id !== a.id; })[0] || a;
+  state.powerA = a.id; state.powerB = b.id;
+  var labels = powerAxisLabels(arcIdx);
+
+  var chips = visibleArcs.map(function(arc){
+    return '<button type="button" class="power-arc-chip" data-action="power-arc" data-value="' + arc.id +
+      '" aria-pressed="' + (arc.id === state.powerArcId) + '">' + esc(arc.name) + '</button>';
+  }).join("");
+
+  function options(selId){
+    return ranking.map(function(r){
+      return '<option value="' + r.id + '"' + (r.id === selId ? " selected" : "") + '>' + esc(r.name) + '</option>';
+    }).join("");
+  }
+  var compare =
+    '<div class="power-compare">' +
+      '<div class="side a"><div class="who">● 比較A</div>' +
+        '<select id="powerSelectA" aria-label="比較Aのキャラクター">' + options(a.id) + '</select>' +
+        '<div class="aff">' + esc(a.affiliation) + '</div></div>' +
+      '<button type="button" class="power-swap" data-action="power-swap" aria-label="比較AとBを入れ替える">⇄</button>' +
+      '<div class="side b"><div class="who">● 比較B</div>' +
+        '<select id="powerSelectB" aria-label="比較Bのキャラクター">' + options(b.id) + '</select>' +
+        '<div class="aff">' + esc(b.affiliation) + '</div></div>' +
+    '</div>';
+
+  var legend =
+    '<div class="power-legend">' +
+      '<div class="item"><span class="dot" style="background:#9B1B30"></span>' + esc(a.name) +
+        '<span class="total">総合 ' + a.total + '</span></div>' +
+      '<div class="item"><span class="dot" style="background:#2C4A73"></span>' + esc(b.name) +
+        '<span class="total">総合 ' + b.total + '</span></div>' +
+    '</div>';
+
+  var notes =
+    '<div class="power-note"><span class="nm" style="color:#9B1B30">' + esc(a.name) + '</span>' +
+      '<p>' + esc(a.note) + '</p></div>' +
+    '<div class="power-note"><span class="nm" style="color:#2C4A73">' + esc(b.name) + '</span>' +
+      '<p>' + esc(b.note) + '</p></div>';
+
+  var rows = ranking.map(function(r,i){
+    var badge = r.id === a.id ? '<span class="badge a">A</span>'
+              : (r.id === b.id ? '<span class="badge b">B</span>' : "");
+    var picked = r.id === a.id ? " picked-a" : (r.id === b.id ? " picked-b" : "");
+    return '<button type="button" class="power-rank-row' + picked + '" data-action="power-pick" data-id="' + r.id + '">' +
+      '<span class="power-rank-num' + (i === 0 ? " top1" : "") + '">' + (i + 1) + '</span>' +
+      '<span class="power-rank-main"><span class="power-rank-name">' + esc(r.name) + badge + '</span>' +
+      '<span class="power-rank-aff">' + esc(r.affiliation) + '</span>' +
+      '<span class="power-rank-bar"><i style="width:' + Math.round(r.total / 600 * 100) + '%"></i></span></span>' +
+      '<span class="power-rank-total">' + r.total + '<small>総合</small></span></button>';
+  }).join("");
+
+  return '<div class="view-head"><h1>強さチャート</h1><span class="en">POWER</span>' +
+      '<span class="count">' + ranking.length + '名</span></div>' +
+    '<p class="view-sub">編ごとに変わる強さを6軸で比べます。数値は作中の描写をもとにした考察値で、公式の強さ順位ではありません。読了ライン（第' +
+      currentChapter() + '話）時点までの描写だけで表示しています。</p><hr class="rule">' +
+    '<div class="power-arc-row" role="group" aria-label="編の切り替え">' + chips + '</div>' +
+    '<section class="power-card" id="powerChartCard"><h2>⚓ 比較チャート ― ' + esc(POWER_ARCS[arcIdx].name) + '</h2>' +
+      compare + powerRadarSVG(a, b, labels) + legend + notes + '</section>' +
+    '<section class="power-card"><h2>🏆 強さランキング ― ' + esc(POWER_ARCS[arcIdx].name) + '</h2>' +
+      '<p class="power-disclaimer">タップすると比較Bにセットされます（比較AをタップするとAとBが入れ替わります）。総合値は6軸の合計（最大600）です。</p>' +
+      rows + '</section>';
+}
+
 /* ---------- 画面遷移・アクション（イベント委譲） ---------- */
 document.querySelectorAll("nav.tab-bar button").forEach(function(btn){
   btn.addEventListener("click", function(){
@@ -3691,6 +4153,20 @@ mainEl.addEventListener("click", function(e){
   else if(action === "fore-segment"){ state.foreSegment = el.dataset.value; render(false); }
   else if(action === "fore-theme"){ state.foreTheme = el.dataset.value; render(false); }
   else if(action === "memo-sort"){ state.memoSort = el.dataset.value; render(false); }
+  else if(action === "power-arc"){ state.powerArcId = el.dataset.value; render(false); }
+  else if(action === "power-swap"){
+    var tmp = state.powerA; state.powerA = state.powerB; state.powerB = tmp; render(false);
+  }
+  else if(action === "power-pick"){
+    if(el.dataset.id === state.powerA){
+      var tmp2 = state.powerA; state.powerA = state.powerB; state.powerB = tmp2;
+    }else{
+      state.powerB = el.dataset.id;
+    }
+    render(false);
+    var card = document.getElementById("powerChartCard");
+    if(card) card.scrollIntoView({ behavior:"smooth", block:"start" });
+  }
   else if(action === "memo-filter"){ state.memoFilter = el.dataset.value; render(false); }
   else if(action === "memo-edit"){
     var memo = userMemos.filter(function(m){ return m.id === el.dataset.id; })[0];
@@ -3754,6 +4230,17 @@ mainEl.addEventListener("input", function(e){
   }else if(e.target.id === "memoSearch"){
     state.memoQuery = e.target.value;
     document.getElementById("memoList").innerHTML = memoListHTML();
+  }
+});
+mainEl.addEventListener("change", function(e){
+  if(e.target.id === "powerSelectA"){
+    if(e.target.value === state.powerB) state.powerB = state.powerA;
+    state.powerA = e.target.value;
+    render(false);
+  }else if(e.target.id === "powerSelectB"){
+    if(e.target.value === state.powerA) state.powerA = state.powerB;
+    state.powerB = e.target.value;
+    render(false);
   }
 });
 
