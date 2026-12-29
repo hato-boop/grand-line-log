@@ -212,6 +212,16 @@ button.card:active{background:#F4EDDC}
   font-size:26px;line-height:1.15;
 }
 .char-photo.detail .char-photo-placeholder .initial{font-size:23px}
+/* 生成エンブレム（画像未設定時のフォールバック） */
+.char-photo-placeholder .emblem{position:absolute;inset:0;width:100%;height:100%}
+.power-rank-emblem{flex:0 0 auto;width:42px;height:42px;border-radius:8px;overflow:hidden;
+  border:1px solid var(--line-dark);background:#F6F2E9}
+.power-rank-emblem .emblem{display:block;width:100%;height:100%}
+.power-info .pi-head{align-items:center}
+.power-info .pi-emblem{flex:0 0 auto;width:46px;height:46px;border-radius:9px;overflow:hidden;
+  border:1px solid var(--line-dark);background:#F6F2E9}
+.power-info .pi-emblem .emblem{display:block;width:100%;height:100%}
+@media (max-width:380px){.power-rank-emblem{width:36px;height:36px}}
 
 .lock-badge{
   display:inline-flex;align-items:center;gap:8px;margin-top:12px;
@@ -1467,16 +1477,253 @@ function characterImageCandidates(c){
     .forEach(function(path){ if(list.indexOf(path) === -1) list.push(path); });
   return list;
 }
+
+/* ---------- 生成エンブレム ----------
+   画像が未設定の人物に、勢力の色＋名前の頭文字＋モチーフのSVGを
+   自動生成して表示する（実画像があればそちらが上に重なって優先）。
+   頭文字・勢力色・モチーフは「その時点で判明している名前・所属」に
+   基づく。能力のネタバレになるモチーフは判明話数（from）以降にだけ
+   切り替える（例：サボの炎は第744話から、ロビンの花は第218話から）。 */
+var EMBLEM_MOTIFS = {
+  hat:'<ellipse cx="24" cy="31" rx="17" ry="5"/><path d="M13 31c0-8.5 5-14 11-14s11 5.5 11 14"/><path d="M13.5 26.5h21"/>',
+  sword:'<path d="M13 35L35 13"/><path d="M35 7v6h-6"/><path d="M11 29l8 8"/><path d="M8 40l5-5"/>',
+  blade:'<path d="M14 38c10-2 18-10 20-22-12 2-20 10-22 20Z"/><path d="M12 36l-3 5 5-3"/>',
+  axe:'<path d="M18 40L32 14"/><path d="M32 8c6 2 8 7 6 13-4-3-8-4-12-3 1-4 3-7 6-10Z"/>',
+  spear:'<path d="M24 42V16"/><path d="M24 6l5 10h-10Z"/><path d="M18 30h12"/>',
+  target:'<circle cx="24" cy="24" r="15"/><circle cx="24" cy="24" r="9"/><circle cx="24" cy="24" r="3.5"/>',
+  flame:'<path d="M24 6c2 7 9 10 9 18a9 9 0 1 1-18 0c0-5 3-8 5-11 1 3 2 4 4 5-1-4-1-8 0-12Z"/>',
+  snow:'<path d="M24 7v34M9.5 15.5l29 17M38.5 15.5l-29 17"/><path d="M18 12l6 5 6-5M18 36l6-5 6 5"/>',
+  bolt:'<path d="M27 5L13 27h9l-3 16L34 20h-9Z"/>',
+  skull:'<path d="M13 30a11 11 0 1 1 22 0c0 4-2 6-4 7v5H17v-5c-2-1-4-3-4-7Z"/><circle cx="19" cy="29" r="2.6"/><circle cx="29" cy="29" r="2.6"/><path d="M21 42v-4M27 42v-4"/>',
+  compass:'<circle cx="24" cy="24" r="16"/><path d="M24 11l3.5 9.5L37 24l-9.5 3.5L24 37l-3.5-9.5L11 24l9.5-3.5Z"/>',
+  anchor:'<circle cx="24" cy="10" r="4"/><path d="M24 14v24M14 20h20M10 30c1 7 6 11 14 11s13-4 14-11M10 30l-1-6M10 30l6-2M38 30l1-6M38 30l-6-2"/>',
+  wave:'<path d="M6 19c6-6 12-6 18 0s12 6 18 0M6 31c6-6 12-6 18 0s12 6 18 0"/>',
+  paw:'<ellipse cx="24" cy="31" rx="8" ry="6.5"/><circle cx="12" cy="22" r="3.4"/><circle cx="19" cy="16" r="3.6"/><circle cx="29" cy="16" r="3.6"/><circle cx="36" cy="22" r="3.4"/>',
+  flower:'<circle cx="24" cy="14" r="6"/><circle cx="33.5" cy="21" r="6"/><circle cx="30" cy="31.5" r="6"/><circle cx="18" cy="31.5" r="6"/><circle cx="14.5" cy="21" r="6"/><circle cx="24" cy="23" r="3.2"/>',
+  gear:'<circle cx="24" cy="24" r="7"/><path d="M24 7v7M24 34v7M7 24h7M34 24h7M12 12l5 5M31 31l5 5M36 12l-5 5M17 31l-5 5"/>',
+  music:'<path d="M19 36V13l18-4v22"/><ellipse cx="14.5" cy="36" rx="5" ry="4"/><ellipse cx="32.5" cy="31" rx="5" ry="4"/>',
+  fish:'<path d="M7 24c6-8 14-11 21-8 4 1.7 7 4.5 9 8-2 3.5-5 6.3-9 8-7 3-15 0-21-8Z"/><path d="M7 24l-2-8M7 24l-2 8"/><circle cx="31" cy="21" r="1.8"/>',
+  sun:'<circle cx="24" cy="24" r="8"/><path d="M24 5v6M24 37v6M5 24h6M37 24h6M10.5 10.5l4.2 4.2M33.3 33.3l4.2 4.2M37.5 10.5l-4.2 4.2M14.7 33.3l-4.2 4.2"/>',
+  moon:'<path d="M33 7a17 17 0 1 0 8 24A13.5 13.5 0 0 1 33 7Z"/>',
+  crown:'<path d="M9 35l-2-18 11 8 6-13 6 13 11-8-2 18Z"/><path d="M10 41h28"/>',
+  shield:'<path d="M24 6l14 4v12c0 10-6 16-14 20C16 38 10 32 10 22V10Z"/><path d="M24 6v36"/>',
+  heart:'<path d="M24 40S9 30 9 18.5A7.5 7.5 0 0 1 24 14a7.5 7.5 0 0 1 15 4.5C39 30 24 40 24 40Z"/>',
+  snake:'<path d="M14 40c14 0 20-5 20-11S26 19 20 17c-5-1.6-6-6-2-9"/><circle cx="17" cy="8" r="3.4"/><path d="M14 5l-4-3"/>',
+  bird:'<path d="M8 32c8 1 14-2 18-9 3 4 8 6 14 5-5 3-8 7-9 12-7 3-16 0-23-8Z"/><circle cx="33" cy="17" r="1.8"/>',
+  wing:'<path d="M10 38C12 24 22 12 40 8c-2 16-12 27-26 30Z"/><path d="M14 34c6-8 13-14 21-18"/>',
+  leaf:'<path d="M38 9C22 10 12 20 11 37c17-1 26-11 27-28Z"/><path d="M13 35C19 26 27 18 36 12"/>',
+  book:'<path d="M12 8h22a4 4 0 0 1 4 4v28H16a4 4 0 0 1-4-4Z"/><path d="M12 36a4 4 0 0 1 4-4h22M18 16h13"/>',
+  key:'<circle cx="16" cy="16" r="8"/><path d="M22 22l16 16M32 32l5-5M27 27l4-4"/>',
+  magnet:'<path d="M14 8v16a10 10 0 0 0 20 0V8"/><path d="M9 8h10v9H9ZM29 8h10v9H29Z"/>',
+  castle:'<path d="M12 42V16h6v-6h5v6h2v-6h5v6h6v26Z"/><path d="M20 42v-8a4 4 0 0 1 8 0v8"/>',
+  candy:'<circle cx="24" cy="24" r="9"/><path d="M16 18L6 12l3 10-3 10 10-6M32 18l10-6-3 10 3 10-10-6"/><path d="M19 19a7 7 0 0 1 8 3"/>',
+  ghost:'<path d="M13 42V24a11 11 0 0 1 22 0v18l-5.5-5L24 42l-5.5-5Z"/><circle cx="19" cy="24" r="1.9"/><circle cx="29" cy="24" r="1.9"/>',
+  bat:'<path d="M24 18c-4-6-12-8-18-5 3 2 4 5 4 8 3-2 6-2 8 0 1 4 3 7 6 9 3-2 5-5 6-9 2-2 5-2 8 0 0-3 1-6 4-8-6-3-14-1-18 5Z"/>',
+  drop:'<path d="M24 6c5 9 11 15 11 23a11 11 0 1 1-22 0c0-8 6-14 11-23Z"/>',
+  hourglass:'<path d="M14 7h20M14 41h20M16 7c0 10 16 10 16 17S16 34 16 41M32 7c0 10-16 10-16 17s16 10 16 17"/>',
+  string:'<path d="M10 6l8 20M24 6v18M38 6l-8 20"/><circle cx="18" cy="31" r="5"/><circle cx="30" cy="31" r="5"/><path d="M18 36v5M30 36v5"/>',
+  card:'<rect x="13" y="8" width="22" height="32" rx="3"/><path d="M24 16l5 8-5 8-5-8Z"/>',
+  claw:'<path d="M14 8c-3 12-2 22 3 32M24 6c-2 13-1 24 4 34M34 8c-1 12 1 22 6 30"/>',
+  horn:'<path d="M15 38c-6-8-6-19 0-28 1 10 4 16 9 20M33 38c6-8 6-19 0-28-1 10-4 16-9 20"/>',
+  dragon:'<path d="M9 38c11 1 15-5 13-12-1.6-6 3-11 11-12"/><path d="M33 14l7-5-1 8 6 2-8 4"/><circle cx="31" cy="17" r="1.7"/><path d="M15 33l-6 4M20 27l-7 1"/>',
+  eye:'<path d="M5 24c6-9 13-13 19-13s13 4 19 13c-6 9-13 13-19 13S11 33 5 24Z"/><circle cx="24" cy="24" r="6"/>',
+  fist:'<rect x="13" y="16" width="22" height="20" rx="6"/><path d="M18 16v9M24 16v9M30 16v9M13 27h22"/>',
+  chef:'<path d="M15 30a8 8 0 1 1 4-15 10 10 0 0 1 10 0 8 8 0 1 1 4 15Z"/><path d="M15 30h18v9H15Z"/>',
+  staff:'<path d="M13 41L33 11"/><path d="M29 7l7 7M33 11l4-4"/>',
+  mask:'<path d="M10 15c9-4 19-4 28 0-1 13-6 22-14 26C16 37 11 28 10 15Z"/><circle cx="18" cy="23" r="2.2"/><circle cx="30" cy="23" r="2.2"/>',
+  flag:'<path d="M14 42V7"/><path d="M14 9c8-4 14 3 22 0v13c-8 3-14-4-22 0"/>',
+  cloud:'<path d="M15 36a8 8 0 0 1-1-16 11 11 0 0 1 21 2 7.5 7.5 0 0 1-2 14Z"/>',
+  star:'<path d="M24 6l5.2 11.6L42 19l-9.5 8.6L35 40l-11-6.4L13 40l2.5-12.4L6 19l12.8-1.4Z"/>',
+  cross:'<circle cx="24" cy="24" r="16"/><path d="M24 15v18M15 24h18"/>',
+  coin:'<circle cx="24" cy="24" r="15"/><circle cx="24" cy="24" r="9.5"/><path d="M24 17v14M19 20.5h10M19 27.5h10"/>',
+  gem:'<path d="M14 12h20l6 10-16 18L8 22Z"/><path d="M8 22h32M24 40L17 22l4-10M24 40l7-18-4-10"/>',
+  smoke:'<path d="M15 38a7 7 0 1 1 3-13 9 9 0 0 1 16 3 6.5 6.5 0 0 1-3 10Z"/><path d="M18 31c3-2 6-2 9 0"/>',
+  scissors:'<circle cx="14" cy="36" r="5"/><circle cx="14" cy="12" r="5"/><path d="M18 33L38 13M18 15l20 20"/>',
+  door:'<rect x="14" y="7" width="20" height="35" rx="2"/><circle cx="29" cy="25" r="2"/><path d="M14 16h20"/>',
+  donut:'<circle cx="24" cy="24" r="15"/><circle cx="24" cy="24" r="6"/>',
+  tusk:'<path d="M14 8c-2 14 2 26 12 34-1-12 0-24 4-32M34 8c2 14-2 26-12 34"/>',
+  bone:'<path d="M15 15l18 18"/><circle cx="12" cy="12" r="5"/><circle cx="17" cy="10" r="5"/><circle cx="31" cy="38" r="5"/><circle cx="36" cy="36" r="5"/>',
+  clock:'<circle cx="24" cy="24" r="16"/><path d="M24 14v10l7 5"/>',
+  meteor:'<circle cx="32" cy="32" r="8"/><path d="M27 27L10 10M32 22L18 8M22 32L8 18"/>',
+  bubble:'<circle cx="20" cy="27" r="11"/><circle cx="34" cy="15" r="6"/><circle cx="15" cy="12" r="4"/>',
+  mirror:'<ellipse cx="24" cy="20" rx="12" ry="14"/><path d="M24 34v8M17 42h14"/>',
+  brush:'<path d="M34 7l7 7-16 16-7-7Z"/><path d="M18 23c-5 1-9 6-10 13 7-1 12-5 13-10"/>',
+  bulb:'<path d="M24 7a12 12 0 0 1 7 21c-2 1.6-3 3.4-3 6h-8c0-2.6-1-4.4-3-6A12 12 0 0 1 24 7Z"/><path d="M20 40h8"/>',
+  ring:'<circle cx="24" cy="24" r="9"/><ellipse cx="24" cy="24" rx="19" ry="6.5"/>',
+  spring:'<path d="M14 8h20M17 8l14 7-14 7 14 7-14 7M14 40h20"/>',
+  cone:'<path d="M24 6l9 30H15Z"/><path d="M19 24h10M17 31h14"/>',
+  feather:'<path d="M38 8C24 10 14 20 11 36l-3 5 5-3C29 35 37 24 38 8Z"/><path d="M13 35C19 26 27 18 36 11"/>'
+};
+/* 勢力ごとの色とモチーフ（所属名に含まれる語で判定） */
+var EMBLEM_FACTIONS = [
+  ["麦わらの一味", "#9B1B30", "#F7E3D8", "hat"],
+  ["赤髪海賊団", "#8E2434", "#F5DEDD", "anchor"],
+  ["白ひげ海賊団", "#2C5F73", "#DCE9EC", "moon"],
+  ["黒ひげ海賊団", "#3B2E4F", "#E2DCEC", "moon"],
+  ["百獣海賊団", "#31517D", "#DCE4F0", "horn"],
+  ["ビッグ・マム海賊団", "#B14E7E", "#F7E0EA", "candy"],
+  ["ハートの海賊団", "#8A6D1B", "#F3EAD2", "heart"],
+  ["キッド海賊団", "#6E2B2B", "#EFE0DC", "magnet"],
+  ["バロックワークス", "#8A6A2F", "#F1E7CF", "hourglass"],
+  ["ドンキホーテファミリー", "#A03A5C", "#F6E0E7", "string"],
+  ["クロスギルド", "#5C4A72", "#E6E0EF", "sword"],
+  ["王下七武海", "#5E4A7A", "#E7E1F0", "skull"],
+  ["四皇", "#8A6508", "#F5EAD0", "crown"],
+  ["海軍", "#2C4A73", "#DDE6F0", "anchor"],
+  ["世界政府", "#5A5348", "#EAE5DA", "shield"],
+  ["革命軍", "#3E6B4F", "#DEEBE1", "flag"],
+  ["CP9", "#333333", "#E4E1DA", "mask"],
+  ["CP0", "#333333", "#E4E1DA", "mask"],
+  ["インペルダウン", "#6B4A2F", "#EFE3D4", "key"],
+  ["ジェルマ", "#4A5A6B", "#E0E6EC", "gear"],
+  ["ミンク", "#7A5A3A", "#F0E6D8", "paw"],
+  ["空島", "#7A8A3A", "#EBEFD8", "cloud"],
+  ["シャンディア", "#8A5A2B", "#F1E4D2", "spear"],
+  ["魚人", "#2E7A8A", "#DCEEF0", "wave"],
+  ["リュウグウ", "#2E7A8A", "#DCEEF0", "fish"],
+  ["ワノ国", "#9B3B4F", "#F6E2E4", "flower"],
+  ["海賊団", "#6B4A2F", "#EFE3D4", "skull"],
+  ["王国", "#8A6508", "#F5EAD0", "crown"],
+  ["島", "#5E7A5A", "#E4EDDF", "compass"]
+];
+var EMBLEM_PALETTE = [
+  ["#9B1B30","#F7E3D8"],["#2C4A73","#DDE6F0"],["#3E6B4F","#DEEBE1"],
+  ["#8A6508","#F5EAD0"],["#5E4A7A","#E7E1F0"],["#2E7A8A","#DCEEF0"],
+  ["#A03A5C","#F6E0E7"],["#6B4A2F","#EFE3D4"],["#31517D","#DCE4F0"],
+  ["#7A3B2E","#F2E2DA"]
+];
+var EMBLEM_FALLBACK_MOTIFS = ["compass","star","wave","anchor","skull","sword","flag","moon"];
+/* 主要キャラの個別モチーフ：[判明話数, モチーフ, 色(任意)] の並び。
+   判明話数より前は勢力モチーフに戻る（能力の先出し防止）。 */
+var EMBLEM_BY_ID = {
+  luffy:[[1,"hat"]], zoro:[[3,"sword"]], nami:[[8,"compass"]], usopp:[[23,"target"]],
+  sanji:[[43,"chef"],[415,"flame","#B3541E"]], chopper:[[134,"cross"]],
+  robin:[[218,"flower","#7A4A8A"]], franky:[[329,"gear"]], brook:[[442,"skull"]],
+  jinbe:[[528,"wave"]], shanks:[[1,"sword"]], beckman:[[1,"target"]],
+  yasopp:[[1,"target"]], "lucky-roux":[[1,"bone"]], buggy:[[9,"star"]],
+  alvida:[[2,"heart"]], koby:[[96,"anchor"]], helmeppo:[[3,"anchor"]],
+  mihawk:[[49,"sword","#3A3A3A"]], smoker:[[97,"smoke"]], tashigi:[[96,"sword"]],
+  dragon:[[100,"flag"]], vivi:[[217,"feather","#2E7A8A"]],
+  crocodile:[[155,"hourglass","#8A6A2F"]], "daz-bones":[[160,"blade"]],
+  "bon-clay":[[156,"mask"]], ace:[[154,"flame","#C7512C"]], wapol:[[131,"crown"]],
+  dalton:[[132,"shield"]], kureha:[[134,"cross"]], "gan-fall":[[237,"spear"]],
+  conis:[[239,"music"]], wiper:[[237,"spear"]], enel:[[254,"bolt","#B8860B"]],
+  whitebeard:[[234,"moon"]], marco:[[234,"bird","#2E7FA8"]], jozu:[[234,"gem"]],
+  vista:[[234,"flower"]], doflamingo:[[682,"string","#A03A5C"]],
+  kuma:[[233,"book"],[484,"paw"]], sengoku:[[553,"sun","#B8860B"]],
+  aokiji:[[303,"snow","#3E7CB1"]], akainu:[[554,"flame","#B33A1F"]],
+  garp:[[431,"fist"]], moria:[[449,"bat"]], perona:[[449,"ghost"]],
+  shakky:[[498,"coin"]], rayleigh:[[500,"sword","#6B6B6B"]],
+  kizaru:[[507,"sun","#B8860B"]], hancock:[[516,"snake"]],
+  magellan:[[528,"drop","#5E4A7A"]], hannyabal:[[526,"key"]],
+  ivankov:[[537,"crown"]], inazuma:[[536,"scissors"]],
+  sabo:[[583,"staff"],[744,"flame","#C7512C"]], law:[[498,"heart"]],
+  kid:[[498,"magnet"]], killer:[[498,"blade"]], hawkins:[[498,"card"]],
+  drake:[[510,"claw"]], apoo:[[498,"music"]], bege:[[498,"castle"]],
+  urouge:[[498,"wing"]], bonney:[[1072,"clock","#B14E7E"]],
+  arlong:[[69,"fish"]], hatchan:[[69,"wave"]], bellamy:[[223,"spring"]],
+  cricket:[[227,"coin"]], burgess:[[234,"fist"]], lafitte:[[234,"wing"]],
+  "van-augur":[[234,"target"]], "doc-q":[[234,"cross"]], shiryu:[[538,"sword"]],
+  absalom:[[444,"ghost"]], fujitora:[[705,"sword"],[713,"meteor","#5E4A7A"]],
+  cavendish:[[704,"flower"]], rebecca:[[704,"shield"]], chinjao:[[704,"cone"]],
+  bartolomeo:[[704,"shield"]], leo:[[710,"leaf"]], mansherry:[[717,"cross"]],
+  kyros:[[727,"sword"]], corazon:[[761,"heart"]], roger:[[500,"sword"]],
+  crocus:[[102,"fish"]], lucci:[[422,"paw"]], kaku:[[328,"sword"]],
+  kalifa:[[403,"bubble"]], blueno:[[388,"door"]], iceburg:[[323,"gear"]],
+  paulie:[[323,"string"]], spandam:[[355,"mask"]], jabra:[[413,"paw"]],
+  fukuro:[[375,"key"]], sentomaru:[[507,"axe"]], stussy:[[860,"mask"]],
+  "big-mom":[[651,"candy"]], kanjuro:[[728,"brush"]], jack:[[807,"tusk"]],
+  carrot:[[804,"paw"]], wanda:[[804,"paw"]], inuarashi:[[807,"paw"]],
+  nekomamushi:[[809,"paw"]], pedro:[[815,"clock"]], raizo:[[817,"book"]],
+  reiju:[[825,"wing"]], pudding:[[862,"eye","#B14E7E"]], brulee:[[831,"mirror"]],
+  judge:[[832,"spear"]], ichiji:[[839,"bolt"]], niji:[[839,"bolt"]],
+  yonji:[[839,"fist"]], perospero:[[834,"candy"]], cracker:[[835,"shield"]],
+  oven:[[859,"flame"]], daifuku:[[859,"cloud"]], smoothie:[[846,"drop"]],
+  katakuri:[[860,"donut","#7A3B4F"]], aramaki:[[1053,"leaf","#3E6B4F"]],
+  imu:[[908,"eye","#333333"]], otama:[[911,"coin"]], kiku:[[914,"sword"]],
+  shinobu:[[917,"leaf"]], orochi:[[918,"snake"]], denjiro:[[955,"sword"]],
+  oden:[[960,"sword"]], toki:[[960,"clock"]], ashura:[[921,"sword"]],
+  kaido:[[921,"dragon","#31517D"]], king:[[925,"wing"]], queen:[[925,"gear"]],
+  hiyori:[[909,"music"]], kawamatsu:[[948,"wave"]], gaban:[[968,"axe"]],
+  "whos-who":[[977,"paw"]], sasaki:[[977,"horn"]], "black-maria":[[977,"string"]],
+  ulti:[[977,"horn"]], "page-one":[[977,"claw"]], yamato:[[1020,"paw"]],
+  vegapunk:[[1066,"bulb"]], lilith:[[1061,"gear"]], shaka:[[1061,"gear"]],
+  edison:[[1061,"gear"]], pythagoras:[[1061,"gear"]], atlas:[[1061,"gear"]],
+  york:[[1061,"gear"]], "s-snake":[[1059,"wing"]], "s-hawk":[[1059,"wing"]],
+  "s-bear":[[1059,"wing"]], "s-shark":[[1059,"wing"]], loki:[[1130,"horn"]],
+  shamrock:[[1137,"sword"]], garling:[[1086,"sword"]], rocks:[[957,"skull"]]
+};
+var emblemSeq = 0;
+function emblemHash(str){
+  var h = 0;
+  for(var i=0;i<str.length;i++){ h = ((h << 5) - h + str.charCodeAt(i)) | 0; }
+  return Math.abs(h);
+}
+function emblemStyle(id, affiliation, limit){
+  var group = affiliationGroup(affiliation);
+  var color = null, tint = null, motif = null;
+  for(var i=0;i<EMBLEM_FACTIONS.length;i++){
+    if(group.indexOf(EMBLEM_FACTIONS[i][0]) !== -1){
+      color = EMBLEM_FACTIONS[i][1]; tint = EMBLEM_FACTIONS[i][2]; motif = EMBLEM_FACTIONS[i][3];
+      break;
+    }
+  }
+  if(!color){
+    var pal = EMBLEM_PALETTE[emblemHash(String(id || group)) % EMBLEM_PALETTE.length];
+    color = pal[0]; tint = pal[1];
+    motif = EMBLEM_FALLBACK_MOTIFS[emblemHash(String(id || group) + "#m") % EMBLEM_FALLBACK_MOTIFS.length];
+  }
+  var mine = EMBLEM_BY_ID[id];
+  if(mine){
+    mine.forEach(function(entry){
+      if(entry[0] <= limit){ motif = entry[1]; if(entry[2]) color = entry[2]; }
+    });
+  }
+  return { color:color, tint:tint, motif:motif, group:group };
+}
+/* name / affiliation はその時点で判明しているものを渡すこと。
+   mini=true はランキング等の小さい表示用（勢力帯なし）。 */
+function emblemSVG(id, name, affiliation, limit, mini){
+  var st = emblemStyle(id, affiliation, limit);
+  var initial = Array.from(String(name || ""))[0] || "✦";
+  var motif = EMBLEM_MOTIFS[st.motif] || EMBLEM_MOTIFS.compass;
+  var gid = "emb" + (++emblemSeq) + "-" + emblemHash(String(id) + "|" + st.group + "|" + initial);
+  var h = mini ? 96 : 128;
+  var cy = mini ? 32 : 36;
+  var iy = mini ? 82 : 94;
+  var band = "";
+  if(!mini){
+    var gname = st.group === "所属不明" ? "" : st.group;
+    if(gname.length > 12) gname = gname.slice(0, 12);
+    var fs = gname.length <= 6 ? 11 : (gname.length <= 9 ? 9.5 : 8);
+    band = '<line x1="16" y1="103" x2="80" y2="103" stroke="' + st.color + '" stroke-width="1" opacity=".55"/>' +
+      (gname ? '<text x="48" y="117" text-anchor="middle" font-size="' + fs +
+        '" font-weight="700" letter-spacing="1" fill="' + st.color + '">' + esc(gname) + '</text>' : '');
+  }
+  return '<svg class="emblem" viewBox="0 0 96 ' + h + '" preserveAspectRatio="xMidYMid slice" aria-hidden="true">' +
+    '<defs><linearGradient id="' + gid + '" x1="0" y1="0" x2="0" y2="1">' +
+    '<stop offset="0" stop-color="#FFFDF6"/><stop offset="1" stop-color="' + st.tint + '"/></linearGradient></defs>' +
+    '<rect width="96" height="' + h + '" fill="url(#' + gid + ')"/>' +
+    '<g stroke="' + st.color + '" fill="none" opacity=".16">' +
+    '<circle cx="48" cy="' + (mini ? 48 : 60) + '" r="36"/>' +
+    '<path d="M48 ' + (mini ? 12 : 24) + 'v72M12 ' + (mini ? 48 : 60) + 'h72"/></g>' +
+    '<rect x="4" y="4" width="88" height="' + (h - 8) + '" fill="none" stroke="' + st.color + '" stroke-width="1.6"/>' +
+    '<rect x="7.5" y="7.5" width="81" height="' + (h - 15) + '" fill="none" stroke="' + st.color + '" stroke-width=".7" opacity=".6"/>' +
+    '<circle cx="48" cy="' + cy + '" r="17" fill="#FFFDF6" stroke="' + st.color + '" stroke-width="1.6"/>' +
+    '<g transform="translate(48 ' + cy + ') scale(0.58) translate(-24 -24)" fill="none" stroke="' + st.color +
+      '" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">' + motif + '</g>' +
+    '<text x="48" y="' + iy + '" text-anchor="middle" font-family="var(--serif)" font-size="' + (mini ? 34 : 40) +
+      '" font-weight="700" fill="' + st.color + '">' + esc(initial) + '</text>' +
+    band + '</svg>';
+}
+
 function characterPhotoHTML(c, variant){
   var name = characterName(c);
-  var initial = Array.from(String(name || ""))[0] || "✦";
   var candidates = characterImageCandidates(c);
+  /* 画像未設定時のフォールバックは生成エンブレム（その時点の名前・所属で生成）。
+     実画像が読み込めれば img が上に重なって優先表示される。 */
   var placeholder = '<span class="char-photo-placeholder">' +
-    '<svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="19"/>' +
-    '<circle cx="24" cy="24" r="13.5" stroke-dasharray="2.5 3.5"/>' +
-    '<path d="M24 7l3.2 13.8L41 24l-13.8 3.2L24 41l-3.2-13.8L7 24l13.8-3.2Z" fill="rgba(184,134,11,.16)"/>' +
-    '<circle cx="24" cy="24" r="2.2" fill="currentColor" stroke="none"/></svg>' +
-    '<span class="initial">' + esc(initial) + '</span></span>';
+    emblemSVG(c.id, name, characterStatus(c).affiliation, currentChapter(), false) + '</span>';
   var img = "";
   if(candidates.length){
     img = '<img class="char-img" src="' + esc(candidates[0]) + '" alt="" aria-hidden="true" ' +
@@ -4444,7 +4691,9 @@ function powerInfoHTML(r, arcIdx, inSheet){
       esc(c.id) + '">人物詳細を開く</button>';
   }
   return '<div class="power-info">' +
-    '<div class="pi-head"><span class="pi-name">' + esc(r.name) + '</span>' +
+    '<div class="pi-head"><span class="pi-emblem">' +
+      emblemSVG(powerCharId(r.id), r.name, r.affiliation, limit, true) + '</span>' +
+      '<span class="pi-name">' + esc(r.name) + '</span>' +
       '<span class="pi-arc">' + esc(POWER_ARCS[arcIdx].name) + '時点</span></div>' +
     '<div class="pi-grid">' + rows + '</div>' + stats +
     '<p class="pi-note">' + esc(r.note) + '</p>' +
@@ -4603,6 +4852,9 @@ function powerHTML(){
       '<button type="button" class="power-rank-pick" data-action="power-pick" data-id="' + r.id +
         '" aria-label="' + esc(r.name) + 'を比較にセット">' +
       '<span class="power-rank-num' + (i === 0 ? " top1" : "") + '">' + (i + 1) + '</span>' +
+      '<span class="power-rank-emblem">' +
+        emblemSVG(powerCharId(r.id), r.name, r.affiliation,
+          Math.min(currentChapter(), POWER_ARCS[arcIdx].end), true) + '</span>' +
       '<span class="power-rank-main"><span class="power-rank-name">' + esc(r.name) + badge + '</span>' +
       '<span class="power-rank-aff">' + esc(r.affiliation) + '</span>' +
       '<span class="power-rank-bar"><i style="width:' + Math.round(r.total / 600 * 100) + '%"></i></span></span>' +
