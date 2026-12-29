@@ -1,4 +1,4 @@
-const CACHE_NAME = 'grand-line-log-v12';
+const CACHE_NAME = 'grand-line-log-v13';
 const PRECACHE_URLS = [
   './',
   './index.html',
