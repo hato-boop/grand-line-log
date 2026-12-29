@@ -546,8 +546,9 @@ button.lock-badge:active{background:var(--gold-soft);color:var(--ink)}
   main:has(> .detail-top) > .detail-top{grid-column:1 / -1}
   main:has(> .detail-top) > .detail-hero{grid-column:1}
   main:has(> .detail-top) > .section:nth-of-type(1){grid-column:1}
-  main:has(> .detail-top) > .section:nth-of-type(2){grid-column:2;grid-row:2;margin-top:0}
-  main:has(> .detail-top) > .section:nth-of-type(3){grid-column:2;grid-row:3}
+  main:has(> .detail-top) > .section:nth-of-type(2){grid-column:1}
+  main:has(> .detail-top) > .section:nth-of-type(3){grid-column:2;grid-row:2;margin-top:0}
+  main:has(> .detail-top) > .section:nth-of-type(4){grid-column:2;grid-row:3}
   main:has(> .detail-top) .card-list{grid-template-columns:minmax(0,1fr)}
 }
 
@@ -602,6 +603,22 @@ button.lock-badge:active{background:var(--gold-soft);color:var(--ink)}
 .power-rank-bar i{display:block;height:100%;border-radius:4px;background:linear-gradient(90deg,var(--gold),var(--crimson))}
 .power-rank-total{flex:0 0 auto;text-align:right;font-family:var(--mono);font-weight:700;font-size:17px}
 .power-rank-total small{display:block;font-size:9.5px;color:var(--sub);letter-spacing:.14em;font-family:var(--sans)}
+
+/* ---------- 得意技 ---------- */
+.tech-list{display:grid;gap:8px}
+.tech-item{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--gold);
+  border-radius:10px;padding:10px 12px;min-width:0}
+.tech-head{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.tech-name{font-family:var(--serif);font-weight:700;font-size:15px;overflow-wrap:anywhere}
+.tech-cat{font-size:10px;font-weight:700;letter-spacing:.1em;color:#6B4E05;background:var(--gold-soft);
+  border:1px solid var(--gold);border-radius:999px;padding:1px 8px;white-space:nowrap}
+.tech-ch{margin-left:auto;font-family:var(--mono);font-size:11px;color:var(--sub);white-space:nowrap}
+.tech-desc{margin:4px 0 0;font-size:13px;color:var(--sub);overflow-wrap:anywhere}
+.tech-note{font-size:11.5px;color:var(--sub);margin:10px 0 0}
+.tech-compact{margin-top:8px;display:flex;flex-wrap:wrap;gap:6px}
+.tech-compact .tc{font-size:11.5px;font-weight:700;border:1px solid var(--line-dark);border-radius:999px;
+  padding:3px 10px;background:#FFFDF6;overflow-wrap:anywhere}
+.tech-compact .tc small{font-family:var(--mono);font-weight:400;color:var(--sub);margin-left:5px}
 </style>
 <link rel="manifest" href="./manifest.json">
 <link rel="apple-touch-icon" href="./icon-192.png">
@@ -1693,7 +1710,7 @@ function charactersHTML(){
       ? '<button type="button" class="small-btn" data-action="faction-toggle-all">' + (anyClosed ? "すべて開く" : "すべて閉じる") + '</button>'
       : '') +
     '</div>' +
-    '<div class="list-tools">' + searchBoxHTML("charSearch", state.charQuery, "名前・所属で検索") +
+    '<div class="list-tools">' + searchBoxHTML("charSearch", state.charQuery, "名前・所属・得意技で検索") +
     '<button type="button" class="btn-new" data-action="new-item" data-type="character">＋ 新規登録</button></div>' +
     '<div class="chip-row" role="group" aria-label="人物フィルター（章・一味・勢力）">' +
     chips.map(function(chip){
@@ -1710,7 +1727,10 @@ function filteredCharacters(){
     var s = characterStatus(c);
     if(state.charFilter.indexOf("arc:") === 0 && c.firstAppearanceArcId !== state.charFilter.slice(4)) return false;
     if(state.charFilter.indexOf("aff:") === 0 && characterFaction(c) !== state.charFilter.slice(4)) return false;
-    if(q && (characterName(c) + " " + (s.affiliation || "") + " " + characterFaction(c)).indexOf(q) === -1) return false;
+    if(q){
+      var techNames = techniquesFor(c.id, currentChapter()).map(function(t){ return t[0]; }).join(" ");
+      if((characterName(c) + " " + (s.affiliation || "") + " " + characterFaction(c) + " " + techNames).indexOf(q) === -1) return false;
+    }
     return true;
   });
 }
@@ -1944,7 +1964,7 @@ function timelineHTML(entries, detail, renderEntry){
 }
 
 function detailHTML(detail){
-  var hero = "", timeline = "", links = [];
+  var hero = "", timeline = "", links = [], techSection = "";
   var type = detail.type, id = detail.id;
   var back = '<div class="detail-top">' +
     '<button type="button" class="back-btn" data-action="back">← 一覧へ戻る</button>' +
@@ -1980,6 +2000,7 @@ function detailHTML(detail){
           (e.bounty !== undefined && e.bounty !== null && e.bounty > 0 ? '懸賞金：<span class="mono">' + esc(formatBounty(e.bounty)) + 'ベリー</span>' : '') +
         '</div></div>';
     });
+    techSection = techniqueSectionHTML(c.id);
     if(fruitVisible) links.push({ type:"fruit", id:fruit.id, kind:"悪魔の実", label:fruitName(fruit) });
     visibleForeshadowings().forEach(function(f){
       if(f.relatedCharacterIds.indexOf(c.id) !== -1) links.push({ type:"foreshadowing", id:f.id, kind:"伏線", label:f.title });
@@ -2049,7 +2070,7 @@ function detailHTML(detail){
   }
 
   var memos = relatedMemosFor(type, id);
-  return back + hero +
+  return back + hero + techSection +
     '<section class="section"><h2>時系列の記録<span class="en">Timeline</span></h2>' + timeline +
       '<button type="button" class="btn-add-history" data-action="add-history" data-type="' + type + '" data-id="' + esc(id) + '">＋ 話数履歴を追加</button></section>' +
     '<section class="section"><h2>関連リンク<span class="en">Cross Links</span></h2>' +
@@ -4007,6 +4028,300 @@ var POWER_CHARS = [
   [12,1044,99,98,88,98,98,92,"四皇／百獣海賊団総督","ギア5のルフィと死闘を繰り広げた。"]
 ]}
 ];
+/* ---------- 得意技 ----------
+   主要キャラの得意技。形式：人物ID → [技名, 初出話数, 分類, 説明] の配列。
+   初出話数は目安。読了ライン（強さタブでは選択中の編の終わり）より先に
+   初出する技は表示しないため、技名自体がネタバレになるものも封印される。
+   コード内蔵データなので、端末の保存データ（マイメモ・読了ライン・人物画像・
+   ユーザー追加項目）には触れずに全端末へ反映される。 */
+var TECHNIQUES = {
+luffy:[
+ ["ゴムゴムのピストル",2,"悪魔の実","腕を伸ばして放つ基本の正拳突き。"],
+ ["覇王色の覇気",495,"覇気","威圧で相手を気絶させる、選ばれた者だけが持つ覇気。"],
+ ["ゴムゴムの象銃（エレファントガン）",605,"ギア3＋武装色","骨を膨らませ武装色で硬化した巨大な拳を叩き込む。"],
+ ["ゴムゴムのレッドホーク",644,"ギア2＋武装色","武装色を纏った拳を高速で打ち込み、摩擦で発火させる。"],
+ ["ギア2",387,"ギア","血流を加速して身体能力を跳ね上げる高速戦闘形態。"],
+ ["ギア4 バウンドマン",784,"ギア","筋肉に空気を送り込み武装色で固めた弾む巨体形態。"],
+ ["ギア4 スネイクマン",895,"ギア","ギア4の速度特化形態。拳が加速しながら軌道を変える。"],
+ ["ギア5",1044,"ギア","心臓の鼓動を自由に操り、想像のままに戦う解放の形態。"],
+ ["ゴムゴムのバジュラングガン",1053,"ギア5","島ほどに膨らませた拳を覇気を纏って叩き落とす最大級の一撃。"]
+],
+zoro:[
+ ["三刀流奥義 三千世界",51,"剣技","三本の刀を回転させて斬り抜ける奥義。"],
+ ["一刀流居合 獅子歌歌",195,"剣技","居合の構えから一瞬で斬り抜ける必殺剣。鉄をも斬る。"],
+ ["鬼気 九刀流 阿修羅",417,"剣技","鬼気で阿修羅の姿を顕し、九本の刀で斬る。"],
+ ["黒縄・大龍巻",757,"剣技","三刀流で竜巻を起こし、周囲を薙ぎ払う。"],
+ ["一刀流居合 死・獅子歌歌",937,"剣技","獅子歌歌の発展形。覇気を纏った居合斬り。"],
+ ["閻魔",955,"刀","おでんの愛刀。使い手の覇気を勝手に吸い上げて斬撃を放つ。"],
+ ["飛竜侍火",1002,"剣技","炎を纏った斬撃を放つ一刀流の技。"],
+ ["鬼気 九刀流 阿修羅 拔剣 亡者戯",1010,"剣技","覇王色を纏い、阿修羅の姿で斬りかかる渾身の一撃。"]
+],
+nami:[
+ ["クリマ・タクト",174,"武器","天候を操る棒。ウソップが作った天候棒。"],
+ ["サンダーボルト＝テンポ",185,"天候術","雷雲から雷を落とす。"],
+ ["ミラージュ＝テンポ",185,"天候術","冷気と熱気で蜃気楼を作り、姿を眩ます。"],
+ ["サンダーブリード＝テンポ",411,"天候術","雷雲を育てて大きな雷を落とす発展形。"],
+ ["ゼウス",890,"天候術","ビッグ・マムの雷雲ホーミーズ。ナミの天候棒に住み着いた。"]
+],
+usopp:[
+ ["衝撃貝（インパクトダイヤル）",333,"貝（ダイヤル）","衝撃を吸収して放出する空島の貝。反動も大きい。"],
+ ["黒カブト",398,"武器","空島の貝を組み込んだ大型パチンコ。"],
+ ["火の鳥星",398,"狙撃","火炎の弾が鳥の形に広がる狙撃。"],
+ ["緑星デビル",605,"ポップグリーン","植物の種を撃ち込み、蔓を生やして絡め取る。"],
+ ["見聞色の覇気",758,"覇気","遠くの相手の気配を捉える狙撃手の覚醒。"]
+],
+sanji:[
+ ["羊肉ショット",86,"蹴り技","相手の腹部へ両足で蹴り込む強烈な一撃。"],
+ ["悪魔風脚（ディアブルジャンブ）",415,"蹴り技","高速回転の摩擦で足を灼熱化させる蹴り技。"],
+ ["空中歩行（スカイウォーク）",605,"体術","空を蹴って空中を移動する。"],
+ ["ヘル・メモリーズ",644,"蹴り技","全身を燃やして突進する、怒りの炎の蹴り。"],
+ ["魔神風脚（イフリートジャンブ）",1034,"蹴り技","外骨格と覇気で青白い炎を纏う、悪魔風脚の進化形。"]
+],
+chopper:[
+ ["ランブルボール",149,"薬","悪魔の実の波長を乱し、7段変形を可能にする丸薬。"],
+ ["重量（ヘビー）ポイント",149,"変形","人型に近い力自慢の形態。"],
+ ["頭脳強化（ブレインポイント）",149,"変形","相手の弱点を分析する形態。"],
+ ["モンスターポイント",407,"変形","暴走する巨体形態。制御できず味方も襲う。"],
+ ["カンフーポイント",605,"変形","カンフーの動きで戦う小柄な形態。"]
+],
+robin:[
+ ["六輪咲き（セイス・フルール）クラッチ",118,"悪魔の実","腕を6本生やして相手の関節を極める。"],
+ ["百花繚乱（シエン・フルール）",170,"悪魔の実","体の一部を100個咲かせる。"],
+ ["巨大樹（ヒガンテスコ・マーノ）",645,"悪魔の実","無数の腕を束ねて巨大な手を作る。"],
+ ["悪魔咲き（デモニオ・フルール）",1021,"悪魔の実","巨大な悪魔の姿を顕す、ロビンの新たな力。"]
+],
+franky:[
+ ["ストロング右",335,"サイボーグ","右腕を伸ばして放つ鉄の拳。"],
+ ["クー・ド・バースト",490,"船","サニー号の緊急加速。コーラの力で空を飛ぶ。"],
+ ["フランキー将軍",646,"兵器","フランキーが乗り込む巨大ロボット。"],
+ ["ラディカルビーム",646,"兵器","両手を合わせて放つレーザービーム。"]
+],
+brook:[
+ ["鼻唄三丁 矢筈斬り",449,"剣技","すれ違いざまに斬る、目にも留まらぬ居合。"],
+ ["魂の叫び",645,"悪魔の実","魂の冷気を剣に纏わせ、斬った相手を凍らせる。"],
+ ["ソウルキング",598,"音楽","世界的人気のロックスターとしての姿。音楽で場を支配する。"]
+],
+jinbe:[
+ ["魚人空手 唐草瓦正拳",546,"魚人空手","衝撃を水分子に伝えて内部へ届かせる正拳。"],
+ ["魚人柔術 海流一本背負い",890,"魚人柔術","海流そのものを掴んで投げる大技。"],
+ ["武頼貫（ぶらいかん）",1018,"魚人空手","武装色を纏った拳を相手の体にめり込ませる一撃。"]
+],
+shanks:[
+ ["覇王色の覇気",434,"覇気","白ひげとの衝突で天を割ったほどの覇気。"],
+ ["神避（かむさり）",1079,"剣技","覇気を纏った一閃で相手を吹き飛ばす、ロジャー譲りの技。"]
+],
+mihawk:[
+ ["黒刀・夜",49,"刀","世界最強の黒刀。ミホークの愛刀。"],
+ ["世界一の斬撃",553,"剣技","白ひげ目がけて放った、氷山をも割る斬撃。"]
+],
+smoker:[
+ ["ホワイト・ブロー",98,"悪魔の実","腕を煙にして伸ばし、相手を捕らえる。"],
+ ["ホワイト・アウト",158,"悪魔の実","煙で相手を包み込んで拘束する。"],
+ ["武装色の覇気",662,"覇気","十手を武装色で硬化させ、能力者に打撃を与える。"]
+],
+arlong:[
+ ["水鉄砲（うちみず）",84,"魚人","水滴を弾丸のように弾き飛ばす。"],
+ ["シャーク・オン・ダーツ",88,"魚人","水中から矢のように飛び出して突進する。"],
+ ["霧散（きりばち）",89,"武器","ノコギリ状の刀「霧散」を振り回す。"]
+],
+buggy:[
+ ["特製バギー玉",11,"武器","町を吹き飛ばすほどの威力の大砲の弾。"],
+ ["バラバラフェスティバル",21,"悪魔の実","体を細かく分裂させて飛ばす。"]
+],
+crocodile:[
+ ["砂漠の宝刀（デザート・スパーダ）",170,"悪魔の実","砂の刃で地面ごと斬り裂く。"],
+ ["砂嵐（サーブルス）",170,"悪魔の実","手のひらから砂嵐を生み出す。"],
+ ["浸食輪廻（グラウンド・デス）",202,"悪魔の実","大地の水分を奪い、すべてを砂に変える。"]
+],
+ace:[
+ ["鏡火炎",158,"悪魔の実","炎の壁を作って攻撃を防ぐ。"],
+ ["火拳",159,"悪魔の実","拳から巨大な炎を放つ、エースの代名詞。"],
+ ["火達磨",440,"悪魔の実","全身を炎の球にして相手を焼く。"],
+ ["大炎戒 炎帝",441,"悪魔の実","太陽のような巨大な火球を作り出す最大技。"]
+],
+enel:[
+ ["心網（マントラ）",254,"見聞色","空島で「心網」と呼ばれる見聞色の覇気。"],
+ ["神の裁き（エル・トール）",254,"悪魔の実","空から雷を落として裁く。"],
+ ["雷鳥（ヒノ）",266,"悪魔の実","雷を鳥の形にして放つ。"],
+ ["雷神（アマル）",293,"悪魔の実","雷の巨人の姿に変身する最大形態。"]
+],
+teach:[
+ ["闇水（くろうず）",440,"悪魔の実","闇の引力で能力者を引き寄せ、能力を封じる。"],
+ ["闇穴道（ブラックホール）",440,"悪魔の実","闇にすべてを吸い込み、圧縮して解放する。"],
+ ["海震",577,"悪魔の実","グラグラの実を奪い、海を割る震動を起こす。"]
+],
+whitebeard:[
+ ["海震",552,"悪魔の実","海そのものを割って津波を起こす。"],
+ ["空震",553,"悪魔の実","空気を殴って震動を叩き込む。"],
+ ["島揺らし",575,"悪魔の実","島全体を傾けるほどの震動を起こす。"]
+],
+garp:[
+ ["拳骨（ゲンコツ）",431,"拳","愛のある拳骨。覇気がなくても痛い。"],
+ ["拳骨隕石（ギャラクシーインパクト）",1087,"拳","覇気を纏った拳で街区ごと吹き飛ばす。"],
+ ["拳骨衝突（ギャラクシーディバイド）",1088,"拳","覇気の衝撃波で大地を割る。"]
+],
+lucci:[
+ ["指銃（しがん）",348,"六式","指を弾丸のように突き刺す。"],
+ ["鉄塊（てっかい）",348,"六式","体を鉄のように硬化させて防御する。"],
+ ["紙絵武身（かみえぶしん）",417,"六式＋生命帰還","体を細くし、速度と紙絵の回避を両立させる。"],
+ ["六王銃（ろくおうがん）",422,"六式奥義","両拳から衝撃波を放ち、内部を破壊する。"]
+],
+kuzan:[
+ ["氷河時代（アイス・エイジ）",320,"悪魔の実","海面を一瞬で凍らせて道を作る。"],
+ ["アイスタイム",321,"悪魔の実","触れた相手を凍結させる。"],
+ ["暴雉嘴（アイス・ブロック・パルチザン）",554,"悪魔の実","氷の槍を何本も作って放つ。"]
+],
+moria:[
+ ["影法師（ドッペルマン）",455,"悪魔の実","自分の影を分身として操る。"],
+ ["影革命（かげかくめい）",477,"悪魔の実","影を操作して実体の形まで変える。"],
+ ["影の集合地（シャドーズ・アスガルド）",482,"悪魔の実","1000人分の影を取り込み巨体化する。"]
+],
+kuma:[
+ ["圧力砲（パッド砲）",484,"悪魔の実","空気を圧縮して衝撃波として放つ。"],
+ ["熊の衝撃（ウルススショック）",484,"悪魔の実","圧縮した空気の塊を解放し、大爆発を起こす。"],
+ ["弾き飛ばし",484,"悪魔の実","触れたものを何日もかけて遠くへ弾き飛ばす。"]
+],
+hancock:[
+ ["メロメロ甘風",516,"悪魔の実","魅了された相手を石化させる光線。"],
+ ["覇王色の覇気",519,"覇気","選ばれた者だけが持つ覇気の持ち主。"],
+ ["奴隷の矢（スレイブアロー）",558,"悪魔の実","ハートの矢で射た相手を石化させる。"],
+ ["芳香脚（パフューム・フェムル）",559,"蹴り技","蹴った部分を石化させて砕く蹴り。"]
+],
+doflamingo:[
+ ["寄生糸（パラサイト）",234,"悪魔の実","糸で相手の体を操る。"],
+ ["弾糸（タマイト）",682,"悪魔の実","指から糸の弾丸を撃つ。"],
+ ["鳥カゴ（とりかご）",745,"悪魔の実","島全体を糸の檻で覆い、切り刻みながら縮める。"],
+ ["覚醒",785,"悪魔の実","周囲の建物を糸に変える、実の覚醒。"],
+ ["神誅殺（ゴッドスレッド）",790,"悪魔の実","覇気を纏った糸の束を突き刺す最大技。"]
+],
+kid:[
+ ["反発（リペル）",504,"悪魔の実","磁力で金属を弾き飛ばす。"],
+ ["磁気魔人（パンクギブソン）",1002,"悪魔の実","鉄屑を集めて巨大な腕や魔人の姿を作る。"],
+ ["磁気大魔牛（パンクコルナディオ）",1031,"悪魔の実","巨大な鉄の雄牛を作って突進させる。"],
+ ["電磁砲（ダムド・パンク）",1040,"悪魔の実","電磁加速で鉄塊を撃ち出す大砲。"]
+],
+law:[
+ ["ルーム",498,"悪魔の実","球状の空間内を自由に操作する手術室。"],
+ ["シャンブルズ",498,"悪魔の実","空間内の物の位置を入れ替える。"],
+ ["ガンマナイフ",781,"悪魔の実","内部の臓器を破壊する光の刃。"],
+ ["K・ROOM",1030,"悪魔の実","刀にルームを纏わせ、内部から衝撃を与える。"],
+ ["衝撃波動（ショック・ウィレ）",1030,"悪魔の実","K・ROOMの刀を突き刺し、衝撃波を叩き込む。"]
+],
+sakazuki:[
+ ["大噴火",554,"悪魔の実","マグマの拳を噴き上げる。"],
+ ["流星火山",556,"悪魔の実","マグマの拳を空へ放ち、流星のように降らせる。"],
+ ["冥狗（めいごう）",575,"悪魔の実","マグマの犬の形の拳で貫く。"]
+],
+borsalino:[
+ ["レーザー",507,"悪魔の実","指先から光のレーザーを放つ。"],
+ ["八咫鏡（やたのかがみ）",508,"悪魔の実","光の道を作って高速移動する。"],
+ ["天叢雲剣（あまのむらくも）",512,"悪魔の実","光の剣を作って斬りかかる。"],
+ ["八尺瓊勾玉（やさかにのまがたま）",553,"悪魔の実","無数の光弾を雨のように降らせる。"]
+],
+rayleigh:[
+ ["覇王色の覇気",503,"覇気","オークション会場の全員を気絶させた。"],
+ ["武装色の覇気",511,"覇気","黄猿の光の剣を受け止める覇気の達人。"],
+ ["見聞色の覇気",597,"覇気","ルフィに覇気の基礎を教えた師匠。"]
+],
+fujitora:[
+ ["隕石落とし",713,"悪魔の実","重力で隕石を引き寄せて落とす。"],
+ ["重力刀・猛虎",730,"剣技","重力を纏った斬撃で相手を吹き飛ばす。"]
+],
+sabo:[
+ ["火拳",743,"悪魔の実","エースから継いだメラメラの実の火拳。"],
+ ["竜の爪",744,"体術","指を竜の爪の形にして掴み砕く革命軍の体術。"],
+ ["竜の息吹",744,"体術","竜の爪で掴んだ場所を内側から破壊する。"]
+],
+katakuri:[
+ ["未来視（見聞色）",860,"覇気","見聞色を鍛え上げ、少し先の未来を視る。"],
+ ["柳餅（やなぎもち）",884,"悪魔の実","腕を餅に変えて伸ばし、殴りつける。"],
+ ["斬・切餅（ザン・ギリモチ）",895,"悪魔の実","餅の腕を高速回転させて突き込む最大級の一撃。"]
+],
+bigmom:[
+ ["プロメテウス",827,"ホーミーズ","太陽のホーミーズ。炎を操る。"],
+ ["威国（いこく）",847,"剣技","ナポレオンを振って衝撃波を放つ。"],
+ ["皇帝剣破々刃（コニャック）",890,"ホーミーズ","炎を纏ったナポレオンの斬撃。"],
+ ["母の炎（マザーズフレイム）",1013,"ホーミーズ","プロメテウスとヘラが合体した炎の攻撃。"]
+],
+kaido:[
+ ["雷鳴八卦",923,"金棒","覇気を纏った金棒の一撃。ルフィを一撃で沈めた。"],
+ ["熱息（ボロブレス）",930,"悪魔の実","龍の姿から放つ熱線。"],
+ ["金剛鏑（こんごうかぶら）",1002,"金棒","金棒から衝撃波を放つ。"],
+ ["降三世引奈落",1010,"金棒","上空から金棒を叩き落とす大技。"],
+ ["大威徳雷鳴八卦",1042,"金棒","雷鳴八卦の強化版。覇王色を纏う。"],
+ ["火龍大炬（かえんダイコ）",1053,"悪魔の実","炎の龍の姿となり、触れるものを溶かす。"]
+],
+marco:[
+ ["不死鳥の炎",553,"悪魔の実","青い炎で傷を再生する不死鳥の能力。"],
+ ["鳳凰印（ほうおういん）",981,"蹴り技","不死鳥の姿で蹴り込む一撃。"],
+ ["青炎雁（せいえんがん）",982,"悪魔の実","青い炎の塊を放つ。"]
+],
+koby:[
+ ["剃（そり）",431,"六式","高速移動の六式。ガープの下で鍛えた。"],
+ ["見聞色の覇気",569,"覇気","頂上戦争で覚醒した、声を聞く力。"]
+],
+yamato:[
+ ["雷鳴八卦",1024,"金棒","カイドウ譲りの金棒の一撃。"],
+ ["無侍氷牙（なしひょうが）",1024,"悪魔の実","氷の息吹を放つ大口真神の能力。"],
+ ["鏡山（かがみやま）",1024,"悪魔の実","氷で体を覆って防御する。"]
+],
+king:[
+ ["丹弓皇（タンピュドン）",1027,"悪魔の実","プテラノドンの嘴を引いて放つ突進。"],
+ ["貂自尊皇（テンプラウドン）",1027,"悪魔の実","頭を引いて放つ衝撃波。"],
+ ["火龍皇（かりゅうドン）",1035,"炎","ルナーリアの炎を龍の形にして放つ。"]
+],
+aramaki:[
+ ["禁憎森々（きんにくもりもり）",1053,"悪魔の実","森そのものとなり、根で養分を吸い取る。"],
+ ["ラクリモーサ",1055,"悪魔の実","根を伸ばして相手を貫き、養分を吸う。"]
+],
+magellan:[
+ ["毒竜（ヒュドラ）",535,"悪魔の実","毒の竜を何体も生み出して襲わせる。"],
+ ["毒雲（クロロボール）",535,"悪魔の実","くしゃみと共に毒ガスを放つ。"],
+ ["毒の巨兵・地獄の審判",547,"悪魔の実","触れるだけで死に至る猛毒の巨人を作る。"]
+],
+ivankov:[
+ ["デスウィンク",537,"体術","ウインクの衝撃波で相手を吹き飛ばす。"],
+ ["エンポリオ・ホルモン",537,"悪魔の実","ホルモンを注入して体を自在に変える。"],
+ ["ギャラクシーウィンク",560,"体術","無数のウインク衝撃波を放つ。"]
+],
+sentomaru:[
+ ["足空独行（あしがらどっこう）",511,"体術","武装色を纏った掌底で相手を吹き飛ばす。防御は世界一と自称する。"]
+]
+};
+/* 人物データ側のID表記（aokiji等）と強さチャート側（kuzan等）の別名 */
+TECHNIQUES.aokiji = TECHNIQUES.kuzan;
+TECHNIQUES.akainu = TECHNIQUES.sakazuki;
+TECHNIQUES.kizaru = TECHNIQUES.borsalino;
+TECHNIQUES["big-mom"] = TECHNIQUES.bigmom;
+function techniquesFor(id, limit){
+  var list = (TECHNIQUES[id] || []).filter(function(t){ return t[1] <= limit; });
+  return list.slice().sort(function(a,b){ return a[1] - b[1]; });
+}
+function techniqueSectionHTML(id){
+  if(!TECHNIQUES[id] || !TECHNIQUES[id].length) return "";
+  var list = techniquesFor(id, currentChapter());
+  var hint = nextHintChapter(TECHNIQUES[id].map(function(t){ return { chapter:t[1] }; }), "chapter");
+  var body = list.length
+    ? '<div class="tech-list">' + list.map(function(t){
+        return '<div class="tech-item"><div class="tech-head">' +
+          '<span class="tech-name">' + esc(t[0]) + '</span>' +
+          (t[2] ? '<span class="tech-cat">' + esc(t[2]) + '</span>' : '') +
+          '<span class="tech-ch">初出 第' + t[1] + '話</span></div>' +
+          (t[3] ? '<p class="tech-desc">' + esc(t[3]) + '</p>' : '') + '</div>';
+      }).join("") + '</div>'
+    : '<p class="no-links">現在地時点で判明している得意技はまだありません。</p>';
+  return '<section class="section"><h2>得意技<span class="en">Techniques</span></h2>' + body +
+    (hint ? '<p style="margin:10px 0 0">' + lockBadgeHTML(hint) + '</p>' : '') +
+    '<p class="tech-note">初出話数は目安です。読了ラインより先に初出する技は表示しません。</p></section>';
+}
+function techniqueCompactHTML(id, limit){
+  var list = techniquesFor(id, limit);
+  if(!list.length) return "";
+  return '<div class="tech-compact" aria-label="得意技">' + list.map(function(t){
+    return '<span class="tc">' + esc(t[0]) + '<small>第' + t[1] + '話</small></span>';
+  }).join("") + '</div>';
+}
+
 function powerVisibleArcs(){
   return POWER_ARCS.filter(function(a){ return a.start <= currentChapter(); });
 }
@@ -4130,11 +4445,12 @@ function powerHTML(){
         '<span class="total">総合 ' + b.total + '</span></div>' +
     '</div>';
 
+  var techLimit = Math.min(currentChapter(), POWER_ARCS[arcIdx].end);
   var notes =
     '<div class="power-note"><span class="nm" style="color:#9B1B30">' + esc(a.name) + '</span>' +
-      '<p>' + esc(a.note) + '</p></div>' +
+      '<p>' + esc(a.note) + '</p>' + techniqueCompactHTML(a.id, techLimit) + '</div>' +
     '<div class="power-note"><span class="nm" style="color:#2C4A73">' + esc(b.name) + '</span>' +
-      '<p>' + esc(b.note) + '</p></div>';
+      '<p>' + esc(b.note) + '</p>' + techniqueCompactHTML(b.id, techLimit) + '</div>';
 
   var rows = ranking.map(function(r,i){
     var badge = r.id === a.id ? '<span class="badge a">A</span>'
