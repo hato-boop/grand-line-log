@@ -619,6 +619,29 @@ button.lock-badge:active{background:var(--gold-soft);color:var(--ink)}
 .tech-compact .tc{font-size:11.5px;font-weight:700;border:1px solid var(--line-dark);border-radius:999px;
   padding:3px 10px;background:#FFFDF6;overflow-wrap:anywhere}
 .tech-compact .tc small{font-family:var(--mono);font-weight:400;color:var(--sub);margin-left:5px}
+
+/* ---------- 強さタブの人物情報 ---------- */
+.power-info{margin-top:10px;border:1px solid var(--line);border-radius:10px;background:#FFFDF6;padding:10px 12px;min-width:0}
+.power-info .pi-head{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.power-info .pi-name{font-family:var(--serif);font-weight:700;font-size:15px;overflow-wrap:anywhere}
+.power-info .pi-arc{font-size:11px;color:var(--sub);white-space:nowrap}
+.power-info .pi-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px 14px;margin-top:8px}
+@media (max-width:420px){.power-info .pi-grid{grid-template-columns:1fr}}
+.power-info .kv{font-size:13px;min-width:0;overflow-wrap:anywhere}
+.power-info .pi-note{margin:8px 0 0;font-size:13px;color:var(--sub);overflow-wrap:anywhere}
+.power-info .pi-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.power-info .pi-btn{border:1px solid var(--gold);background:var(--gold-soft);color:#6B4E05;border-radius:999px;
+  padding:8px 14px;font-size:12.5px;font-weight:700;min-height:var(--tap)}
+.power-info .pi-btn:active{background:#F3E3B3}
+.power-info .pi-lock{margin-top:8px}
+.power-rank-pick{flex:1 1 auto;min-width:0;display:flex;align-items:center;gap:12px;text-align:left;
+  background:none;border:none;padding:0;min-height:44px;color:inherit;font:inherit}
+.power-rank-info{flex:0 0 auto;width:44px;height:44px;border-radius:50%;border:1px solid var(--gold);
+  background:var(--gold-soft);color:#6B4E05;font-size:16px;font-weight:700;line-height:1}
+.power-rank-info:active{background:#F3E3B3}
+.power-info-sheet .pi-stats{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.power-info-sheet .pi-stat{font-size:12px;border:1px solid var(--line);border-radius:999px;padding:4px 10px;background:var(--card)}
+.power-info-sheet .pi-stat b{font-family:var(--mono);margin-left:4px}
 </style>
 <link rel="manifest" href="./manifest.json">
 <link rel="apple-touch-icon" href="./icon-192.png">
@@ -782,6 +805,19 @@ button.lock-badge:active{background:var(--gold-soft);color:var(--ink)}
     <div class="sheet-actions">
       <button type="button" class="btn" id="pasteCancel">キャンセル</button>
       <button type="button" class="btn primary" id="pasteRead">読み込む</button>
+    </div>
+  </div>
+</div>
+
+<!-- 強さタブの人物情報シート -->
+<div class="backdrop" id="powerInfoBackdrop" role="dialog" aria-modal="true" aria-labelledby="powerInfoTitle">
+  <div class="sheet power-info-sheet">
+    <div class="grab"></div>
+    <h2 id="powerInfoTitle">人物情報</h2>
+    <p class="sheet-sub" id="powerInfoSub"></p>
+    <div id="powerInfoBody"></div>
+    <div class="sheet-actions">
+      <button type="button" class="btn" id="powerInfoClose">閉じる</button>
     </div>
   </div>
 </div>
@@ -2197,6 +2233,9 @@ function askConfirm(html, okLabel, icon, onOk){
 document.getElementById("confirmCancel").addEventListener("click", function(){
   confirmCallback = null;
   closeBackdrop("confirmBackdrop");
+});
+document.getElementById("powerInfoClose").addEventListener("click", function(){
+  closeBackdrop("powerInfoBackdrop");
 });
 document.getElementById("confirmOk").addEventListener("click", function(){
   closeBackdrop("confirmBackdrop");
@@ -4322,6 +4361,111 @@ function techniqueCompactHTML(id, limit){
   }).join("") + '</div>';
 }
 
+/* ---------- 強さタブの人物情報 ----------
+   選択中の編の終わりと読了ラインの小さい方（limit）時点で
+   判明している情報だけを表示する。人物データ側IDへの別名対応付き。
+   悪魔の実は、その時点で人物の履歴・根拠メモ・得意技のいずれかに
+   実の名前が現れている場合だけ表示する（サボのメラメラの実など、
+   後から受け継ぐ実を先出ししないため）。 */
+var POWER_CHAR_ALIAS = { kuzan:"aokiji", sakazuki:"akainu", borsalino:"kizaru", bigmom:"big-mom" };
+function powerCharId(powerId){ return POWER_CHAR_ALIAS[powerId] || powerId; }
+function powerBountyAt(c, limit){
+  var best = null, sawZero = false;
+  (c.history || []).forEach(function(e){
+    if(e.chapter <= limit && e.bounty !== undefined && e.bounty !== null){
+      if(e.bounty > 0 && (best === null || e.bounty > best)) best = e.bounty;
+      if(e.bounty === 0) sawZero = true;
+    }
+  });
+  if(best !== null) return best;
+  return sawZero ? 0 : null;
+}
+function powerFruitAt(c, limit, extraText){
+  if(!c || !c.devilFruitId) return null;
+  var f = fruitById(c.devilFruitId);
+  if(!f || f.firstAppearanceChapter > limit) return null;
+  var fs = mergeHistory(f.history, limit);
+  if(!fs.name) return null;
+  var hay = extraText || "";
+  (c.history || []).forEach(function(e){
+    if(e.chapter <= limit) hay += " " + (e.summary || "") + " " + (e.name || "") + " " + (e.affiliation || "");
+  });
+  var techs = techniquesFor(c.id, limit);
+  techs.forEach(function(t){ hay += " " + t[0] + " " + (t[3] || ""); });
+  var core = fs.name.replace(/の実.*$/, "");
+  var known = hay.indexOf(fs.name) !== -1 ||
+    (core.length >= 2 && hay.indexOf(core) !== -1) ||
+    techs.some(function(t){ return t[2] === "悪魔の実"; });
+  if(!known) return null;
+  return { name:fs.name, category:fs.category || "" };
+}
+function powerInfoHTML(r, arcIdx, inSheet){
+  var limit = Math.min(currentChapter(), POWER_ARCS[arcIdx].end);
+  var c = characterById(powerCharId(r.id));
+  var rows = "";
+  rows += '<div class="kv"><span class="k">所属</span><span class="v">' + esc(r.affiliation || "不明") + '</span></div>';
+  if(c && c.firstAppearanceChapter <= limit){
+    rows += '<div class="kv"><span class="k">初登場</span><span class="v">第' + c.firstAppearanceChapter +
+      '話（' + esc(arcNameFor(c.firstAppearanceChapter)) + '）</span></div>';
+  }
+  var fruit = powerFruitAt(c, limit, r.note + " " + r.affiliation);
+  if(fruit){
+    rows += '<div class="kv"><span class="k">悪魔の実</span><span class="v">' + esc(fruit.name) +
+      (fruit.category ? '（' + esc(fruit.category) + '）' : '') + '</span></div>';
+  }
+  if(c){
+    var bounty = powerBountyAt(c, limit);
+    rows += '<div class="kv"><span class="k">懸賞金</span>' +
+      (bounty !== null && bounty > 0
+        ? '<span class="v mono">' + esc(formatBounty(bounty)) + 'ベリー</span>'
+        : '<span class="v">' + esc(bounty === 0 ? "なし" : (formatBounty(bounty) || "不明")) + '</span>') + '</div>';
+  }
+  var stats = "";
+  if(inSheet){
+    var labels = powerAxisLabels(arcIdx);
+    stats = '<div class="pi-stats">' + labels.map(function(label,i){
+      return '<span class="pi-stat">' + esc(label) + '<b>' + r.stats[i] + '</b></span>';
+    }).join("") + '<span class="pi-stat">総合<b>' + r.total + '</b></span></div>';
+  }
+  var hint = null;
+  if(c){
+    hint = nextHintChapter(c.history, "chapter");
+    var techHint = TECHNIQUES[r.id]
+      ? nextHintChapter(TECHNIQUES[r.id].map(function(t){ return { chapter:t[1] }; }), "chapter") : null;
+    if(techHint && (!hint || techHint < hint)) hint = techHint;
+  }
+  var actions = "";
+  if(inSheet && r.id !== state.powerA && r.id !== state.powerB){
+    actions += '<button type="button" class="pi-btn" data-action="power-info-pick" data-id="' + esc(r.id) +
+      '">比較Bにセット</button>';
+  }
+  if(c && c.firstAppearanceChapter <= currentChapter()){
+    actions += '<button type="button" class="pi-btn" data-action="open-detail" data-type="character" data-id="' +
+      esc(c.id) + '">人物詳細を開く</button>';
+  }
+  return '<div class="power-info">' +
+    '<div class="pi-head"><span class="pi-name">' + esc(r.name) + '</span>' +
+      '<span class="pi-arc">' + esc(POWER_ARCS[arcIdx].name) + '時点</span></div>' +
+    '<div class="pi-grid">' + rows + '</div>' + stats +
+    '<p class="pi-note">' + esc(r.note) + '</p>' +
+    techniqueCompactHTML(r.id, limit) +
+    (hint ? '<p class="pi-lock">' + lockBadgeHTML(hint) + '</p>' : '') +
+    (actions ? '<div class="pi-actions">' + actions + '</div>' : '') +
+  '</div>';
+}
+var powerInfoState = { id:null, arcIdx:0 };
+function openPowerInfo(powerId, arcIdx){
+  var ranking = powerRanking(arcIdx);
+  var r = ranking.filter(function(x){ return x.id === powerId; })[0];
+  if(!r) return;
+  powerInfoState = { id:powerId, arcIdx:arcIdx };
+  document.getElementById("powerInfoTitle").textContent = r.name;
+  document.getElementById("powerInfoSub").textContent =
+    POWER_ARCS[arcIdx].name + "時点の情報です（読了ライン第" + currentChapter() + "話まで）。";
+  document.getElementById("powerInfoBody").innerHTML = powerInfoHTML(r, arcIdx, true);
+  openBackdrop("powerInfoBackdrop");
+}
+
 function powerVisibleArcs(){
   return POWER_ARCS.filter(function(a){ return a.start <= currentChapter(); });
 }
@@ -4445,23 +4589,26 @@ function powerHTML(){
         '<span class="total">総合 ' + b.total + '</span></div>' +
     '</div>';
 
-  var techLimit = Math.min(currentChapter(), POWER_ARCS[arcIdx].end);
   var notes =
-    '<div class="power-note"><span class="nm" style="color:#9B1B30">' + esc(a.name) + '</span>' +
-      '<p>' + esc(a.note) + '</p>' + techniqueCompactHTML(a.id, techLimit) + '</div>' +
-    '<div class="power-note"><span class="nm" style="color:#2C4A73">' + esc(b.name) + '</span>' +
-      '<p>' + esc(b.note) + '</p>' + techniqueCompactHTML(b.id, techLimit) + '</div>';
+    '<div class="power-note"><span class="nm" style="color:#9B1B30">● 比較A</span>' +
+      powerInfoHTML(a, arcIdx, false) + '</div>' +
+    '<div class="power-note"><span class="nm" style="color:#2C4A73">● 比較B</span>' +
+      powerInfoHTML(b, arcIdx, false) + '</div>';
 
   var rows = ranking.map(function(r,i){
     var badge = r.id === a.id ? '<span class="badge a">A</span>'
               : (r.id === b.id ? '<span class="badge b">B</span>' : "");
     var picked = r.id === a.id ? " picked-a" : (r.id === b.id ? " picked-b" : "");
-    return '<button type="button" class="power-rank-row' + picked + '" data-action="power-pick" data-id="' + r.id + '">' +
+    return '<div class="power-rank-row' + picked + '">' +
+      '<button type="button" class="power-rank-pick" data-action="power-pick" data-id="' + r.id +
+        '" aria-label="' + esc(r.name) + 'を比較にセット">' +
       '<span class="power-rank-num' + (i === 0 ? " top1" : "") + '">' + (i + 1) + '</span>' +
       '<span class="power-rank-main"><span class="power-rank-name">' + esc(r.name) + badge + '</span>' +
       '<span class="power-rank-aff">' + esc(r.affiliation) + '</span>' +
       '<span class="power-rank-bar"><i style="width:' + Math.round(r.total / 600 * 100) + '%"></i></span></span>' +
-      '<span class="power-rank-total">' + r.total + '<small>総合</small></span></button>';
+      '<span class="power-rank-total">' + r.total + '<small>総合</small></span></button>' +
+      '<button type="button" class="power-rank-info" data-action="power-info" data-id="' + r.id +
+        '" aria-label="' + esc(r.name) + 'の人物情報を見る">ⓘ</button></div>';
   }).join("");
 
   return '<div class="view-head"><h1>強さチャート</h1><span class="en">POWER</span>' +
@@ -4472,7 +4619,7 @@ function powerHTML(){
     '<section class="power-card" id="powerChartCard"><h2>⚓ 比較チャート ― ' + esc(POWER_ARCS[arcIdx].name) + '</h2>' +
       compare + powerRadarSVG(a, b, labels) + legend + notes + '</section>' +
     '<section class="power-card"><h2>🏆 強さランキング ― ' + esc(POWER_ARCS[arcIdx].name) + '</h2>' +
-      '<p class="power-disclaimer">タップすると比較Bにセットされます（比較AをタップするとAとBが入れ替わります）。総合値は6軸の合計（最大600）です。</p>' +
+      '<p class="power-disclaimer">行をタップすると比較Bにセットされ、ⓘでその人物の情報が見られます（比較AをタップするとAとBが入れ替わります）。総合値は6軸の合計（最大600）です。</p>' +
       rows + '</section>';
 }
 
@@ -4490,8 +4637,25 @@ mainEl.addEventListener("click", function(e){
   var action = el.dataset.action;
 
   if(action === "open-detail"){
+    closeBackdrop("powerInfoBackdrop");
     state.detailStack.push({ type:el.dataset.type, id:el.dataset.id, revealed:{} });
     render(true);
+  }
+  else if(action === "power-info"){
+    var arcIdxNow = 0;
+    POWER_ARCS.forEach(function(arc,i){ if(arc.id === state.powerArcId) arcIdxNow = i; });
+    openPowerInfo(el.dataset.id, arcIdxNow);
+  }
+  else if(action === "power-info-pick"){
+    if(el.dataset.id === state.powerA){
+      var tmp3 = state.powerA; state.powerA = state.powerB; state.powerB = tmp3;
+    }else{
+      state.powerB = el.dataset.id;
+    }
+    closeBackdrop("powerInfoBackdrop");
+    render(false);
+    var card2 = document.getElementById("powerChartCard");
+    if(card2) card2.scrollIntoView({ behavior:"smooth", block:"start" });
   }
   else if(action === "back"){
     state.detailStack.pop(); /* revealed は破棄され再ロック */
