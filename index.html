@@ -4196,8 +4196,7 @@ function resetToSampleData(){
      from が読了ラインより先のレコードは使わず、それ以前のレコードへ
      フォールバックする（編の途中でも先の展開を漏らさない）。
    - 名前・所属・根拠メモもレコード時点のものを使う（未来の所属や
-     能力名を先に出さない）。「覇気」という概念名は第597話で
-     説明されるまでは軸ラベルを「気迫」と表示する。
+     能力名を先に出さない）。軸ラベルは「覇気」と表示する。
    レコード形式：[編index, from話数, 攻撃, 防御, 速度, 覇気, 悪魔の実, 経験,
                   所属, 根拠メモ, 名前上書き(任意)]
    編indexは POWER_ARCS（章マスタと同じ区分）の並び。 */
@@ -4867,10 +4866,7 @@ function powerRanking(arcIdx){
   return list;
 }
 function powerAxisLabels(arcIdx){
-  var upto = Math.min(currentChapter(), POWER_ARCS[arcIdx].end);
-  return POWER_AXES.map(function(label,i){
-    return (i === 3 && upto < 597) ? "気迫" : label;
-  });
+  return POWER_AXES.slice();
 }
 function powerRadarSVG(a, b, labels){
   var cx = 160, cy = 148, R = 104;
@@ -5004,12 +5000,12 @@ function powerHTML(){
    すべて読了ライン連動。話数は「判明・披露された話数」の目安で、
    読了ラインより先の人物・能力・関係は表示しない。 */
 var HAKI_TYPES = [
-  { key:"arm", name:"武装色", early:"見えない鎧" },
-  { key:"obs", name:"見聞色", early:"気配察知" },
-  { key:"conq", name:"覇王色", early:"威圧" }
+  { key:"arm", name:"武装色" },
+  { key:"obs", name:"見聞色" },
+  { key:"conq", name:"覇王色" }
 ];
-function hakiTypeName(t, limit){ return (limit || currentChapter()) >= 597 ? t.name : t.early; }
-function hakiWord(limit){ return (limit || currentChapter()) >= 597 ? "覇気" : "気迫"; }
+function hakiTypeName(t, limit){ return t.name; }
+function hakiWord(limit){ return "覇気"; }
 /* 人物ID → [武装色, 見聞色, 覇王色]（判明話数、0=未判明） */
 var HAKI = {
 luffy:[634,634,495], zoro:[634,634,1035], nami:[0,0,0], usopp:[0,758,0],
