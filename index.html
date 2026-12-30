@@ -1965,6 +1965,7 @@ var state = {
   foreSegment:"all", foreTheme:"all",
   memoSort:"new", memoFilter:"all", memoQuery:"",
   powerArcId:null, powerA:"luffy", powerB:null, powerRankMode:"arc", powerRankScope:"all",
+  powerRankAxis:"total",   /* "total" | 0〜5（POWER_AXESの項目順） */
   relCenter:"luffy", relType:"all", hakiFilter:"all",
   statScope:"all", statPreview:null, statPlaying:false,
   fruitRankMode:"all", fruitRankArcId:null, fruitRankAxis:"total",
@@ -5014,6 +5015,19 @@ function powerRankingAll(scope){
   list.sort(function(a,b){ return b.total - a.total || a.name.localeCompare(b.name,"ja"); });
   return list;
 }
+/* 項目ごとのランキング：総合順のリストを、指定した軸の値の順に並び替えた
+   コピーを返す（比較A/Bの選択肢など総合順の元リストは変えない）。
+   同値の場合は総合の高い順、次に名前順。表示対象は読了ライン時点で
+   既に見えている人物だけなので、並び替えで新たな情報は漏れない。 */
+function powerSortByAxis(list, axis){
+  var sorted = list.slice();
+  if(axis === "total") return sorted;
+  sorted.sort(function(a,b){
+    return b.stats[axis] - a.stats[axis] || b.total - a.total ||
+      a.name.localeCompare(b.name,"ja");
+  });
+  return sorted;
+}
 function powerAxisLabels(arcIdx){
   return POWER_AXES.slice();
 }
@@ -5073,6 +5087,11 @@ function powerHTML(){
   }
   var allMode = state.powerRankMode === "all";
   var ranking = allMode ? powerRankingAll(state.powerRankScope) : powerRanking(arcIdx);
+  var rankAxis = state.powerRankAxis;
+  if(rankAxis !== "total" && !(typeof rankAxis === "number" && rankAxis >= 0 && rankAxis < POWER_AXES.length)){
+    rankAxis = "total"; state.powerRankAxis = "total";
+  }
+  var displayRanking = powerSortByAxis(ranking, rankAxis);
   var scopeLabel = allMode ? "全キャラ（第" + currentChapter() + "話時点）" : POWER_ARCS[arcIdx].name;
   function find(id){ return ranking.filter(function(r){ return r.id === id; })[0] || null; }
   var a = find(state.powerA), b = find(state.powerB);
@@ -5116,11 +5135,22 @@ function powerHTML(){
     '<div class="power-note"><span class="nm" style="color:#2C4A73">● 比較B</span>' +
       powerInfoHTML(b, arcIdx, false, allMode) + '</div>';
 
-  var rows = ranking.map(function(r,i){
+  var axisChips = '<div class="chip-row" role="group" aria-label="ランキングの並び替えの項目">' +
+    '<button type="button" class="chip" data-action="power-rank-axis" data-value="total"' +
+      ' aria-pressed="' + (rankAxis === "total") + '">総合順</button>' +
+    POWER_AXES.map(function(label,i){
+      return '<button type="button" class="chip" data-action="power-rank-axis" data-value="' + i +
+        '" aria-pressed="' + (rankAxis === i) + '">' + esc(label) + '順</button>';
+    }).join("") + '</div>';
+
+  var rows = displayRanking.map(function(r,i){
     var badge = r.id === a.id ? '<span class="badge a">A</span>'
               : (r.id === b.id ? '<span class="badge b">B</span>' : "");
     if(allMode && r.dead) badge += '<span class="badge dead">故人</span>';
     var picked = r.id === a.id ? " picked-a" : (r.id === b.id ? " picked-b" : "");
+    var score = rankAxis === "total" ? r.total : r.stats[rankAxis];
+    var scoreLabel = rankAxis === "total" ? "総合" : POWER_AXES[rankAxis];
+    var barWidth = rankAxis === "total" ? Math.round(r.total / 600 * 100) : score;
     return '<div class="power-rank-row' + picked + '">' +
       '<button type="button" class="power-rank-pick" data-action="power-pick" data-id="' + r.id +
         '" aria-label="' + esc(r.name) + 'を比較にセット">' +
@@ -5130,9 +5160,10 @@ function powerHTML(){
           allMode ? currentChapter() : Math.min(currentChapter(), POWER_ARCS[arcIdx].end), true) + '</span>' +
       '<span class="power-rank-main"><span class="power-rank-name">' + esc(r.name) + badge + '</span>' +
       '<span class="power-rank-aff">' + esc(r.affiliation) +
-        (allMode ? '（' + esc(POWER_ARCS[r.arcIdx].name) + '時点の値）' : '') + '</span>' +
-      '<span class="power-rank-bar"><i style="width:' + Math.round(r.total / 600 * 100) + '%"></i></span></span>' +
-      '<span class="power-rank-total">' + r.total + '<small>総合</small></span></button>' +
+        (allMode ? '（' + esc(POWER_ARCS[r.arcIdx].name) + '時点の値）' : '') +
+        (rankAxis === "total" ? '' : '／総合 ' + r.total) + '</span>' +
+      '<span class="power-rank-bar"><i style="width:' + barWidth + '%"></i></span></span>' +
+      '<span class="power-rank-total">' + score + '<small>' + esc(scoreLabel) + '</small></span></button>' +
       '<button type="button" class="power-rank-info" data-action="power-info" data-id="' + r.id +
         '" aria-label="' + esc(r.name) + 'の人物情報を見る">ⓘ</button></div>';
   }).join("");
@@ -5151,13 +5182,15 @@ function powerHTML(){
       : '<div class="power-arc-row" role="group" aria-label="編の切り替え">' + chips + '</div>') +
     '<section class="power-card" id="powerChartCard"><h2>⚓ 比較チャート ― ' + esc(scopeLabel) + '</h2>' +
       compare + powerRadarSVG(a, b, labels) + legend + notes + '</section>' +
-    '<section class="power-card"><h2>🏆 強さランキング ― ' + esc(scopeLabel) + '</h2>' +
+    '<section class="power-card"><h2>🏆 強さランキング' +
+      (rankAxis === "total" ? '' : '（' + esc(POWER_AXES[rankAxis]) + '順）') +
+      ' ― ' + esc(scopeLabel) + '</h2>' + axisChips +
       '<p class="power-disclaimer">' +
       (allMode
         ? '読了ラインまでに登場した強さチャート対象の全員を、各人の最新の描写時点の値で比べています。故人は死亡時点の値です。'
         : '') +
       '悪魔の実を持たない、または能力が未判明の人物は「悪魔の実」が0のため、総合は低めに出ます。' +
-      '行をタップすると比較Bにセットされ、ⓘでその人物の情報が見られます（比較AをタップするとAとBが入れ替わります）。総合値は6軸の合計（最大600）です。</p>' +
+      '行をタップすると比較Bにセットされ、ⓘでその人物の情報が見られます（比較AをタップするとAとBが入れ替わります）。総合値は6軸の合計（最大600）で、項目チップで攻撃・防御・速度・覇気・悪魔の実・経験の順にも並び替えられます（同値の場合は総合の高い順）。</p>' +
       rows + '</section>';
 }
 
@@ -6369,6 +6402,10 @@ mainEl.addEventListener("click", function(e){
   else if(action === "power-arc"){ state.powerArcId = el.dataset.value; render(false); }
   else if(action === "power-rank-mode"){ state.powerRankMode = el.dataset.value; render(false); }
   else if(action === "power-rank-scope"){ state.powerRankScope = el.dataset.value; render(false); }
+  else if(action === "power-rank-axis"){
+    state.powerRankAxis = el.dataset.value === "total" ? "total" : parseInt(el.dataset.value, 10);
+    render(false);
+  }
   else if(action === "power-swap"){
     var tmp = state.powerA; state.powerA = state.powerB; state.powerB = tmp; render(false);
   }
