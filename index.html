@@ -135,7 +135,14 @@ nav.tab-bar button[aria-selected="true"]::before{
 .search input::placeholder{color:#A08D7C}
 .search svg{position:absolute;left:12px;top:50%;transform:translateY(-50%);width:17px;height:17px;stroke:var(--sub);fill:none;stroke-width:2;stroke-linecap:round}
 
-.chip-row{display:flex;flex-wrap:wrap;gap:8px;padding:0 0 12px}
+/* ラベル列は1行の横スクロール（端フェードはJSが付け外しする） */
+.chip-row,.power-arc-row{display:flex;flex-wrap:nowrap;gap:8px;padding:4px 2px 12px;overflow-x:auto;overflow-y:hidden;
+  scrollbar-width:none;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;scroll-snap-type:x proximity}
+.chip-row::-webkit-scrollbar,.power-arc-row::-webkit-scrollbar{display:none}
+.chip-row .chip,.power-arc-row .power-arc-chip{scroll-snap-align:start}
+.chip-row.fade-r,.power-arc-row.fade-r{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 30px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 30px),transparent)}
+.chip-row.fade-l,.power-arc-row.fade-l{-webkit-mask-image:linear-gradient(90deg,transparent,#000 30px);mask-image:linear-gradient(90deg,transparent,#000 30px)}
+.chip-row.fade-l.fade-r,.power-arc-row.fade-l.fade-r{-webkit-mask-image:linear-gradient(90deg,transparent,#000 30px,#000 calc(100% - 30px),transparent);mask-image:linear-gradient(90deg,transparent,#000 30px,#000 calc(100% - 30px),transparent)}
 .chip .cnt{font-family:var(--mono);font-size:11px;opacity:.75;margin-left:4px}
 .chip{
   flex:0 0 auto;border:1px solid var(--line-dark);background:var(--card);color:var(--sub);
@@ -563,8 +570,6 @@ button.lock-badge:active{background:var(--gold-soft);color:var(--ink)}
 }
 
 /* ---------- 強さチャート ---------- */
-.power-arc-row{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 12px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
-.power-arc-row::-webkit-scrollbar{display:none}
 .power-arc-chip{flex:0 0 auto;background:var(--card);border:1px solid var(--line-dark);border-radius:999px;
   padding:8px 16px;font-size:13px;font-weight:700;color:var(--sub);min-height:var(--tap);white-space:nowrap}
 .power-arc-chip[aria-pressed="true"]{background:linear-gradient(180deg,#E8C96A,#C9A227);border-color:var(--gold);color:#3A2A05;
@@ -1885,6 +1890,26 @@ function renderHeader(){
     btn.setAttribute("aria-selected", btn.dataset.tab === state.tab && !state.detailStack.length ? "true" : "false");
   });
 }
+/* 横スクロールのラベル列：選択中チップを中央へ寄せ、端フェードを付け外しする */
+function updateChipRowFade(row){
+  var max = row.scrollWidth - row.clientWidth;
+  row.classList.toggle("fade-l", row.scrollLeft > 4);
+  row.classList.toggle("fade-r", max > 4 && row.scrollLeft < max - 4);
+}
+function setupChipRows(){
+  mainEl.querySelectorAll(".chip-row,.power-arc-row").forEach(function(row){
+    var sel = row.querySelector('[aria-pressed="true"]');
+    if(sel && row.scrollWidth > row.clientWidth){
+      var delta = sel.getBoundingClientRect().left - row.getBoundingClientRect().left;
+      row.scrollLeft += delta - (row.clientWidth - sel.offsetWidth) / 2;
+    }
+    updateChipRowFade(row);
+    row.addEventListener("scroll", function(){ updateChipRowFade(row); }, { passive:true });
+  });
+}
+window.addEventListener("resize", function(){
+  mainEl.querySelectorAll(".chip-row,.power-arc-row").forEach(updateChipRowFade);
+});
 function render(scrollTop){
   renderHeader();
   if(state.detailStack.length){
@@ -1900,6 +1925,7 @@ function render(scrollTop){
   }else{
     mainEl.innerHTML = memosHTML();
   }
+  setupChipRows();
   if(scrollTop) window.scrollTo(0,0);
   /* マイメモを開いたら、GitHubパック一覧を一度だけ取得する */
   if(state.tab === "memos" && !state.detailStack.length && githubPacks.status === "idle"){
