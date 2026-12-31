@@ -1,10 +1,9 @@
-const CACHE_NAME = 'grand-line-log-v29';
+const CACHE_NAME = 'grand-line-log-v30';
 const PRECACHE_URLS = [
   './',
   './index.html',
   './manifest.json',
-  './icon-192.png',
-  './icon-512.png',
+  './icon.svg',
   './packs.json',
   './pack1.json',
   './pack2.json',

@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="麦わら帽子">
+  <defs>
+    <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#175D7C"/>
+      <stop offset="0.55" stop-color="#0E4260"/>
+      <stop offset="1" stop-color="#092F47"/>
+    </linearGradient>
+    <linearGradient id="straw" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#F7D774"/>
+      <stop offset="0.55" stop-color="#F0BE45"/>
+      <stop offset="1" stop-color="#DE9E26"/>
+    </linearGradient>
+    <linearGradient id="strawBrim" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#F4CE5E"/>
+      <stop offset="1" stop-color="#D9951F"/>
+    </linearGradient>
+    <linearGradient id="ribbon" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#C12735"/>
+      <stop offset="1" stop-color="#8E1424"/>
+    </linearGradient>
+    <clipPath id="domeClip">
+      <path d="M140 326 C144 224 186 132 256 132 C326 132 368 224 372 326 C330 344 182 344 140 326 Z"/>
+    </clipPath>
+  </defs>
+
+  <!-- 海の地 -->
+  <rect width="512" height="512" fill="url(#sea)"/>
+  <circle cx="256" cy="256" r="226" fill="none" stroke="#D9A441" stroke-width="7" opacity="0.9"/>
+  <circle cx="256" cy="256" r="208" fill="none" stroke="#F6F2E9" stroke-width="2.5" opacity="0.35"/>
+
+  <!-- 波 -->
+  <g fill="none" stroke="#BFE3EE" stroke-width="9" stroke-linecap="round" opacity="0.55">
+    <path d="M52 424 q28 -20 56 0 t56 0 t56 0 t56 0 t56 0 t56 0 t56 0"/>
+    <path d="M84 458 q28 -20 56 0 t56 0 t56 0 t56 0 t56 0" opacity="0.7"/>
+  </g>
+  <g fill="#F6F2E9" opacity="0.8">
+    <circle cx="92" cy="96" r="5"/>
+    <circle cx="424" cy="82" r="6"/>
+    <circle cx="448" cy="150" r="4"/>
+    <circle cx="66" cy="168" r="4"/>
+  </g>
+
+  <!-- 帽子の影 -->
+  <ellipse cx="256" cy="382" rx="188" ry="34" fill="#062334" opacity="0.45"/>
+
+  <!-- つば -->
+  <ellipse cx="256" cy="330" rx="204" ry="66" fill="url(#strawBrim)" stroke="#7A4A12" stroke-width="10"/>
+  <ellipse cx="256" cy="330" rx="176" ry="52" fill="none" stroke="#B97E1B" stroke-width="5" opacity="0.65"/>
+  <ellipse cx="256" cy="330" rx="146" ry="40" fill="none" stroke="#B97E1B" stroke-width="4" opacity="0.5"/>
+  <g stroke="#B97E1B" stroke-width="4" stroke-linecap="round" opacity="0.55">
+    <path d="M84 306 L116 322"/>
+    <path d="M104 358 L138 348"/>
+    <path d="M428 306 L396 322"/>
+    <path d="M408 358 L374 348"/>
+    <path d="M256 386 L256 372"/>
+  </g>
+
+  <!-- 冠（ドーム） -->
+  <path d="M140 326 C144 224 186 132 256 132 C326 132 368 224 372 326 C330 344 182 344 140 326 Z"
+        fill="url(#straw)" stroke="#7A4A12" stroke-width="10" stroke-linejoin="round"/>
+  <g clip-path="url(#domeClip)">
+    <!-- 麦わらの編み目 -->
+    <g fill="none" stroke="#C98F1F" stroke-width="5" opacity="0.55">
+      <path d="M150 286 C196 262 316 262 362 286"/>
+      <path d="M160 240 C202 216 310 216 352 240"/>
+      <path d="M182 196 C216 176 296 176 330 196"/>
+      <path d="M214 160 C238 148 274 148 298 160"/>
+    </g>
+    <g fill="none" stroke="#C98F1F" stroke-width="4" opacity="0.4">
+      <path d="M206 140 C196 200 192 262 194 330"/>
+      <path d="M306 140 C316 200 320 262 318 330"/>
+    </g>
+    <!-- 赤いリボン -->
+    <path d="M136 282 C190 306 322 306 376 282 L376 330 C322 354 190 354 136 330 Z" fill="url(#ribbon)"/>
+    <path d="M136 282 C190 306 322 306 376 282" fill="none" stroke="#6E0E1B" stroke-width="6"/>
+    <path d="M150 296 C200 316 312 316 362 296" fill="none" stroke="#E4656F" stroke-width="5" opacity="0.7"/>
+    <!-- ハイライト -->
+    <ellipse cx="208" cy="190" rx="34" ry="52" fill="#FFF3C4" opacity="0.45" transform="rotate(-18 208 190)"/>
+  </g>
+  <path d="M140 326 C144 224 186 132 256 132 C326 132 368 224 372 326"
+        fill="none" stroke="#7A4A12" stroke-width="10" stroke-linecap="round"/>
+
+  <!-- つば前縁の線 -->
+  <path d="M62 344 C120 388 392 388 450 344" fill="none" stroke="#7A4A12" stroke-width="7" stroke-linecap="round" opacity="0.55"/>
+</svg>
