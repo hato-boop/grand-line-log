@@ -729,6 +729,12 @@ button.lock-badge:active{background:var(--gold-soft);color:var(--ink)}
 .bar-track{height:14px;background:var(--outside);border-radius:4px;overflow:hidden;display:flex}
 .bar-track i{display:block;height:100%}
 .bar-row .b-val{font-family:var(--mono);font-size:11.5px;color:var(--sub);text-align:right}
+.stat-row{display:grid;grid-template-columns:118px 1fr 104px;gap:8px;align-items:center;font-size:12.5px;margin:7px 0}
+.stat-row .b-name{font-weight:700;overflow-wrap:anywhere;line-height:1.35}
+.stat-row .b-val{font-family:var(--mono);font-size:11.5px;color:var(--sub);text-align:right;overflow-wrap:anywhere;line-height:1.35}
+.stat-row .stat-sub{display:block;font-size:10.5px;font-weight:400;color:var(--sub);margin-top:1px}
+.stat-mini-head{font-family:var(--serif);font-weight:700;font-size:14px;margin:14px 0 4px}
+@media (max-width:380px){.stat-row{grid-template-columns:96px 1fr 84px}}
 .rank-row{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:10px 12px;margin-bottom:8px}
 .rank-num{font-family:var(--mono);font-weight:700;font-size:16px;color:var(--sub);flex:0 0 30px;text-align:center}
 .rank-num.top{color:var(--crimson)}
@@ -5700,7 +5706,7 @@ function moreHTML(){
     { tab:"relations", ico:"縁", name:"キャラクター相関図", desc:"中心人物を切り替えて、仲間・家族・敵対などの関係を線で表示します。" },
     { tab:"bounty", ico:"賞", name:"懸賞金ランキング", desc:"読了ライン時点で判明している懸賞金の順位と、金額の推移が見られます。" },
     { tab:"haki", ico:"覇", name:"使える" + hw, desc: hw + "の種類と判明した時期、" + hakiTypeName(HAKI_TYPES[2], currentChapter()) + "の持ち主一覧と推移が見られます。" },
-    { tab:"stats", ico:"統", name:"統計チャート", desc:"懸賞金×強さの散布図、勢力ごとの人数、悪魔の実の系統割合などを表示します。" },
+    { tab:"stats", ico:"統", name:"統計チャート", desc:"懸賞金×強さ、覇気の分布、年齢・身長、覚醒者、勢力の強さ合計など15種類の統計を表示します。" },
     { tab:"fruitrank", ico:"実", name:"悪魔の実ランキング", desc:"編ごと・全編のランキングと、汎用性・破壊力・希少性の軸別評価です。" },
     { tab:"diag", ico:"診", name:"キャラ診断", desc:"日常の12問から、あなたのタイプと同タイプのキャラを判定します。" },
     { tab:"memos", ico:"筆", name:"マイメモ", desc:"考察や気づきを航海日誌に残します。データの取り込み・書き出しもこちらです。" }
@@ -6023,19 +6029,23 @@ function statScatterHTML(limit){
     svg += '<circle cx="' + X(p.bounty).toFixed(1) + '" cy="' + Y(p.total).toFixed(1) + '" r="4" fill="#9B1B30" opacity="0.75"><title>' +
       esc(p.name) + ' 総合' + p.total + ' / ' + esc(formatBounty(p.bounty)) + 'ベリー</title></circle>';
   });
-  labeled.forEach(function(p){
-    svg += '<text x="' + (X(p.bounty) + 6).toFixed(1) + '" y="' + (Y(p.total) - 5).toFixed(1) + '" font-size="10" font-weight="700" fill="#2C221E">' + esc(p.name) + '</text>';
-  });
   var diag = loadDiagnosis();
+  var reserved = [];
+  var starSVG = "";
   if(diag){
     var sc = diagScores(diag.answers);
     var pseudoTotal = 330 + sc[0] * 12 + sc[2] * 14 + sc[1] * 6;
     var pseudoLog = 8.1 + sc[0] * 0.14 + sc[3] * 0.1;
     var sx = L + (pseudoLog - minLog) / (maxLog - minLog) * (W - L - Rr);
     var sy = Y(Math.max(minY, Math.min(maxY, pseudoTotal)));
-    svg += '<text x="' + sx.toFixed(1) + '" y="' + sy.toFixed(1) + '" text-anchor="middle" font-size="17" fill="#B8860B">★</text>' +
-      '<text x="' + sx.toFixed(1) + '" y="' + (sy - 12).toFixed(1) + '" text-anchor="middle" font-size="10.5" font-weight="700" fill="#8A6508">あなた</text>';
+    reserved.push({ x0:sx - 24, x1:sx + 24, y0:sy - 26, y1:sy + 6 });
+    starSVG = '<text x="' + sx.toFixed(1) + '" y="' + sy.toFixed(1) + '" text-anchor="middle" font-size="17" fill="#B8860B">★</text>' +
+      '<text x="' + sx.toFixed(1) + '" y="' + (sy - 12).toFixed(1) + '" text-anchor="middle" font-size="10.5" font-weight="700" fill="#8A6508" ' +
+      'style="paint-order:stroke;stroke:#FBF8F1;stroke-width:3px">あなた</text>';
   }
+  svg += statLabelsSVG(statPlaceLabels(labeled.map(function(p){
+    return { x:X(p.bounty), y:Y(p.total), text:statShortName(p.name), fs:10 };
+  }), { x0:L, y0:2, x1:W - 2, y1:H - B }, reserved)) + starSVG;
   svg += '</svg>';
   return '<section class="stat-card"><h2>懸賞金 × 強さの分布</h2>' +
     '<p class="s-desc">強さチャート対象で懸賞金が判明している' + pts.length + '名（' + esc(POWER_ARCS[arcIdx].name) + '時点）。縦軸は強さ総合（考察値）です。' +
@@ -6106,7 +6116,7 @@ function statCrewHTML(limit){
   var crew = ["luffy","zoro","nami","usopp","sanji","chopper","robin","franky","brook","jinbe"];
   var colors = ["#9B1B30","#2E7D5B","#D97B29","#8A6508","#2C4A73","#C26A8A","#5B3A8A","#1F7A8C","#555555","#7A4A21"];
   var arcsVisible = POWER_ARCS.filter(function(a){ return a.start <= limit; });
-  var W = 340, H = 240, L = 34, Rr = 58, T = 12, B = 30;
+  var W = 340, H = 252, L = 34, Rr = 62, T = 12, B = 52;
   function X(i){ return L + (arcsVisible.length <= 1 ? 0 : i / (arcsVisible.length - 1)) * (W - L - Rr); }
   function Y(t){ return T + (600 - t) / 450 * (H - T - B); }
   var svg = '<svg class="stat-svg" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="麦わらの一味の成長">';
@@ -6114,6 +6124,7 @@ function statCrewHTML(limit){
     svg += '<line x1="' + L + '" y1="' + Y(t) + '" x2="' + (W - Rr) + '" y2="' + Y(t) + '" stroke="#E4DAC6"/>' +
       '<text x="' + (L - 4) + '" y="' + (Y(t) + 3) + '" text-anchor="end" font-size="10" fill="#6B5B53">' + t + '</text>';
   });
+  var endLabels = [];
   crew.forEach(function(id, ci){
     var pc = POWER_CHARS.filter(function(c){ return c.id === id; })[0];
     if(!pc) return;
@@ -6128,23 +6139,590 @@ function statCrewHTML(limit){
         pts.map(function(p){ return p[0].toFixed(1) + ',' + p[1].toFixed(1); }).join(" ") + '"/>';
     }
     var last = pts[pts.length - 1];
-    svg += '<circle cx="' + last[0].toFixed(1) + '" cy="' + last[1].toFixed(1) + '" r="3.5" fill="' + colors[ci] + '"/>' +
-      '<text x="' + (last[0] + 6).toFixed(1) + '" y="' + (last[1] + 3).toFixed(1) + '" font-size="10" font-weight="700" fill="' + colors[ci] + '">' +
-      esc(last[2].replace(/^モンキー・D・|^ロロノア・|^トニートニー・|^ニコ・/, "")) + '</text>';
+    svg += '<circle cx="' + last[0].toFixed(1) + '" cy="' + last[1].toFixed(1) + '" r="3.5" fill="' + colors[ci] + '"/>';
+    endLabels.push({ y:last[1], x:last[0], color:colors[ci], text:statShortName(last[2]) });
+  });
+  statSpreadY(endLabels, 13, T + 2, H - B).forEach(function(p){
+    if(Math.abs(p.ly - p.y) > 4){
+      svg += '<line x1="' + (p.x + 4).toFixed(1) + '" y1="' + p.y.toFixed(1) + '" x2="' + (W - Rr + 5) +
+        '" y2="' + (p.ly - 3).toFixed(1) + '" stroke="' + p.color + '" stroke-width="1" opacity="0.55"/>';
+    }
+    svg += '<text x="' + (W - Rr + 7) + '" y="' + (p.ly + 3).toFixed(1) +
+      '" font-size="10" font-weight="700" fill="' + p.color + '">' + esc(p.text) + '</text>';
   });
   arcsVisible.forEach(function(arc, i){
-    if(i % 2 === 0 || i === arcsVisible.length - 1){
-      svg += '<text x="' + X(i).toFixed(1) + '" y="' + (H - 8) + '" text-anchor="middle" font-size="8.5" fill="#6B5B53">' +
-        esc(arc.name.replace("編","")) + '</text>';
-    }
+    svg += '<text transform="translate(' + X(i).toFixed(1) + ' ' + (H - B + 9) + ') rotate(-30)" ' +
+      'text-anchor="end" font-size="8.5" fill="#6B5B53">' + esc(statArcShort(arc)) + '</text>';
   });
   svg += '</svg>';
   return '<section class="stat-card"><h2>麦わらの一味の成長</h2>' +
     '<p class="s-desc">編ごとの強さ総合（考察値）の推移です。読了ラインより先の編は描きません。</p>' + svg + '</section>';
 }
+/* ---------- 統計の共通ヘルパー（ラベル重なり回避など） ---------- */
+function statNameAt(c, limit){
+  if(!c) return "";
+  var s = mergeHistory(c.history || [], limit);
+  return s.name || c.defaultName || "";
+}
+function statShortName(name){
+  return String(name || "").replace(/^モンキー・D・|^ロロノア・|^トニートニー・|^ニコ・|^ポートガス・D・|^トラファルガー・|^ユースタス・|^シャーロット・|^フィガーランド・|^ジェイガルシア・|^マーカス・|^トップマン・|^イーザンバロン・V・|^シェパード・/, "");
+}
+var STAT_ARC_SHORT = {
+  arc_east_blue:"東の海", arc_alabasta:"アラバスタ", arc_skypiea:"空島",
+  arc_water7:"W7", arc_thriller_bark:"スリラー", arc_summit_war:"頂上戦争",
+  arc_fishman_island:"魚人島", arc_punk_hazard:"PH", arc_dressrosa:"ドレスローザ",
+  arc_zou:"ゾウ", arc_whole_cake:"WCI", arc_levely:"レヴェリー",
+  arc_wano:"ワノ国", arc_egghead:"エッグヘッド", arc_elbaf:"エルバフ"
+};
+function statArcShort(arc){ return STAT_ARC_SHORT[arc.id] || arc.name.replace(/編$/, ""); }
+/* 軸の目盛りを丸い数値にする */
+function statTicks(maxVal, divisions){
+  divisions = divisions || 4;
+  if(!(maxVal > 0)) return [0];
+  var raw = maxVal / divisions;
+  var mag = Math.pow(10, Math.floor(Math.log10(raw)));
+  var norm = raw / mag;
+  var step = (norm <= 1 ? 1 : norm <= 2 ? 2 : norm <= 2.5 ? 2.5 : norm <= 5 ? 5 : 10) * mag;
+  if(maxVal >= 1 && step < 1) step = 1;
+  var ticks = [];
+  for(var v = 0; ; v += step){
+    ticks.push(Math.round(v * 1000) / 1000);
+    if(v >= maxVal) break;
+  }
+  return ticks;
+}
+function statTextWidth(text, fs){
+  var w = 0;
+  String(text).split("").forEach(function(ch){
+    w += (ch.charCodeAt(0) < 128 ? 0.55 : 1) * fs;
+  });
+  return w;
+}
+/* 散布図などの点ラベルを、重ならない位置に置く。置けないラベルは省く。
+   items: [{x,y,text,fs}] / bounds:{x0,y0,x1,y1} / reserved: 既に置かれた矩形 */
+function statPlaceLabels(items, bounds, reserved){
+  var placed = (reserved || []).slice();
+  var offsets = [
+    [7,-6,"start"],[7,13,"start"],[-7,-6,"end"],[-7,13,"end"],
+    [0,-11,"middle"],[0,17,"middle"],[11,3,"start"],[-11,3,"end"],
+    [13,-15,"start"],[-13,-15,"end"],[13,20,"start"],[-13,20,"end"],
+    [18,-24,"start"],[-18,-24,"end"],[18,28,"start"],[-18,28,"end"],
+    [26,-6,"start"],[26,13,"start"],[-26,-6,"end"],[-26,13,"end"],
+    [0,-24,"middle"],[0,30,"middle"],[34,3,"start"],[-34,3,"end"],
+    [26,-34,"start"],[-26,-34,"end"],[26,38,"start"],[-26,38,"end"],
+    [-42,-18,"end"],[-42,24,"end"],[42,-18,"start"],[42,24,"start"],
+    [-58,3,"end"],[58,3,"start"],[0,-36,"middle"],[0,42,"middle"]
+  ];
+  function boxFor(it, lx, ly, anchor){
+    var w = statTextWidth(it.text, it.fs || 10);
+    var x0 = anchor === "start" ? lx : (anchor === "end" ? lx - w : lx - w / 2);
+    return { x0:x0, x1:x0 + w, y0:ly - (it.fs || 10), y1:ly + 3 };
+  }
+  function overlaps(a, b){
+    return a.x0 < b.x1 + 2 && b.x0 < a.x1 + 2 && a.y0 < b.y1 + 1 && b.y0 < a.y1 + 1;
+  }
+  return items.map(function(it){
+    for(var i = 0; i < offsets.length; i++){
+      var lx = it.x + offsets[i][0], ly = it.y + offsets[i][1], anchor = offsets[i][2];
+      var box = boxFor(it, lx, ly, anchor);
+      if(box.x0 < bounds.x0 || box.x1 > bounds.x1 || box.y0 < bounds.y0 || box.y1 > bounds.y1) continue;
+      if(placed.some(function(p){ return overlaps(box, p); })) continue;
+      placed.push(box);
+      return { text:it.text, x:it.x, y:it.y, lx:lx, ly:ly, anchor:anchor, fs:it.fs || 10, fill:it.fill || "#2C221E" };
+    }
+    return null;
+  }).filter(function(p){ return p; });
+}
+function statLabelsSVG(labels){
+  return labels.map(function(p){
+    var dx = p.lx - p.x, dy = p.ly - p.y;
+    var leader = Math.sqrt(dx * dx + dy * dy) > 13
+      ? '<line x1="' + p.x.toFixed(1) + '" y1="' + p.y.toFixed(1) + '" x2="' +
+        (p.lx + (p.anchor === "start" ? -2 : p.anchor === "end" ? 2 : 0)).toFixed(1) + '" y2="' +
+        (p.ly - 3).toFixed(1) + '" stroke="#B9A98F" stroke-width="1"/>'
+      : "";
+    return leader + '<text x="' + p.lx.toFixed(1) + '" y="' + p.ly.toFixed(1) +
+      '" text-anchor="' + p.anchor + '" font-size="' + p.fs + '" font-weight="700" fill="' + p.fill +
+      '" style="paint-order:stroke;stroke:#FBF8F1;stroke-width:3px;stroke-linejoin:round">' +
+      esc(p.text) + '</text>';
+  }).join("");
+}
+/* 折れ線の右端ラベルなどを縦にずらして重なりを避ける */
+function statSpreadY(items, minGap, top, bottom){
+  var sorted = items.slice().sort(function(a,b){ return a.y - b.y; });
+  sorted.forEach(function(it, i){
+    it.ly = Math.max(it.y, top + i * minGap);
+    if(i > 0) it.ly = Math.max(it.ly, sorted[i - 1].ly + minGap);
+  });
+  for(var i = sorted.length - 1; i >= 0; i--){
+    var maxY = bottom - (sorted.length - 1 - i) * minGap;
+    if(sorted[i].ly > maxY) sorted[i].ly = maxY;
+    if(i > 0 && sorted[i - 1].ly > sorted[i].ly - minGap) sorted[i - 1].ly = sorted[i].ly - minGap;
+  }
+  return sorted;
+}
+function statBarRow(name, widthPct, color, val, sub){
+  return '<div class="stat-row"><span class="b-name" title="' + esc(name) + '">' + esc(name) +
+    (sub ? '<small class="stat-sub">' + esc(sub) + '</small>' : '') + '</span>' +
+    '<span class="bar-track"><i style="width:' + Math.max(0, Math.min(100, widthPct)).toFixed(1) +
+    '%;background:' + color + '"></i></span>' +
+    '<span class="b-val">' + esc(val) + '</span></div>';
+}
+function statEmptyNote(text){
+  return '<p class="s-desc" style="margin:0">' + esc(text) + '</p>';
+}
+/* ---------- 1. 覇気の分布 ---------- */
+function statHakiHTML(limit){
+  var colors = { arm:"#5B3A8A", obs:"#1F5C6E", conq:"#B8860B" };
+  var scope = statScopeChars(limit);
+  var scopeIds = {};
+  scope.forEach(function(c){ scopeIds[c.id] = true; });
+  var counts = HAKI_TYPES.map(function(t, i){
+    return scope.filter(function(c){
+      var h = HAKI[c.id];
+      return h && h[i] && h[i] <= limit;
+    }).length;
+  });
+  var maxCount = Math.max.apply(null, counts.concat([1]));
+  var bars = HAKI_TYPES.map(function(t, i){
+    var pct = scope.length ? Math.round(counts[i] / scope.length * 100) : 0;
+    return statBarRow(hakiTypeName(t, limit), counts[i] / maxCount * 100, colors[t.key],
+      counts[i] + "名（" + pct + "%）");
+  }).join("");
+  /* 編ごとの累計（折れ線） */
+  var arcsVisible = POWER_ARCS.filter(function(a){ return a.start <= limit; });
+  var series = HAKI_TYPES.map(function(t, ti){
+    return arcsVisible.map(function(arc){
+      var upto = Math.min(arc.end, limit);
+      return characters.filter(function(c){
+        if(c.firstAppearanceChapter > upto) return false;
+        if(state.statScope === "active" && !isActiveAt(c, upto)) return false;
+        var h = HAKI[c.id];
+        return h && h[ti] && h[ti] <= upto;
+      }).length;
+    });
+  });
+  var maxY = Math.max.apply(null, series.reduce(function(a,s){ return a.concat(s); }, [1]));
+  var ticks = statTicks(maxY, 5);
+  var topTick = ticks[ticks.length - 1] || 1;
+  var W = 340, H = 238, L = 34, Rr = 74, T = 12, B = 52;
+  function X(i){ return L + (arcsVisible.length <= 1 ? 0 : i / (arcsVisible.length - 1)) * (W - L - Rr); }
+  function Y(v){ return T + (topTick - v) / topTick * (H - T - B); }
+  var svg = '<svg class="stat-svg" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="覇気の所有者数の推移">';
+  ticks.forEach(function(v){
+    svg += '<line x1="' + L + '" y1="' + Y(v).toFixed(1) + '" x2="' + (W - Rr) + '" y2="' + Y(v).toFixed(1) +
+      '" stroke="#E4DAC6"/><text x="' + (L - 4) + '" y="' + (Y(v) + 3).toFixed(1) +
+      '" text-anchor="end" font-size="10" fill="#6B5B53">' + v + '</text>';
+  });
+  var endLabels = [];
+  HAKI_TYPES.forEach(function(t, ti){
+    var pts = series[ti].map(function(v, i){ return [X(i), Y(v)]; });
+    if(pts.length > 1){
+      svg += '<polyline fill="none" stroke="' + colors[t.key] + '" stroke-width="2.2" points="' +
+        pts.map(function(p){ return p[0].toFixed(1) + "," + p[1].toFixed(1); }).join(" ") + '"/>';
+    }
+    var last = pts[pts.length - 1];
+    if(last){
+      svg += '<circle cx="' + last[0].toFixed(1) + '" cy="' + last[1].toFixed(1) + '" r="3.5" fill="' + colors[t.key] + '"/>';
+      endLabels.push({ y:last[1], x:last[0], color:colors[t.key],
+        text:hakiTypeName(t, limit) + " " + series[ti][series[ti].length - 1] + "名" });
+    }
+  });
+  statSpreadY(endLabels, 14, T + 4, H - B).forEach(function(p){
+    if(Math.abs(p.ly - p.y) > 4){
+      svg += '<line x1="' + (p.x + 4).toFixed(1) + '" y1="' + p.y.toFixed(1) + '" x2="' + (W - Rr + 5) +
+        '" y2="' + (p.ly - 3).toFixed(1) + '" stroke="' + p.color + '" stroke-width="1" opacity="0.55"/>';
+    }
+    svg += '<text x="' + (W - Rr + 7) + '" y="' + (p.ly + 3).toFixed(1) +
+      '" font-size="10.5" font-weight="700" fill="' + p.color + '">' + esc(p.text) + '</text>';
+  });
+  arcsVisible.forEach(function(arc, i){
+    svg += '<text transform="translate(' + X(i).toFixed(1) + ' ' + (H - B + 9) + ') rotate(-30)" ' +
+      'text-anchor="end" font-size="8.5" fill="#6B5B53">' + esc(statArcShort(arc)) + '</text>';
+  });
+  svg += '</svg>';
+  return '<section class="stat-card"><h2>' + esc(hakiWord(limit)) + 'の分布と増え方</h2>' +
+    '<p class="s-desc">第' + limit + '話時点で判明している所有者数です（登場人物' + scope.length +
+    '名中の割合）。下の折れ線は編の終わり時点の累計人数で、現役のみのときはその時点の生存者だけを数えます。</p>' +
+    bars + svg + '</section>';
+}
+/* ---------- 2. 悪魔の実の覚醒者 ---------- */
+function statAwakenedHTML(limit){
+  var list = [];
+  devilFruits.forEach(function(f){
+    if(f.firstAppearanceChapter > limit) return;
+    var awake = null;
+    (f.history || []).slice().sort(function(a,b){ return a.chapter - b.chapter; }).forEach(function(h){
+      if(!awake && h.isAwakened && h.chapter <= limit) awake = h;
+    });
+    if(!awake) return;
+    var user = fruitUserAt(f, limit);
+    if(state.statScope === "active" && user && !isActiveAt(user, limit)) return;
+    var fs = mergeHistory(f.history, limit);
+    list.push({ f:f, name:fs.name || "名称不明の実", user:user,
+      awakeChapter:awake.chapter, span:awake.chapter - f.firstAppearanceChapter });
+  });
+  list.sort(function(a,b){ return a.awakeChapter - b.awakeChapter; });
+  var maxSpan = Math.max.apply(null, list.map(function(r){ return r.span; }).concat([1]));
+  var body = list.length ? list.map(function(r){
+    return statBarRow(statShortName(r.user ? statNameAt(r.user, limit) : "能力者不明"),
+      r.span / maxSpan * 100, "#B8860B",
+      "初出から" + r.span + "話",
+      r.name + "／初出 第" + r.f.firstAppearanceChapter + "話 → 覚醒判明 第" + r.awakeChapter + "話");
+  }).join("") : statEmptyNote("この時点では、覚醒が判明している悪魔の実はまだありません。");
+  return '<section class="stat-card"><h2>悪魔の実の覚醒者</h2>' +
+    '<p class="s-desc">第' + limit + '話時点で覚醒が判明している' + list.length +
+    '件です。バーの長さは、実の初出から覚醒が判明するまでの話数の差です。</p>' + body + '</section>';
+}
+/* ---------- 3. 登場話数のランキング ---------- */
+function statAppearanceHTML(limit){
+  var list = statScopeChars(limit).map(function(c){
+    var arcsSpanned = POWER_ARCS.filter(function(a){
+      return a.start <= limit && a.end >= c.firstAppearanceChapter;
+    }).length;
+    return { c:c, name:statNameAt(c, limit), span:limit - c.firstAppearanceChapter + 1, arcs:arcsSpanned };
+  }).sort(function(a,b){ return b.span - a.span || a.c.firstAppearanceChapter - b.c.firstAppearanceChapter; })
+    .slice(0, 10);
+  var maxSpan = Math.max.apply(null, list.map(function(r){ return r.span; }).concat([1]));
+  return '<section class="stat-card"><h2>登場からの話数ランキング</h2>' +
+    '<p class="s-desc">初登場から第' + limit + '話までの話数（両端を含む）の上位10名です。編数はその期間にまたいだ編の数で、全編に登場したという意味ではありません。</p>' +
+    list.map(function(r, i){
+      return statBarRow((i + 1) + ". " + statShortName(r.name), r.span / maxSpan * 100, "#2C4A73",
+        r.span + "話／" + r.arcs + "編", "初登場 第" + r.c.firstAppearanceChapter + "話");
+    }).join("") + '</section>';
+}
+/* ---------- 4. 年齢と強さ ---------- */
+/* 強さ対象の年齢：[2年前, 2年後（第634話以降）, 推定フラグ]。分かる範囲のみ。 */
+var STAT_AGES = {
+luffy:[17,19], zoro:[19,21], nami:[18,20], usopp:[17,19], sanji:[19,21],
+chopper:[15,17], robin:[28,30], franky:[34,36], brook:[88,90], jinbe:[44,46],
+shanks:[37,39], mihawk:[41,43], smoker:[34,36], arlong:[39,41,1], buggy:[37,39],
+crocodile:[44,46], ace:[20,20], enel:[37,39,1], teach:[38,40], whitebeard:[72,72],
+garp:[76,78], lucci:[28,30], kuzan:[47,49], moria:[48,50], kuma:[45,47],
+hancock:[29,31], doflamingo:[39,41], kid:[21,23], law:[24,26], sakazuki:[53,55],
+borsalino:[56,58], rayleigh:[76,78], fujitora:[54,54], sabo:[20,22],
+katakuri:[48,48], bigmom:[68,68], kaido:[59,59], roger:[53,53], sengoku:[77,79],
+dragon:[53,55,1], marco:[43,45], king:[47,47], queen:[56,56], jack:[28,28],
+yamato:[28,28], oden:[39,39], beckman:[48,50], shiryu:[42,44], cracker:[45,45],
+smoothie:[35,35], shamrock:[39,39,1]
+};
+function statAgeHTML(limit){
+  var arcIdx = arcIdxAt(limit);
+  var ranking = powerRankingAt(arcIdx, limit).filter(function(r){
+    if(state.statScope !== "active") return true;
+    var c = characterById(powerCharId(r.id));
+    return !c || isActiveAt(c, limit);
+  });
+  var pts = [];
+  ranking.forEach(function(r){
+    var a = STAT_AGES[r.id];
+    if(!a) return;
+    var c = characterById(powerCharId(r.id));
+    if(c && c.firstAppearanceChapter > limit) return;
+    pts.push({ name:statShortName(r.name), age:limit >= 634 ? a[1] : a[0],
+      estimated:!!a[2], total:r.total });
+  });
+  if(pts.length < 2){
+    return '<section class="stat-card"><h2>年齢 × 強さの分布</h2>' +
+      statEmptyNote("この時点では、年齢が分かる強さ対象がまだ少ないため表示できません。") + '</section>';
+  }
+  var W = 340, H = 260, L = 38, Rr = 14, T = 16, B = 36;
+  var minAge = 0, maxAge = 90, minY = 150, maxY = 600;
+  function X(age){ return L + (age - minAge) / (maxAge - minAge) * (W - L - Rr); }
+  function Y(t){ return T + (maxY - t) / (maxY - minY) * (H - T - B); }
+  var avgAge = pts.reduce(function(s,p){ return s + p.age; }, 0) / pts.length;
+  var avgTotal = pts.reduce(function(s,p){ return s + p.total; }, 0) / pts.length;
+  var svg = '<svg class="stat-svg" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="年齢と強さの散布図">';
+  [0,20,40,60,80].forEach(function(age){
+    svg += '<line x1="' + X(age).toFixed(1) + '" y1="' + T + '" x2="' + X(age).toFixed(1) + '" y2="' + (H - B) +
+      '" stroke="#E4DAC6"/><text x="' + X(age).toFixed(1) + '" y="' + (H - B + 16) +
+      '" text-anchor="middle" font-size="10" fill="#6B5B53">' + age + '歳</text>';
+  });
+  [200,300,400,500,600].forEach(function(t){
+    svg += '<line x1="' + L + '" y1="' + Y(t).toFixed(1) + '" x2="' + (W - Rr) + '" y2="' + Y(t).toFixed(1) +
+      '" stroke="#E4DAC6"/><text x="' + (L - 5) + '" y="' + (Y(t) + 3).toFixed(1) +
+      '" text-anchor="end" font-size="10" fill="#6B5B53">' + t + '</text>';
+  });
+  svg += '<line x1="' + X(avgAge).toFixed(1) + '" y1="' + T + '" x2="' + X(avgAge).toFixed(1) + '" y2="' + (H - B) +
+    '" stroke="#B8860B" stroke-dasharray="4 3"/>' +
+    '<line x1="' + L + '" y1="' + Y(avgTotal).toFixed(1) + '" x2="' + (W - Rr) + '" y2="' + Y(avgTotal).toFixed(1) +
+    '" stroke="#B8860B" stroke-dasharray="4 3"/>';
+  var reserved = [
+    { x0:X(avgAge) - 26, x1:X(avgAge) + 26, y0:T - 2, y1:T + 12 },
+    { x0:L + 2, x1:L + 54, y0:Y(avgTotal) - 14, y1:Y(avgTotal) - 1 }
+  ];
+  svg += '<text x="' + X(avgAge).toFixed(1) + '" y="' + (T + 9) + '" text-anchor="middle" font-size="9.5" fill="#8A6508" ' +
+    'style="paint-order:stroke;stroke:#FBF8F1;stroke-width:3px">平均年齢</text>' +
+    '<text x="' + (L + 4) + '" y="' + (Y(avgTotal) - 4).toFixed(1) + '" font-size="9.5" fill="#8A6508" ' +
+    'style="paint-order:stroke;stroke:#FBF8F1;stroke-width:3px">平均総合</text>';
+  pts.forEach(function(p){
+    svg += '<circle cx="' + X(p.age).toFixed(1) + '" cy="' + Y(p.total).toFixed(1) + '" r="4" fill="' +
+      (p.estimated ? "#8A7A68" : "#2C4A73") + '" opacity="0.78"><title>' + esc(p.name) + " " + p.age + "歳" +
+      (p.estimated ? "（推定）" : "") + " / 総合" + p.total + '</title></circle>';
+  });
+  var labeled = pts.slice().sort(function(a,b){ return b.total - a.total; }).slice(0, 5);
+  var oldest = pts.slice().sort(function(a,b){ return b.age - a.age; })[0];
+  if(oldest && labeled.indexOf(oldest) === -1) labeled.push(oldest);
+  svg += statLabelsSVG(statPlaceLabels(labeled.map(function(p){
+    return { x:X(p.age), y:Y(p.total), text:p.name, fs:10 };
+  }), { x0:L, y0:2, x1:W - 2, y1:H - B }, reserved));
+  svg += '<text x="' + (W - Rr) + '" y="' + (H - 4) + '" text-anchor="end" font-size="10" fill="#6B5B53">年齢 →</text></svg>';
+  return '<section class="stat-card"><h2>年齢 × 強さの分布</h2>' +
+    '<p class="s-desc">年齢が分かる強さ対象' + pts.length + '名（' + esc(POWER_ARCS[arcIdx].name) +
+    '時点）。縦軸は強さ総合（考察値）、破線は平均です。年齢は作中・資料で分かる範囲で、灰色の点は推定値です。' +
+    (limit >= 634 ? "年齢は2年後のものです。" : "年齢は2年前のものです。") + '</p>' + svg + '</section>';
+}
+/* ---------- 5. 身長ランキング ---------- */
+/* 身長（cm）：[値, 推定フラグ]。分かる範囲のみ。 */
+var STAT_HEIGHTS = {
+wolf:[18000], neptune:[1220], shirahoshi:[1187], dorry:[2260], brogy:[2130],
+hajrudin:[2200], "big-mom":[880], jack:[830], kaido:[710], moria:[692], kuma:[689],
+whitebeard:[666], king:[613], queen:[612], inuarashi:[511], nekomamushi:[522],
+jozu:[503], oven:[492], daifuku:[489], smoothie:[464], orlumbus:[436],
+"fisher-tiger":[520], chinjao:[520], ashura:[544], katakuri:[509], hody:[331],
+vista:[328], teach:[344], brulee:[350], perospero:[333], aramaki:[308],
+sakazuki:[306], denjiro:[306,1], cracker:[307], doflamingo:[305], borsalino:[302],
+jinbe:[301], kuzan:[298], kyros:[298], kinemon:[295], garp:[287], brook:[277],
+roger:[274], judge:[272], kawamatsu:[271], fujitora:[270], enel:[266],
+yamato:[263], arlong:[263], crocodile:[253], sai:[242], franky:[240],
+pedro:[232], ideo:[225], otohime:[224], hatchan:[220], bartolomeo:[220],
+smoker:[209], cavendish:[208], kid:[205], marco:[203], shanks:[199],
+mihawk:[198], killer:[195], kaku:[193], buggy:[192], law:[191], hancock:[191],
+rayleigh:[188], robin:[188], sabo:[187], ace:[185], zoro:[181], sanji:[180],
+usopp:[176], luffy:[174], reiju:[173], rebecca:[171], nami:[170], tashigi:[170],
+carrot:[161], sugar:[110], chopper:[90], leo:[23], mansherry:[20]
+};
+function statHeightText(cm){
+  if(cm >= 1000){
+    var m = cm / 100;
+    return (Math.round(m * 10) / 10) + "m";
+  }
+  return cm + "cm";
+}
+function statHeightHTML(limit){
+  var list = statScopeChars(limit).filter(function(c){ return STAT_HEIGHTS[c.id]; })
+    .map(function(c){
+      return { c:c, name:statNameAt(c, limit), cm:STAT_HEIGHTS[c.id][0], estimated:!!STAT_HEIGHTS[c.id][1] };
+    }).sort(function(a,b){ return b.cm - a.cm; });
+  if(!list.length){
+    return '<section class="stat-card"><h2>身長ランキング</h2>' +
+      statEmptyNote("この時点では、身長が分かる人物がまだいません。") + '</section>';
+  }
+  function barW(cm){
+    /* 巨人族と小人族を同じ図に収めるため対数スケール */
+    return Math.max(3, (Math.log10(cm) - 1) / (Math.log10(18000) - 1) * 100);
+  }
+  function rows(items){
+    return items.map(function(r){
+      return statBarRow(statShortName(r.name) + (r.estimated ? " ※" : ""), barW(r.cm),
+        r.estimated ? "#8A7A68" : "#2E7D5B", statHeightText(r.cm));
+    }).join("");
+  }
+  var tallest = list.slice(0, 10);
+  var shortest = list.slice(-5).reverse().filter(function(r){ return tallest.indexOf(r) === -1; });
+  return '<section class="stat-card"><h2>身長ランキング</h2>' +
+    '<p class="s-desc">身長が分かる' + list.length + '名のうち、高い順の上位10名と低い順の5名です。巨人族から小人族まで収めるため、バーは対数スケールです。※は推定値です。</p>' +
+    rows(tallest) +
+    (shortest.length ? '<p class="stat-mini-head">低い順</p>' + rows(shortest) : '') +
+    '</section>';
+}
+/* ---------- 6. 懸賞金の増え方 ---------- */
+function statBountyRiseHTML(limit){
+  var rises = [];
+  characters.forEach(function(c){
+    if(c.firstAppearanceChapter > limit) return;
+    var hist = bountyHistoryAt(c, limit);
+    for(var i = 1; i < hist.length; i++){
+      var delta = hist[i].bounty - hist[i - 1].bounty;
+      if(delta <= 0) continue;
+      rises.push({ c:c, chapter:hist[i].chapter, from:hist[i - 1].bounty,
+        to:hist[i].bounty, delta:delta, cross:hist[i].source === "crossGuild" });
+    }
+  });
+  var arcsVisible = POWER_ARCS.filter(function(a){ return a.start <= limit; });
+  var arcRows = arcsVisible.map(function(arc){
+    var upto = Math.min(arc.end, limit);
+    var inArc = rises.filter(function(r){
+      if(r.chapter < arc.start || r.chapter > upto) return false;
+      if(state.statScope === "active" && !isActiveAt(r.c, upto)) return false;
+      return true;
+    }).sort(function(a,b){ return b.delta - a.delta; });
+    return { arc:arc, upto:upto, top:inArc[0] || null, n:inArc.length };
+  });
+  var maxDelta = Math.max.apply(null, arcRows.map(function(r){ return r.top ? r.top.delta : 0; }).concat([1]));
+  var body = arcRows.map(function(r){
+    if(!r.top){
+      return '<div class="stat-row"><span class="b-name">' + esc(r.arc.name) + '</span>' +
+        '<span class="bar-track"></span><span class="b-val">上昇なし</span></div>';
+    }
+    return statBarRow(r.arc.name, Math.log10(r.top.delta) / Math.log10(maxDelta) * 100, "#9B1B30",
+      "+" + formatBounty(r.top.delta),
+      (r.top.cross ? "👑 " : "") + statShortName(statNameAt(r.top.c, r.upto)) + "／" +
+        formatBounty(r.top.from) + " → " + formatBounty(r.top.to) + "（第" + r.top.chapter + "話）");
+  }).join("");
+  var topAll = rises.filter(function(r){
+    return state.statScope !== "active" || isActiveAt(r.c, limit);
+  }).sort(function(a,b){ return b.delta - a.delta; }).slice(0, 5);
+  var topBody = topAll.length ? '<p class="stat-mini-head">1回の上昇額 上位5件</p>' + topAll.map(function(r, i){
+    return statBarRow((i + 1) + ". " + statShortName(statNameAt(r.c, limit)),
+      Math.log10(r.delta) / Math.log10(topAll[0].delta) * 100, "#B8860B",
+      "+" + formatBounty(r.delta),
+      formatBounty(r.from) + " → " + formatBounty(r.to) + "（第" + r.chapter + "話）");
+  }).join("") : "";
+  return '<section class="stat-card"><h2>懸賞金の増え方（編ごとの最大の上昇）</h2>' +
+    '<p class="s-desc">編の中で判明した1回の上昇額が最も大きい人物です。初判明の金額は上昇に含めていません。バーは対数スケールです。' +
+    (limit >= 1056 ? "👑はクロスギルド懸賞金です。" : "") + '</p>' + body + topBody + '</section>';
+}
+/* ---------- 7. 勢力の強さ合計 ---------- */
+function statFactionPowerHTML(limit){
+  var arcIdx = arcIdxAt(limit);
+  var ranking = powerRankingAt(arcIdx, limit).filter(function(r){
+    if(state.statScope !== "active") return true;
+    var c = characterById(powerCharId(r.id));
+    return !c || isActiveAt(c, limit);
+  });
+  var defs = [
+    { name:"四皇", test:function(a){ return /(^|／)四皇(／|$)/.test(a); } },
+    { name:"海軍", test:function(a){ return a.indexOf("海軍") !== -1 && a.indexOf("元海軍") === -1; } },
+    { name:"王下七武海", test:function(a){ return a.indexOf("王下七武海") !== -1 && a.indexOf("元王下七武海") === -1; } },
+    { name:"世界政府", test:function(a, r){ return r.id === "imu" || /五老星|神の騎士団|世界政府/.test(a); } },
+    { name:"革命軍", test:function(a){ return a.indexOf("革命軍") !== -1; } },
+    { name:"麦わらの一味", test:function(a){ return a.indexOf("麦わらの一味") !== -1; } },
+    { name:"赤髪海賊団", test:function(a){ return a.indexOf("赤髪海賊団") !== -1; } },
+    { name:"黒ひげ海賊団", test:function(a){ return a.indexOf("黒ひげ海賊団") !== -1; } },
+    { name:"百獣海賊団", test:function(a){ return a.indexOf("百獣海賊団") !== -1; } },
+    { name:"ビッグ・マム海賊団", test:function(a){ return a.indexOf("ビッグ・マム海賊団") !== -1; } },
+    { name:"白ひげ海賊団", test:function(a){ return a.indexOf("白ひげ海賊団") !== -1; } },
+    { name:"ロジャー海賊団", test:function(a){ return a.indexOf("ロジャー海賊団") !== -1; } },
+    { name:"クロスギルド", test:function(a){ return a.indexOf("クロスギルド") !== -1; } },
+    { name:"ハートの海賊団", test:function(a){ return a.indexOf("ハートの海賊団") !== -1; } },
+    { name:"キッド海賊団", test:function(a){ return a.indexOf("キッド海賊団") !== -1; } }
+  ];
+  var groups = defs.map(function(d){
+    var members = ranking.filter(function(r){ return d.test(r.affiliation || "", r); });
+    var top = members.slice(0, 5);
+    return { name:d.name, n:members.length, topN:top.length,
+      sum:top.reduce(function(s,r){ return s + r.total; }, 0),
+      ace:members[0] ? statShortName(members[0].name) : "" };
+  }).filter(function(g){ return g.n > 0; })
+    .sort(function(a,b){ return b.sum - a.sum; }).slice(0, 10);
+  if(!groups.length){
+    return '<section class="stat-card"><h2>勢力の強さ合計（上位5名）</h2>' +
+      statEmptyNote("この時点では、勢力に分けられる強さ対象がまだいません。") + '</section>';
+  }
+  var maxSum = Math.max.apply(null, groups.map(function(g){ return g.sum; }).concat([1]));
+  return '<section class="stat-card"><h2>勢力の強さ合計（上位5名）</h2>' +
+    '<p class="s-desc">' + esc(POWER_ARCS[arcIdx].name) +
+    '時点の所属で分け、勢力ごとに強さ総合の上位5名（5名未満は全員）を合計した上位10勢力です。四皇と自海賊団のように重なる場合は両方に数えます。</p>' +
+    groups.map(function(g){
+      return statBarRow(g.name, g.sum / maxSum * 100, "#5B3A8A",
+        "合計" + g.sum, "対象" + g.n + "名中 上位" + g.topN + "名／筆頭 " + g.ace);
+    }).join("") + '</section>';
+}
+/* ---------- 8. 死亡者と生存者の割合 ---------- */
+function statSurvivalHTML(limit){
+  var arcsVisible = POWER_ARCS.filter(function(a){ return a.start <= limit; });
+  var rows = arcsVisible.map(function(arc){
+    var upto = Math.min(arc.end, limit);
+    var appeared = characters.filter(function(c){ return c.firstAppearanceChapter <= upto; });
+    var dead = appeared.filter(function(c){ return !isActiveAt(c, upto); }).length;
+    var alive = appeared.length - dead;
+    var deadPct = appeared.length ? dead / appeared.length * 100 : 0;
+    return '<div class="stat-row"><span class="b-name">' + esc(arc.name) + '</span>' +
+      '<span class="bar-track"><i style="width:' + (100 - deadPct).toFixed(1) + '%;background:#2E7D5B"></i>' +
+      '<i style="width:' + deadPct.toFixed(1) + '%;background:#8A7A68"></i></span>' +
+      '<span class="b-val">生存' + alive + '・死亡判明' + dead + '（' + Math.round(deadPct) + '%）</span></div>';
+  }).join("");
+  return '<section class="stat-card"><h2>生存者と死亡判明者の割合（編ごとの推移）</h2>' +
+    '<p class="s-desc">編の終わりまでに登場した人物のうち、死亡が判明している割合です。行方不明や推定は含めず、登録データで死亡が判明している分だけを数えています（現役のみ切り替えの対象外です）。</p>' +
+    '<div class="rel-legend"><span><i style="background:#2E7D5B"></i>生存・不明</span>' +
+    '<span><i style="background:#8A7A68"></i>死亡判明</span></div>' + rows + '</section>';
+}
+/* ---------- 9. つながりの数ランキング ---------- */
+function statRelationsHTML(limit){
+  var seen = {}, counts = {};
+  RELATIONS.forEach(function(r){
+    if(r[3] > limit) return;
+    var a = characterById(r[0]), b = characterById(r[1]);
+    if(!a || !b) return;
+    if(a.firstAppearanceChapter > limit || b.firstAppearanceChapter > limit) return;
+    var key = [r[0], r[1]].sort().join("|") + "|" + r[2];
+    if(seen[key]) return;
+    seen[key] = true;
+    [r[0], r[1]].forEach(function(id){
+      if(!counts[id]) counts[id] = { total:0, family:0, master:0 };
+      counts[id].total++;
+      if(r[2] === "家族") counts[id].family++;
+      if(r[2] === "師弟") counts[id].master++;
+    });
+  });
+  var list = Object.keys(counts).map(function(id){
+    var c = characterById(id);
+    return { c:c, name:statNameAt(c, limit), n:counts[id] };
+  }).filter(function(r){
+    return state.statScope !== "active" || isActiveAt(r.c, limit);
+  }).sort(function(a,b){
+    return b.n.total - a.n.total || (b.n.family + b.n.master) - (a.n.family + a.n.master);
+  }).slice(0, 10);
+  if(!list.length){
+    return '<section class="stat-card"><h2>つながりの数ランキング</h2>' +
+      statEmptyNote("この時点では、判明している関係がまだありません。") + '</section>';
+  }
+  var maxN = Math.max.apply(null, list.map(function(r){ return r.n.total; }).concat([1]));
+  return '<section class="stat-card"><h2>つながりの数ランキング</h2>' +
+    '<p class="s-desc">相関図の関係（仲間・家族・師弟・同盟・敵対・因縁・主従）の接続数が多い上位10名です。第' +
+    limit + '話時点で判明している関係だけを数え、家族と師弟の内訳も出しています。</p>' +
+    list.map(function(r, i){
+      return statBarRow((i + 1) + ". " + statShortName(r.name), r.n.total / maxN * 100, "#8A5A2B",
+        r.n.total + "件", "家族" + r.n.family + "・師弟" + r.n.master);
+    }).join("") + '</section>';
+}
+/* ---------- 10. 悪魔の実の系統ごとの強さ平均 ---------- */
+function statFruitCatPowerHTML(limit){
+  var fruits = devilFruits.filter(function(f){ return f.firstAppearanceChapter <= limit; });
+  var groups = {}, order = [];
+  fruits.forEach(function(f){
+    var cat = mergeHistory(f.history, limit).category || "系統不明";
+    var base = cat.indexOf("動物系") === 0
+      ? (cat.indexOf("幻獣種") !== -1 ? "動物系（幻獣種）"
+        : cat.indexOf("古代種") !== -1 ? "動物系（古代種）" : "動物系")
+      : cat;
+    if(!groups[base]){ groups[base] = { name:base, n:0, total:0, vers:0, power:0, rare:0 }; order.push(base); }
+    var sc = fruitScoreAt(f, limit);
+    var g = groups[base];
+    g.n++; g.total += sc.total; g.vers += sc.vers; g.power += sc.power; g.rare += sc.rare;
+  });
+  var pref = ["超人系","動物系","動物系（古代種）","動物系（幻獣種）","自然系","系統不明"];
+  var colors = { "超人系":"#9B1B30", "動物系":"#2E7D5B", "動物系（古代種）":"#7A4A21",
+    "動物系（幻獣種）":"#B8860B", "自然系":"#2C4A73", "系統不明":"#8A7A68" };
+  var list = pref.filter(function(name){ return groups[name]; }).map(function(name){
+    var g = groups[name];
+    return { name:name, n:g.n, avg:g.total / g.n, vers:g.vers / g.n,
+      power:g.power / g.n, rare:g.rare / g.n };
+  }).sort(function(a,b){ return b.avg - a.avg; });
+  if(!list.length){
+    return '<section class="stat-card"><h2>悪魔の実の系統ごとの強さ平均</h2>' +
+      statEmptyNote("この時点では、判明している悪魔の実がまだありません。") + '</section>';
+  }
+  var maxAvg = Math.max.apply(null, list.map(function(g){ return g.avg; }).concat([1]));
+  return '<section class="stat-card"><h2>悪魔の実の系統ごとの強さ平均</h2>' +
+    '<p class="s-desc">第' + limit + '話時点で判明している' + fruits.length +
+    '個を系統に分け、汎用性・破壊力・希少性の合計' +
+    (fruits.some(function(f){ return (f.history || []).some(function(h){ return h.isAwakened && h.chapter <= limit; }); })
+      ? '（覚醒が判明している実は+15）' : '') +
+    'の平均を出したものです。考察値による平均です。</p>' +
+    list.map(function(g){
+      return statBarRow(g.name, g.avg / maxAvg * 100, colors[g.name] || "#8A7A68",
+        "平均" + Math.round(g.avg),
+        g.n + "個／汎用" + Math.round(g.vers) + "・破壊" + Math.round(g.power) + "・希少" + Math.round(g.rare));
+    }).join("") + '</section>';
+}
 function statBodyHTML(limit){
-  return statScatterHTML(limit) + statFactionHTML(limit) + statFruitCatHTML(limit) +
-    statStrongestHTML(limit) + statCrewHTML(limit);
+  return statScatterHTML(limit) + statHakiHTML(limit) + statAgeHTML(limit) +
+    statHeightHTML(limit) + statAppearanceHTML(limit) + statBountyRiseHTML(limit) +
+    statFactionHTML(limit) + statFactionPowerHTML(limit) + statFruitCatHTML(limit) +
+    statFruitCatPowerHTML(limit) + statAwakenedHTML(limit) + statStrongestHTML(limit) +
+    statCrewHTML(limit) + statSurvivalHTML(limit) + statRelationsHTML(limit);
 }
 function statsHTML(){
   var saved = currentChapter();
