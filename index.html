@@ -589,6 +589,13 @@ button.lock-badge:active{background:var(--gold-soft);color:var(--ink)}
 .power-compare .aff{font-size:11.5px;color:var(--sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .power-swap{flex:0 0 auto;align-self:center;width:44px;height:44px;border-radius:50%;border:1px solid var(--gold);
   background:var(--gold-soft);color:#6B4E05;font-size:17px;font-weight:700}
+.power-random-row{display:flex;align-items:center;gap:10px;margin-top:10px}
+.power-random{flex:0 0 auto;border:1px solid var(--gold);border-radius:999px;padding:8px 20px;
+  background:linear-gradient(180deg,#E8C96A,#C9A227);color:#3A2A05;font-size:14px;font-weight:700;
+  min-height:var(--tap);box-shadow:0 2px 8px rgba(184,134,11,.35)}
+.power-random:active{background:#D9B84A}
+.power-random:disabled{opacity:.45;box-shadow:none}
+.power-random-note{font-size:11.5px;color:var(--sub);min-width:0}
 .power-chart{display:block;width:100%;max-width:520px;height:auto;margin:8px auto 0}
 .power-legend{display:flex;gap:8px;flex-wrap:wrap;margin-top:4px}
 .power-legend .item{flex:1 1 140px;display:flex;align-items:center;gap:8px;border:1px solid var(--line);
@@ -5121,7 +5128,12 @@ function powerRadarSVG(a, b, labels){
   s += "</svg>";
   return s;
 }
-function powerHTML(){
+/* 現在の表示条件（読了ライン・編ごと／全キャラ・全員／現役のみ）で
+   絞り込まれた強さ対象のリスト。比較チャート・ランキング・ランダム選出で
+   同じ母集団を使うため、ここに一本化する。ranking に入るのは読了ライン
+   までに登場し、その編の描写が判明している人物だけなので、未来の人物は
+   ランダムでも選ばれない。 */
+function powerCurrentRanking(){
   var visibleArcs = powerVisibleArcs();
   var arcIdx = -1;
   visibleArcs.forEach(function(a){
@@ -5136,6 +5148,30 @@ function powerHTML(){
   }
   var allMode = state.powerRankMode === "all";
   var ranking = allMode ? powerRankingAll(state.powerRankScope) : powerRanking(arcIdx);
+  return { visibleArcs:visibleArcs, arcIdx:arcIdx, allMode:allMode, ranking:ranking };
+}
+/* ランダム比較：現在の表示条件の母集団から、AとBが別の人物になるよう
+   2名を選んで比較A/Bにセットする。候補が3名以上いるときは、今と同じ
+   組み合わせ（A・Bとも同じ）にはしない。候補が2名未満なら何もしない。 */
+function powerRandomize(){
+  var ranking = powerCurrentRanking().ranking;
+  if(ranking.length < 2) return false;
+  var ai = Math.floor(Math.random() * ranking.length);
+  var bi = Math.floor(Math.random() * (ranking.length - 1));
+  if(bi >= ai) bi++;
+  if(ranking.length > 2 &&
+     ranking[ai].id === state.powerA && ranking[bi].id === state.powerB){
+    bi = (bi + 1) % ranking.length;
+    if(bi === ai) bi = (bi + 1) % ranking.length;
+  }
+  state.powerA = ranking[ai].id;
+  state.powerB = ranking[bi].id;
+  return true;
+}
+function powerHTML(){
+  var ctx = powerCurrentRanking();
+  var visibleArcs = ctx.visibleArcs, arcIdx = ctx.arcIdx;
+  var allMode = ctx.allMode, ranking = ctx.ranking;
   var rankAxis = state.powerRankAxis;
   if(rankAxis !== "total" && !(typeof rankAxis === "number" && rankAxis >= 0 && rankAxis < POWER_AXES.length)){
     rankAxis = "total"; state.powerRankAxis = "total";
@@ -5169,6 +5205,20 @@ function powerHTML(){
         '<select id="powerSelectB" aria-label="比較Bのキャラクター">' + options(b.id) + '</select>' +
         '<div class="aff">' + esc(b.affiliation) + '</div></div>' +
     '</div>';
+
+  var randomScope = allMode
+    ? (state.powerRankScope === "active" ? "現役" : "登場済み")
+    : POWER_ARCS[arcIdx].name;
+  var randomRow =
+    '<div class="power-random-row">' +
+      '<button type="button" class="power-random" data-action="power-random"' +
+        ' aria-label="比較AとBをランダムに選ぶ"' +
+        (ranking.length < 2 ? ' disabled' : '') + '>🎲 ランダム</button>' +
+      '<span class="power-random-note">' +
+        (ranking.length < 2
+          ? '候補が2名未満のため、ランダムは使えません。'
+          : esc(randomScope) + ranking.length + '名から、AとBをランダムに選びます。') +
+      '</span></div>';
 
   var legend =
     '<div class="power-legend">' +
@@ -5230,7 +5280,7 @@ function powerHTML(){
         '<button type="button" data-action="power-rank-scope" data-value="active" aria-pressed="' + (state.powerRankScope === "active") + '">現役のみ</button></div>'
       : '<div class="power-arc-row" role="group" aria-label="編の切り替え">' + chips + '</div>') +
     '<section class="power-card" id="powerChartCard"><h2>⚓ 比較チャート ― ' + esc(scopeLabel) + '</h2>' +
-      compare + powerRadarSVG(a, b, labels) + legend + notes + '</section>' +
+      compare + randomRow + powerRadarSVG(a, b, labels) + legend + notes + '</section>' +
     '<section class="power-card"><h2>🏆 強さランキング' +
       (rankAxis === "total" ? '' : '（' + esc(POWER_AXES[rankAxis]) + '順）') +
       ' ― ' + esc(scopeLabel) + '</h2>' + axisChips +
@@ -6480,6 +6530,9 @@ mainEl.addEventListener("click", function(e){
   }
   else if(action === "power-swap"){
     var tmp = state.powerA; state.powerA = state.powerB; state.powerB = tmp; render(false);
+  }
+  else if(action === "power-random"){
+    if(powerRandomize()) render(false);
   }
   else if(action === "power-pick"){
     if(el.dataset.id === state.powerA){
