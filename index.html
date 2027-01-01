@@ -780,7 +780,7 @@ button.lock-badge:active{background:var(--gold-soft);color:var(--ink)}
 <div class="column">
   <header class="reading-bar">
     <div class="position">
-      <div class="label">読了ライン <span style="opacity:.65">v31</span></div>
+      <div class="label">読了ライン <span style="opacity:.65">v32</span></div>
       <div class="value" id="positionValue">現在地：—</div>
     </div>
     <button type="button" class="btn-change" id="btnChangeChapter">変更</button>
@@ -6568,24 +6568,46 @@ function statAgeHTML(limit){
     (limit >= 634 ? "年齢は2年後のものです。" : "年齢は2年前のものです。") + '</p>' + svg + '</section>';
 }
 /* ---------- 5. 身長ランキング ---------- */
-/* 身長（cm）：[値, 推定フラグ]。分かる範囲のみ。 */
+/* 身長（cm）：[値, 推定フラグ]。分かる範囲のみ。巨人族も含む。
+   ロキ（約67m）・ハラルド（約60m）は公式未公表のため作中描写からの推定値。 */
 var STAT_HEIGHTS = {
-wolf:[18000], neptune:[1220], shirahoshi:[1187], dorry:[2260], brogy:[2130],
-hajrudin:[2200], "big-mom":[880], jack:[830], kaido:[710], moria:[692], kuma:[689],
-whitebeard:[666], king:[613], queen:[612], inuarashi:[511], nekomamushi:[522],
-jozu:[503], oven:[492], daifuku:[489], smoothie:[464], orlumbus:[436],
-"fisher-tiger":[520], chinjao:[520], ashura:[544], katakuri:[509], hody:[331],
-vista:[328], teach:[344], brulee:[350], perospero:[333], aramaki:[308],
-sakazuki:[306], denjiro:[306,1], cracker:[307], doflamingo:[305], borsalino:[302],
-jinbe:[301], kuzan:[298], kyros:[298], kinemon:[295], garp:[287], brook:[277],
-roger:[274], judge:[272], kawamatsu:[271], fujitora:[270], enel:[266],
-yamato:[263], arlong:[263], crocodile:[253], sai:[242], franky:[240],
-pedro:[232], ideo:[225], otohime:[224], hatchan:[220], bartolomeo:[220],
-smoker:[209], cavendish:[208], kid:[205], marco:[203], shanks:[199],
-mihawk:[198], killer:[195], kaku:[193], buggy:[192], law:[191], hancock:[191],
-rayleigh:[188], robin:[188], sabo:[187], ace:[185], zoro:[181], sanji:[180],
-usopp:[176], luffy:[174], reiju:[173], rebecca:[171], nami:[170], tashigi:[170],
-carrot:[161], sugar:[110], chopper:[90], leo:[23], mansherry:[20]
+wolf:[18000], loki:[6700,1], harald:[6000,1], road:[2600], dorry:[2260],
+hajrudin:[2200], brogy:[2130], goldberg:[2100], jarul:[2050], saul:[1950],
+stansen:[1950], gerd:[1700], neptune:[1220], shirahoshi:[1187],
+"big-mom":[880], jack:[830], "black-maria":[820], atlas:[729], kaido:[710],
+buffalo:[696], moria:[692], kuma:[689], whitebeard:[666], "s-bear":[660],
+king:[613], queen:[612], "vasco-shot":[573], ashura:[544], diamante:[525],
+nekomamushi:[522], "fisher-tiger":[520], chinjao:[520], inuarashi:[511],
+katakuri:[509], pizarro:[505], jozu:[503], oven:[492], magellan:[491],
+daifuku:[489], york:[482], orlumbus:[480], pica:[470], smoothie:[464],
+ivankov:[449], rocks:[435], urouge:[388], oden:[382], devon:[361],
+burgess:[355], decken:[352], brulee:[350], orochi:[350], trebol:[349],
+kanjuro:[347], teach:[344], "doc-q":[342], pythagoras:[341], shiryu:[340],
+"van-augur":[340], lafitte:[340], "whos-who":[336], perospero:[333],
+hody:[331], fukuro:[331], vista:[328], sasaki:[318], kumadori:[318],
+vegapunk:[314], raizo:[311], hannyabal:[309], caesar:[309], aramaki:[308],
+akainu:[306], denjiro:[306], cracker:[307], doflamingo:[305], kizaru:[302],
+"s-shark":[302], jinbe:[301], aokiji:[298], kyros:[298], tom:[296],
+kinemon:[295], corazon:[293], garp:[287], kiku:[287], morgan:[285],
+sentomaru:[279], sengoku:[278], brook:[277], roger:[274], judge:[272],
+kawamatsu:[271], fujitora:[270], enel:[266], yamato:[263], arlong:[263],
+riku:[261], blueno:[258], dragon:[256], apoo:[256], crocodile:[253],
+momonga:[251], vergo:[247], "senor-pink":[244], sai:[242], cricket:[242],
+"lucky-roux":[241], franky:[240], bellamy:[240], "bon-clay":[238],
+pedro:[233], drake:[233], charlos:[230], inazuma:[228], monet:[227],
+ideo:[225], otohime:[224], hatchan:[220], bartolomeo:[220], shaka:[220],
+dalton:[218], igaram:[218], rosward:[215], chaka:[213], lucci:[212],
+jabra:[212], "daz-bones":[212], "s-hawk":[212], hawkins:[210], smoker:[209],
+cavendish:[208], wapol:[207], "s-snake":[207], kuro:[207], beckman:[206],
+jango:[206], kid:[205], grus:[205], marco:[203,1], shanks:[199],
+iceburg:[199], mihawk:[198], killer:[195], yonji:[194], kaku:[193],
+buggy:[192,1], law:[191], hancock:[191], rayleigh:[188,1], robin:[188],
+sabo:[187], ichiji:[186], ace:[185,1], niji:[185], zoro:[181], wanda:[181],
+sanji:[180], kujaku:[180], "gan-fall":[180], shinobu:[180], helmeppo:[179],
+stussy:[179], usopp:[176], izo:[175], luffy:[174], bonney:[174], reiju:[173],
+rebecca:[171], nami:[170], tashigi:[170], kaya:[169], vivi:[169],
+koby:[167], bege:[166], hibari:[165], perona:[160], carrot:[161],
+sugar:[110], chopper:[90], leo:[23], mansherry:[20]
 };
 function statHeightText(cm){
   if(cm >= 1000){
@@ -6607,17 +6629,19 @@ function statHeightHTML(limit){
     /* 巨人族と小人族を同じ図に収めるため対数スケール */
     return Math.max(3, (Math.log10(cm) - 1) / (Math.log10(18000) - 1) * 100);
   }
-  function rows(items){
-    return items.map(function(r){
-      return statBarRow(statShortName(r.name) + (r.estimated ? " ※" : ""), barW(r.cm),
+  function rows(items, rankOffset){
+    return items.map(function(r, i){
+      var label = (rankOffset != null ? (rankOffset + i + 1) + ". " : "") +
+        statShortName(r.name) + (r.estimated ? " ※" : "");
+      return statBarRow(label, barW(r.cm),
         r.estimated ? "#8A7A68" : "#2E7D5B", statHeightText(r.cm));
     }).join("");
   }
-  var tallest = list.slice(0, 10);
+  var tallest = list.slice(0, 15);
   var shortest = list.slice(-5).reverse().filter(function(r){ return tallest.indexOf(r) === -1; });
   return '<section class="stat-card"><h2>身長ランキング</h2>' +
-    '<p class="s-desc">身長が分かる' + list.length + '名のうち、高い順の上位10名と低い順の5名です。巨人族から小人族まで収めるため、バーは対数スケールです。※は推定値です。</p>' +
-    rows(tallest) +
+    '<p class="s-desc">身長が分かる' + list.length + '名のうち、高い順の上位15名と低い順の5名です。巨人族から小人族まで収めるため、バーは対数スケールです。※は推定値です（公式未公表の人物は作中描写からの推定）。</p>' +
+    rows(tallest, 0) +
     (shortest.length ? '<p class="stat-mini-head">低い順</p>' + rows(shortest) : '') +
     '</section>';
 }
